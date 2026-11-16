@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PseudoMaker.Cli/PseudoMaker.Cli.csproj" />
+    <Project Path="src/PseudoMaker.Core/PseudoMaker.Core.csproj" />
+    <Project Path="src/PseudoMaker.Docx/PseudoMaker.Docx.csproj" />
+    <Project Path="src/PseudoMaker.Models/PseudoMaker.Models.csproj" />
+    <Project Path="src/PseudoMaker.Web/PseudoMaker.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PseudoMaker.Tests/PseudoMaker.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9008 @@
+{
+ "gold": [
+  {
+   "text": "Anna-Karin Lindqvist arbetar som projektledare på Nordström Bygg AB i Malmö.",
+   "spans": [
+    [
+     0,
+     20,
+     "PERSON",
+     "Anna-Karin Lindqvist",
+     1.0,
+     "ner"
+    ],
+    [
+     50,
+     67,
+     "COMPANY",
+     "Nordström Bygg AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     70,
+     75,
+     "CITY",
+     "Malmö",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Annas närmaste chef är Per Åkesson, VD på bolaget.",
+   "spans": [
+    [
+     0,
+     5,
+     "PERSON",
+     "Annas",
+     0.997,
+     "ner"
+    ],
+    [
+     23,
+     34,
+     "PERSON",
+     "Per Åkesson",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Per Åkessons kontor ligger på Drottninggatan 5 i Stockholm.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Per Åkessons",
+     0.998,
+     "ner"
+    ],
+    [
+     30,
+     46,
+     "STREET",
+     "Drottninggatan 5",
+     0.9,
+     "pattern"
+    ],
+    [
+     49,
+     58,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Arbetstagaren är bosatt på Storgatan 12B, 211 34 Malmö.",
+   "spans": [
+    [
+     27,
+     40,
+     "STREET",
+     "Storgatan 12B",
+     0.9,
+     "pattern"
+    ],
+    [
+     42,
+     48,
+     "POSTAL_CODE",
+     "211 34",
+     0.7,
+     "regex"
+    ],
+    [
+     49,
+     54,
+     "CITY",
+     "Malmö",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Ersättning för resor till Göteborg och Uppsala utgår enligt avtal.",
+   "spans": [
+    [
+     26,
+     34,
+     "CITY",
+     "Göteborg",
+     0.8,
+     "pattern"
+    ],
+    [
+     39,
+     46,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hon har tidigare arbetat tre år inom Skanska.",
+   "spans": [
+    [
+     37,
+     44,
+     "COMPANY",
+     "Skanska",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hennes make Lars-Erik Johansson är kontaktperson vid nödfall.",
+   "spans": [
+    [
+     12,
+     31,
+     "PERSON",
+     "Lars-Erik Johansson",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mötet med Ica Gruppen och Volvo Personvagnar hölls på kontoret i Västerås.",
+   "spans": [
+    [
+     10,
+     21,
+     "COMPANY",
+     "Ica Gruppen",
+     0.9,
+     "pattern"
+    ],
+    [
+     26,
+     44,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     65,
+     73,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Erik von Platen från Ericsson deltog via Teams.",
+   "spans": [
+    [
+     0,
+     15,
+     "PERSON",
+     "Erik von Platen",
+     1.0,
+     "ner"
+    ],
+    [
+     21,
+     29,
+     "COMPANY",
+     "Ericsson",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Klient: MOHAMMED AL-HASSAN, född 1987.",
+   "spans": [
+    [
+     8,
+     26,
+     "PERSON",
+     "MOHAMMED AL-HASSAN",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Klientens mor, Fatima Al-Hassan, bor på Gamla Brogatan 3 i Stockholm.",
+   "spans": [
+    [
+     15,
+     31,
+     "PERSON",
+     "Fatima Al-Hassan",
+     0.999,
+     "ner"
+    ],
+    [
+     40,
+     56,
+     "STREET",
+     "Gamla Brogatan 3",
+     0.9,
+     "pattern"
+    ],
+    [
+     59,
+     68,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Handläggare Johanna Ek tog kontakt med arbetsgivaren Lindgren & Söner HB. Ek noterade att avgiften var obetald.",
+   "spans": [
+    [
+     12,
+     22,
+     "PERSON",
+     "Johanna Ek",
+     0.999,
+     "ner"
+    ],
+    [
+     53,
+     72,
+     "COMPANY",
+     "Lindgren & Söner HB",
+     0.9,
+     "pattern"
+    ],
+    [
+     74,
+     76,
+     "PERSON",
+     "Ek",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mohammed har bott i Sverige i tolv år och talar arabiska och svenska.",
+   "spans": [
+    [
+     0,
+     8,
+     "PERSON",
+     "Mohammed",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     20,
+     27,
+     "CITY",
+     "Sverige",
+     0.997,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Nästa möte hålls på Kungsholmsgatan 24A. Ring Johanna innan dess.",
+   "spans": [
+    [
+     20,
+     39,
+     "STREET",
+     "Kungsholmsgatan 24A",
+     0.9,
+     "pattern"
+    ],
+    [
+     46,
+     53,
+     "PERSON",
+     "Johanna",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Avtalet tecknades mellan Berglunds Måleri AB (publ) och Kristina Holm.",
+   "spans": [
+    [
+     25,
+     51,
+     "COMPANY",
+     "Berglunds Måleri AB (publ)",
+     0.9,
+     "pattern"
+    ],
+    [
+     56,
+     69,
+     "PERSON",
+     "Kristina Holm",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kristinas dotter Elsa går i skolan i Lund.",
+   "spans": [
+    [
+     0,
+     9,
+     "PERSON",
+     "Kristinas",
+     1.0,
+     "ner"
+    ],
+    [
+     17,
+     21,
+     "PERSON",
+     "Elsa",
+     0.999,
+     "ner"
+    ],
+    [
+     37,
+     41,
+     "CITY",
+     "Lund",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Vi använder Excel och Outlook för rapporteringen till Skatteverket.",
+   "spans": [],
+   "candidates": [
+    [
+     54,
+     66,
+     "COMPANY",
+     "Skatteverket",
+     0.998,
+     "product, platform or public agency (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Sven Nilsson flyttade från Kiruna till Luleå förra året.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Sven Nilsson",
+     1.0,
+     "ner"
+    ],
+    [
+     27,
+     33,
+     "CITY",
+     "Kiruna",
+     0.8,
+     "pattern"
+    ],
+    [
+     39,
+     44,
+     "CITY",
+     "Luleå",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Bengt Göran Olsson äger fastigheten på Sankt Eriksgatan 5.",
+   "spans": [
+    [
+     0,
+     18,
+     "PERSON",
+     "Bengt Göran Olsson",
+     1.0,
+     "ner"
+    ],
+    [
+     39,
+     57,
+     "STREET",
+     "Sankt Eriksgatan 5",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Fakturan från Telia skickades till Maria Ekström på ekonomiavdelningen.",
+   "spans": [
+    [
+     14,
+     19,
+     "COMPANY",
+     "Telia",
+     0.9,
+     "pattern"
+    ],
+    [
+     35,
+     48,
+     "PERSON",
+     "Maria Ekström",
+     0.994,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Ingrid och Gunnar Bergqvist har två barn, Ebba och Hugo.",
+   "spans": [
+    [
+     0,
+     6,
+     "PERSON",
+     "Ingrid",
+     1.0,
+     "ner"
+    ],
+    [
+     11,
+     27,
+     "PERSON",
+     "Gunnar Bergqvist",
+     0.999,
+     "ner"
+    ],
+    [
+     42,
+     46,
+     "PERSON",
+     "Ebba",
+     0.937,
+     "ner"
+    ],
+    [
+     51,
+     55,
+     "PERSON",
+     "Hugo",
+     0.937,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Ärendet handläggs av Socialtjänsten i Örebro kommun.",
+   "spans": [
+    [
+     38,
+     51,
+     "CITY",
+     "Örebro kommun",
+     0.996,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     21,
+     35,
+     "COMPANY",
+     "Socialtjänsten",
+     0.998,
+     "product, platform or public agency (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Linnéa Sjöberg har varit sjukskriven sedan mars.",
+   "spans": [
+    [
+     0,
+     14,
+     "PERSON",
+     "Linnéa Sjöberg",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kontakta Olle på Pettersson Elektriska AB för en offert.",
+   "spans": [
+    [
+     9,
+     13,
+     "PERSON",
+     "Olle",
+     0.959,
+     "ner"
+    ],
+    [
+     17,
+     41,
+     "COMPANY",
+     "Pettersson Elektriska AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Under semestern reste familjen till Spanien och Italien.",
+   "spans": [],
+   "candidates": [
+    [
+     36,
+     43,
+     "CITY",
+     "Spanien",
+     0.999,
+     "country (kept by default)"
+    ],
+    [
+     48,
+     55,
+     "CITY",
+     "Italien",
+     0.999,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Hyresvärden Stena Fastigheter har kontor på Masthamnsgatan 2 i Göteborg.",
+   "spans": [
+    [
+     12,
+     29,
+     "COMPANY",
+     "Stena Fastigheter",
+     0.9,
+     "pattern"
+    ],
+    [
+     44,
+     60,
+     "STREET",
+     "Masthamnsgatan 2",
+     0.9,
+     "pattern"
+    ],
+    [
+     63,
+     71,
+     "CITY",
+     "Göteborg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Patienten, Åsa Lindgren, remitterades till Sahlgrenska.",
+   "spans": [
+    [
+     11,
+     23,
+     "PERSON",
+     "Åsa Lindgren",
+     1.0,
+     "ner"
+    ],
+    [
+     43,
+     54,
+     "COMPANY",
+     "Sahlgrenska",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Rapporten skrevs av Jonas Andersson och granskades av Karin Wallin.",
+   "spans": [
+    [
+     20,
+     35,
+     "PERSON",
+     "Jonas Andersson",
+     1.0,
+     "ner"
+    ],
+    [
+     54,
+     66,
+     "PERSON",
+     "Karin Wallin",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Jonas och Karin träffas varje vecka i Nacka.",
+   "spans": [
+    [
+     0,
+     5,
+     "PERSON",
+     "Jonas",
+     1.0,
+     "ner"
+    ],
+    [
+     10,
+     15,
+     "PERSON",
+     "Karin",
+     1.0,
+     "ner"
+    ],
+    [
+     38,
+     43,
+     "CITY",
+     "Nacka",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Företaget Northvolt planerar en ny fabrik i Skellefteå.",
+   "spans": [
+    [
+     10,
+     19,
+     "COMPANY",
+     "Northvolt",
+     0.9,
+     "pattern"
+    ],
+    [
+     44,
+     54,
+     "CITY",
+     "Skellefteå",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Lönen betalas ut den 25:e varje månad av Swedbank.",
+   "spans": [
+    [
+     41,
+     49,
+     "COMPANY",
+     "Swedbank",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Det är viktigt att projektet blir klart innan sommaren.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Styrelseordförande är Margareta af Ugglas sedan 2019.",
+   "spans": [
+    [
+     22,
+     41,
+     "PERSON",
+     "Margareta af Ugglas",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Tomas Brolin och hans kollega Nils Lundh från SKF besökte fabriken i Hofors.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Tomas Brolin",
+     1.0,
+     "ner"
+    ],
+    [
+     30,
+     40,
+     "PERSON",
+     "Nils Lundh",
+     1.0,
+     "ner"
+    ],
+    [
+     46,
+     49,
+     "COMPANY",
+     "SKF",
+     0.9,
+     "pattern"
+    ],
+    [
+     69,
+     75,
+     "CITY",
+     "Hofors",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "SAMMANFATTNING AV ÄRENDET – ANDERS PERSSON",
+   "spans": [
+    [
+     28,
+     42,
+     "PERSON",
+     "ANDERS PERSSON",
+     0.902,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Anders Perssons ansökan om bistånd beviljades.",
+   "spans": [
+    [
+     0,
+     15,
+     "PERSON",
+     "Anders Perssons",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Barnet bor växelvis hos mamma Sara Nyberg i Borås och pappa Mikael Nyberg i Ulricehamn.",
+   "spans": [
+    [
+     30,
+     41,
+     "PERSON",
+     "Sara Nyberg",
+     0.999,
+     "ner"
+    ],
+    [
+     44,
+     49,
+     "CITY",
+     "Borås",
+     0.8,
+     "pattern"
+    ],
+    [
+     60,
+     73,
+     "PERSON",
+     "Mikael Nyberg",
+     0.999,
+     "ner"
+    ],
+    [
+     76,
+     86,
+     "CITY",
+     "Ulricehamn",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Vi rekommenderar Microsoft Teams för distansmöten.",
+   "spans": [
+    [
+     17,
+     26,
+     "COMPANY",
+     "Microsoft",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Lina på Hemköp i Sundsvall bekräftade beställningen.",
+   "spans": [
+    [
+     0,
+     4,
+     "PERSON",
+     "Lina",
+     0.999,
+     "ner"
+    ],
+    [
+     8,
+     14,
+     "COMPANY",
+     "Hemköp",
+     0.9,
+     "pattern"
+    ],
+    [
+     17,
+     26,
+     "CITY",
+     "Sundsvall",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Utredningen genomfördes av konsultfirman Ramböll på uppdrag av Trafikverket.",
+   "spans": [
+    [
+     41,
+     48,
+     "COMPANY",
+     "Ramböll",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     63,
+     75,
+     "COMPANY",
+     "Trafikverket",
+     0.999,
+     "product, platform or public agency (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Elias Holm, 34 år, arbetar som snickare.",
+   "spans": [
+    [
+     0,
+     10,
+     "PERSON",
+     "Elias Holm",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Han heter Ali Hussein och kom till Sverige från Somalia 2015.",
+   "spans": [
+    [
+     10,
+     21,
+     "PERSON",
+     "Ali Hussein",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     35,
+     42,
+     "CITY",
+     "Sverige",
+     0.999,
+     "country (kept by default)"
+    ],
+    [
+     48,
+     55,
+     "CITY",
+     "Somalia",
+     0.998,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Fru Lind ringde igen om grannen på Björkvägen 7.",
+   "spans": [
+    [
+     4,
+     8,
+     "PERSON",
+     "Lind",
+     0.998,
+     "ner"
+    ],
+    [
+     35,
+     47,
+     "STREET",
+     "Björkvägen 7",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kalle och Pelle spelar fotboll i IFK Norrköping.",
+   "spans": [
+    [
+     0,
+     5,
+     "PERSON",
+     "Kalle",
+     1.0,
+     "ner"
+    ],
+    [
+     10,
+     15,
+     "PERSON",
+     "Pelle",
+     1.0,
+     "ner"
+    ],
+    [
+     33,
+     47,
+     "COMPANY",
+     "IFK Norrköping",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Klarna och Spotify är två svenska teknikbolag.",
+   "spans": [
+    [
+     0,
+     6,
+     "COMPANY",
+     "Klarna",
+     0.9,
+     "pattern"
+    ],
+    [
+     11,
+     18,
+     "COMPANY",
+     "Spotify",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Please contact John Miller at 42 Baker Street, Manchester.",
+   "spans": [
+    [
+     15,
+     26,
+     "PERSON",
+     "John Miller",
+     0.998,
+     "ner"
+    ],
+    [
+     30,
+     45,
+     "STREET",
+     "42 Baker Street",
+     0.85,
+     "pattern"
+    ],
+    [
+     47,
+     57,
+     "CITY",
+     "Manchester",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Sarah O'Connor from Deloitte called yesterday about the audit.",
+   "spans": [
+    [
+     0,
+     14,
+     "PERSON",
+     "Sarah O'Connor",
+     0.999,
+     "ner"
+    ],
+    [
+     20,
+     28,
+     "COMPANY",
+     "Deloitte",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Our account at Barclays is managed by Priya Sharma.",
+   "spans": [
+    [
+     15,
+     23,
+     "COMPANY",
+     "Barclays",
+     0.9,
+     "pattern"
+    ],
+    [
+     38,
+     50,
+     "PERSON",
+     "Priya Sharma",
+     0.985,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Michael Chen worked as a senior engineer at Google in Zurich for five years.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Michael Chen",
+     1.0,
+     "ner"
+    ],
+    [
+     44,
+     50,
+     "COMPANY",
+     "Google",
+     0.9,
+     "pattern"
+    ],
+    [
+     54,
+     60,
+     "CITY",
+     "Zurich",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "References available on request from Emma Thompson, Head of HR at Unilever.",
+   "spans": [
+    [
+     37,
+     50,
+     "PERSON",
+     "Emma Thompson",
+     0.998,
+     "ner"
+    ],
+    [
+     66,
+     74,
+     "COMPANY",
+     "Unilever",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "I live at 15 Oak Avenue, Bristol, with my partner James.",
+   "spans": [
+    [
+     10,
+     23,
+     "STREET",
+     "15 Oak Avenue",
+     0.85,
+     "pattern"
+    ],
+    [
+     25,
+     32,
+     "CITY",
+     "Bristol",
+     0.8,
+     "pattern"
+    ],
+    [
+     50,
+     55,
+     "PERSON",
+     "James",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The meeting with Acme Logistics Ltd will take place in Rotterdam.",
+   "spans": [
+    [
+     17,
+     35,
+     "COMPANY",
+     "Acme Logistics Ltd",
+     0.9,
+     "pattern"
+    ],
+    [
+     55,
+     64,
+     "CITY",
+     "Rotterdam",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Experience: Software Developer, Spotify, Stockholm (2019–2023).",
+   "spans": [
+    [
+     32,
+     39,
+     "COMPANY",
+     "Spotify",
+     0.9,
+     "pattern"
+    ],
+    [
+     41,
+     50,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Skills: Python, Java, Docker, Kubernetes, Excel.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "David Okafor and Laura Martínez presented the results to the board.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "David Okafor",
+     1.0,
+     "ner"
+    ],
+    [
+     17,
+     31,
+     "PERSON",
+     "Laura Martínez",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Laura's manager approved the budget for the project.",
+   "spans": [
+    [
+     0,
+     5,
+     "PERSON",
+     "Laura",
+     0.994,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Contact: Thomas Weber, Siemens AG, Munich.",
+   "spans": [
+    [
+     9,
+     21,
+     "PERSON",
+     "Thomas Weber",
+     0.999,
+     "ner"
+    ],
+    [
+     23,
+     33,
+     "COMPANY",
+     "Siemens AG",
+     0.9,
+     "pattern"
+    ],
+    [
+     35,
+     41,
+     "CITY",
+     "Munich",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "We moved from Germany to Canada in 2010.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Dear Mr. Patel, thank you for your application.",
+   "spans": [
+    [
+     9,
+     14,
+     "PERSON",
+     "Patel",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kind regards, Oliver Bennett, Bennett & Clarke Solicitors.",
+   "spans": [
+    [
+     14,
+     28,
+     "PERSON",
+     "Oliver Bennett",
+     1.0,
+     "ner"
+    ],
+    [
+     30,
+     57,
+     "COMPANY",
+     "Bennett & Clarke Solicitors",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "She studied at the University of Edinburgh and later joined McKinsey.",
+   "spans": [
+    [
+     19,
+     42,
+     "COMPANY",
+     "University of Edinburgh",
+     0.906,
+     "ner"
+    ],
+    [
+     60,
+     68,
+     "COMPANY",
+     "McKinsey",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Send the invoice to Hannah Lee, 220 Market Street, San Francisco.",
+   "spans": [
+    [
+     20,
+     30,
+     "PERSON",
+     "Hannah Lee",
+     0.993,
+     "ner"
+    ],
+    [
+     32,
+     49,
+     "STREET",
+     "220 Market Street",
+     0.85,
+     "pattern"
+    ],
+    [
+     51,
+     64,
+     "CITY",
+     "San Francisco",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The project lead is Ahmed Khan; his deputy is Sofia Rossi.",
+   "spans": [
+    [
+     20,
+     30,
+     "PERSON",
+     "Ahmed Khan",
+     0.999,
+     "ner"
+    ],
+    [
+     46,
+     57,
+     "PERSON",
+     "Sofia Rossi",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Product owner for the Teams integration and Slack bot.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Mark Davies joined Vodafone in Newbury as a network analyst.",
+   "spans": [
+    [
+     0,
+     11,
+     "PERSON",
+     "Mark Davies",
+     1.0,
+     "ner"
+    ],
+    [
+     19,
+     27,
+     "COMPANY",
+     "Vodafone",
+     0.9,
+     "pattern"
+    ],
+    [
+     31,
+     38,
+     "CITY",
+     "Newbury",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "ANNA SVENSSON – CURRICULUM VITAE",
+   "spans": [
+    [
+     0,
+     13,
+     "PERSON",
+     "ANNA SVENSSON",
+     0.963,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Anna has ten years of experience in logistics at Volvo Cars in Gothenburg.",
+   "spans": [
+    [
+     0,
+     4,
+     "PERSON",
+     "Anna",
+     0.996,
+     "ner"
+    ],
+    [
+     49,
+     59,
+     "COMPANY",
+     "Volvo Cars",
+     0.9,
+     "pattern"
+    ],
+    [
+     63,
+     73,
+     "CITY",
+     "Gothenburg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Previously she worked for IKEA in Älmhult and for H&M in Stockholm.",
+   "spans": [
+    [
+     26,
+     30,
+     "COMPANY",
+     "IKEA",
+     0.9,
+     "pattern"
+    ],
+    [
+     34,
+     41,
+     "CITY",
+     "Älmhult",
+     0.8,
+     "pattern"
+    ],
+    [
+     50,
+     53,
+     "COMPANY",
+     "H&M",
+     0.9,
+     "pattern"
+    ],
+    [
+     57,
+     66,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Her supervisor, Dr. Björn Ekström, recommended her for promotion.",
+   "spans": [
+    [
+     20,
+     33,
+     "PERSON",
+     "Björn Ekström",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Languages: Swedish (native), English (fluent), German (basic).",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "The tenant, Robert Fischer, pays rent to Greystone Properties.",
+   "spans": [
+    [
+     12,
+     26,
+     "PERSON",
+     "Robert Fischer",
+     1.0,
+     "ner"
+    ],
+    [
+     41,
+     61,
+     "COMPANY",
+     "Greystone Properties",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Jessica and Tom Walker live in Leeds with their son Ben.",
+   "spans": [
+    [
+     0,
+     7,
+     "PERSON",
+     "Jessica",
+     0.999,
+     "ner"
+    ],
+    [
+     12,
+     22,
+     "PERSON",
+     "Tom Walker",
+     0.996,
+     "ner"
+    ],
+    [
+     31,
+     36,
+     "CITY",
+     "Leeds",
+     0.8,
+     "pattern"
+    ],
+    [
+     52,
+     55,
+     "PERSON",
+     "Ben",
+     0.997,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Call Maria at the Lisbon office if Pedro is unavailable.",
+   "spans": [
+    [
+     5,
+     10,
+     "PERSON",
+     "Maria",
+     0.999,
+     "ner"
+    ],
+    [
+     18,
+     24,
+     "CITY",
+     "Lisbon",
+     0.8,
+     "pattern"
+    ],
+    [
+     35,
+     40,
+     "PERSON",
+     "Pedro",
+     0.998,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The contract between Northwind Traders and Fabrikam Inc. was signed in March.",
+   "spans": [
+    [
+     21,
+     38,
+     "COMPANY",
+     "Northwind Traders",
+     0.964,
+     "ner"
+    ],
+    [
+     43,
+     56,
+     "COMPANY",
+     "Fabrikam Inc.",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Feedback from Chloe Dubois: the workshop in Lyon was excellent.",
+   "spans": [
+    [
+     14,
+     26,
+     "PERSON",
+     "Chloe Dubois",
+     0.997,
+     "ner"
+    ],
+    [
+     44,
+     48,
+     "CITY",
+     "Lyon",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kandidaten Erik Lundgren har arbetat som Senior Consultant at Accenture in London.",
+   "spans": [
+    [
+     11,
+     24,
+     "PERSON",
+     "Erik Lundgren",
+     1.0,
+     "ner"
+    ],
+    [
+     62,
+     71,
+     "COMPANY",
+     "Accenture",
+     0.9,
+     "pattern"
+    ],
+    [
+     75,
+     81,
+     "CITY",
+     "London",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mötet med John Smith från Microsoft hölls i Kista.",
+   "spans": [
+    [
+     10,
+     20,
+     "PERSON",
+     "John Smith",
+     0.998,
+     "ner"
+    ],
+    [
+     26,
+     35,
+     "COMPANY",
+     "Microsoft",
+     0.9,
+     "pattern"
+    ],
+    [
+     44,
+     49,
+     "CITY",
+     "Kista",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "CV: Sofia Karlsson, Project Manager, Ericsson, Lund. Referenser: Peter Holm.",
+   "spans": [
+    [
+     4,
+     18,
+     "PERSON",
+     "Sofia Karlsson",
+     0.999,
+     "ner"
+    ],
+    [
+     37,
+     45,
+     "COMPANY",
+     "Ericsson",
+     0.9,
+     "pattern"
+    ],
+    [
+     47,
+     51,
+     "CITY",
+     "Lund",
+     0.8,
+     "pattern"
+    ],
+    [
+     65,
+     75,
+     "PERSON",
+     "Peter Holm",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Sofia led the migration to Azure together with Daniel Weiss from Zurich.",
+   "spans": [
+    [
+     0,
+     5,
+     "PERSON",
+     "Sofia",
+     0.8,
+     "ner"
+    ],
+    [
+     47,
+     59,
+     "PERSON",
+     "Daniel Weiss",
+     0.999,
+     "ner"
+    ],
+    [
+     65,
+     71,
+     "CITY",
+     "Zurich",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Per Andersson, Head of Sales at Atlas Copco, bor i Täby.",
+   "spans": [
+    [
+     0,
+     13,
+     "PERSON",
+     "Per Andersson",
+     1.0,
+     "ner"
+    ],
+    [
+     32,
+     43,
+     "COMPANY",
+     "Atlas Copco",
+     0.9,
+     "pattern"
+    ],
+    [
+     51,
+     55,
+     "CITY",
+     "Täby",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Please send Lindqvists rapport to Mary Johnson before Friday.",
+   "spans": [
+    [
+     12,
+     22,
+     "PERSON",
+     "Lindqvists",
+     0.938,
+     "ner"
+    ],
+    [
+     34,
+     46,
+     "PERSON",
+     "Mary Johnson",
+     0.989,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Anställd: Hanna Berg. Manager: George Wilson (London office).",
+   "spans": [
+    [
+     10,
+     20,
+     "PERSON",
+     "Hanna Berg",
+     1.0,
+     "ner"
+    ],
+    [
+     31,
+     44,
+     "PERSON",
+     "George Wilson",
+     0.999,
+     "ner"
+    ],
+    [
+     46,
+     52,
+     "CITY",
+     "London",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Erfarenhet: Backend developer på Klarna, Stockholm, och King, Malmö.",
+   "spans": [
+    [
+     33,
+     39,
+     "COMPANY",
+     "Klarna",
+     0.9,
+     "pattern"
+    ],
+    [
+     41,
+     50,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ],
+    [
+     56,
+     60,
+     "COMPANY",
+     "King",
+     0.9,
+     "pattern"
+    ],
+    [
+     62,
+     67,
+     "CITY",
+     "Malmö",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Referens: Karin Öberg, karin.oberg@example.se, Sandvik Coromant, Sandviken.",
+   "spans": [
+    [
+     10,
+     21,
+     "PERSON",
+     "Karin Öberg",
+     1.0,
+     "ner"
+    ],
+    [
+     23,
+     45,
+     "EMAIL",
+     "karin.oberg@example.se",
+     1.0,
+     "regex"
+    ],
+    [
+     47,
+     63,
+     "COMPANY",
+     "Sandvik Coromant",
+     0.9,
+     "pattern"
+    ],
+    [
+     65,
+     74,
+     "CITY",
+     "Sandviken",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The client, Gustav Ahlström, owns a summer house on Gotland.",
+   "spans": [
+    [
+     12,
+     27,
+     "PERSON",
+     "Gustav Ahlström",
+     1.0,
+     "ner"
+    ],
+    [
+     52,
+     59,
+     "CITY",
+     "Gotland",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Möte med Ahmed och Lisa från Capgemini på Vasagatan 10.",
+   "spans": [
+    [
+     9,
+     14,
+     "PERSON",
+     "Ahmed",
+     0.964,
+     "ner"
+    ],
+    [
+     19,
+     23,
+     "PERSON",
+     "Lisa",
+     1.0,
+     "ner"
+    ],
+    [
+     29,
+     38,
+     "COMPANY",
+     "Capgemini",
+     0.9,
+     "pattern"
+    ],
+    [
+     42,
+     54,
+     "STREET",
+     "Vasagatan 10",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Rekommendation från professor Jane Goodwin vid Uppsala universitet.",
+   "spans": [
+    [
+     30,
+     42,
+     "PERSON",
+     "Jane Goodwin",
+     0.999,
+     "ner"
+    ],
+    [
+     47,
+     66,
+     "COMPANY",
+     "Uppsala universitet",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  }
+ ],
+ "heldout": [
+  {
+   "text": "Mattias Lönnberg anställdes som lagerchef hos Frakt & Logistik Norden AB i Jönköping.",
+   "spans": [
+    [
+     0,
+     16,
+     "PERSON",
+     "Mattias Lönnberg",
+     1.0,
+     "ner"
+    ],
+    [
+     46,
+     72,
+     "COMPANY",
+     "Frakt & Logistik Norden AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     75,
+     84,
+     "CITY",
+     "Jönköping",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hans fru, Petra Lönnberg, arbetar på Region Jönköpings län.",
+   "spans": [
+    [
+     10,
+     24,
+     "PERSON",
+     "Petra Lönnberg",
+     0.999,
+     "ner"
+    ],
+    [
+     37,
+     58,
+     "CITY",
+     "Region Jönköpings län",
+     0.971,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mattias lön betalas av Handelsbanken till ett konto i Gränna.",
+   "spans": [
+    [
+     0,
+     7,
+     "PERSON",
+     "Mattias",
+     0.998,
+     "ner"
+    ],
+    [
+     23,
+     36,
+     "COMPANY",
+     "Handelsbanken",
+     0.9,
+     "pattern"
+    ],
+    [
+     54,
+     60,
+     "CITY",
+     "Gränna",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hyresgästen Ronja Strand bor på Vintervägen 14 i Bollebygd.",
+   "spans": [
+    [
+     12,
+     24,
+     "PERSON",
+     "Ronja Strand",
+     0.996,
+     "ner"
+    ],
+    [
+     32,
+     46,
+     "STREET",
+     "Vintervägen 14",
+     0.9,
+     "pattern"
+    ],
+    [
+     49,
+     58,
+     "CITY",
+     "Bollebygd",
+     0.998,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Ronjas hyresvärd är Bostadsbolaget Hemma i Väst.",
+   "spans": [
+    [
+     0,
+     6,
+     "PERSON",
+     "Ronjas",
+     0.971,
+     "ner"
+    ],
+    [
+     20,
+     47,
+     "COMPANY",
+     "Bostadsbolaget Hemma i Väst",
+     0.979,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "ÄRENDE: TOVE LINDHOLM – ANSÖKAN OM FÖRSÖRJNINGSSTÖD",
+   "spans": [
+    [
+     8,
+     21,
+     "PERSON",
+     "TOVE LINDHOLM",
+     0.945,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Tove har två barn, Alvin och Majken, som går i förskola i Kortedala.",
+   "spans": [
+    [
+     0,
+     4,
+     "PERSON",
+     "Tove",
+     1.0,
+     "ner"
+    ],
+    [
+     19,
+     24,
+     "PERSON",
+     "Alvin",
+     0.935,
+     "ner"
+    ],
+    [
+     29,
+     35,
+     "PERSON",
+     "Majken",
+     0.935,
+     "ner"
+    ],
+    [
+     58,
+     67,
+     "CITY",
+     "Kortedala",
+     0.996,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Socialsekreterare Oskar Wahlberg träffade Lindholm den 3 april.",
+   "spans": [
+    [
+     18,
+     32,
+     "PERSON",
+     "Oskar Wahlberg",
+     1.0,
+     "ner"
+    ],
+    [
+     42,
+     50,
+     "PERSON",
+     "Lindholm",
+     0.996,
+     "ner"
+    ],
+    [
+     55,
+     63,
+     "DATE",
+     "3 april.",
+     0.7,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Wahlbergs bedömning är att stödet ska beviljas.",
+   "spans": [
+    [
+     0,
+     9,
+     "PERSON",
+     "Wahlbergs",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Avtalet gäller mellan Gnosjö Plast och Metall AB och Ylva Sandström.",
+   "spans": [
+    [
+     22,
+     48,
+     "COMPANY",
+     "Gnosjö Plast och Metall AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     53,
+     67,
+     "PERSON",
+     "Ylva Sandström",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Ylva har tidigare varit anställd vid Husqvarna i Huskvarna.",
+   "spans": [
+    [
+     0,
+     4,
+     "PERSON",
+     "Ylva",
+     1.0,
+     "ner"
+    ],
+    [
+     37,
+     46,
+     "COMPANY",
+     "Husqvarna",
+     0.9,
+     "pattern"
+    ],
+    [
+     49,
+     58,
+     "CITY",
+     "Huskvarna",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Leveransen från Blomsterlandet till Tegnérgatan 8 försenades.",
+   "spans": [
+    [
+     16,
+     30,
+     "CITY",
+     "Blomsterlandet",
+     0.983,
+     "ner"
+    ],
+    [
+     36,
+     49,
+     "STREET",
+     "Tegnérgatan 8",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Vittnet, Sixten Ågren, såg bilen vid Ica Maxi i Haninge.",
+   "spans": [
+    [
+     9,
+     21,
+     "PERSON",
+     "Sixten Ågren",
+     1.0,
+     "ner"
+    ],
+    [
+     37,
+     45,
+     "COMPANY",
+     "Ica Maxi",
+     0.9,
+     "pattern"
+    ],
+    [
+     48,
+     55,
+     "CITY",
+     "Haninge",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kontaktperson på Peab är Ulrika Fransson.",
+   "spans": [
+    [
+     17,
+     21,
+     "COMPANY",
+     "Peab",
+     0.9,
+     "pattern"
+    ],
+    [
+     25,
+     40,
+     "PERSON",
+     "Ulrika Fransson",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Vi bokade konferensen på Hotell Tylösand utanför Halmstad.",
+   "spans": [
+    [
+     25,
+     40,
+     "STREET",
+     "Hotell Tylösand",
+     0.998,
+     "ner"
+    ],
+    [
+     49,
+     57,
+     "CITY",
+     "Halmstad",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mötet flyttades till fredag på grund av sjukdom.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Rapporten skickades till Skolinspektionen och Arbetsförmedlingen.",
+   "spans": [],
+   "candidates": [
+    [
+     25,
+     41,
+     "COMPANY",
+     "Skolinspektionen",
+     0.993,
+     "product, platform or public agency (kept by default)"
+    ],
+    [
+     46,
+     64,
+     "COMPANY",
+     "Arbetsförmedlingen",
+     0.974,
+     "product, platform or public agency (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Barnets pappa, Hassan Yusuf, bor i Hjällbo sedan 2018.",
+   "spans": [
+    [
+     15,
+     27,
+     "PERSON",
+     "Hassan Yusuf",
+     1.0,
+     "ner"
+    ],
+    [
+     35,
+     42,
+     "CITY",
+     "Hjällbo",
+     0.991,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Yusufs advokat från Advokatfirman Lindahl begärde anstånd.",
+   "spans": [
+    [
+     0,
+     6,
+     "PERSON",
+     "Yusufs",
+     0.96,
+     "ner"
+    ],
+    [
+     20,
+     41,
+     "COMPANY",
+     "Advokatfirman Lindahl",
+     0.996,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Agnes-Maria Kullberg är ordförande i Bostadsrättsföreningen Ekbacken.",
+   "spans": [
+    [
+     0,
+     20,
+     "PERSON",
+     "Agnes-Maria Kullberg",
+     0.999,
+     "ner"
+    ],
+    [
+     37,
+     68,
+     "COMPANY",
+     "Bostadsrättsföreningen Ekbacken",
+     0.998,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Please forward the report to Gareth Hughes at Pinewood Analytics in Swindon.",
+   "spans": [
+    [
+     29,
+     42,
+     "PERSON",
+     "Gareth Hughes",
+     0.912,
+     "ner"
+    ],
+    [
+     46,
+     64,
+     "COMPANY",
+     "Pinewood Analytics",
+     0.8,
+     "pattern"
+    ],
+    [
+     68,
+     75,
+     "CITY",
+     "Swindon",
+     0.997,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Gareth's colleague Nadia Rahman will cover while he is away.",
+   "spans": [
+    [
+     0,
+     6,
+     "PERSON",
+     "Gareth",
+     0.981,
+     "ner"
+    ],
+    [
+     19,
+     31,
+     "PERSON",
+     "Nadia Rahman",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Experience: Data Scientist, Zalando, Berlin; Analyst, Booking.com, Amsterdam.",
+   "spans": [
+    [
+     28,
+     35,
+     "CITY",
+     "Zalando",
+     0.742,
+     "ner"
+    ],
+    [
+     37,
+     43,
+     "CITY",
+     "Berlin",
+     0.8,
+     "pattern"
+    ],
+    [
+     54,
+     65,
+     "COMPANY",
+     "Booking.com",
+     0.8,
+     "pattern"
+    ],
+    [
+     67,
+     76,
+     "CITY",
+     "Amsterdam",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The property at 7 Willow Close, Harrogate, is owned by Edward and Fiona Grant.",
+   "spans": [
+    [
+     16,
+     30,
+     "STREET",
+     "7 Willow Close",
+     0.85,
+     "pattern"
+    ],
+    [
+     32,
+     41,
+     "CITY",
+     "Harrogate",
+     0.999,
+     "ner"
+    ],
+    [
+     55,
+     61,
+     "PERSON",
+     "Edward",
+     0.999,
+     "ner"
+    ],
+    [
+     66,
+     77,
+     "PERSON",
+     "Fiona Grant",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Referee: Professor Alan Whitaker, University of Leicester.",
+   "spans": [
+    [
+     19,
+     32,
+     "PERSON",
+     "Alan Whitaker",
+     0.999,
+     "ner"
+    ],
+    [
+     34,
+     57,
+     "COMPANY",
+     "University of Leicester",
+     0.958,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "She interned at Rolls-Royce in Derby before joining Arup.",
+   "spans": [
+    [
+     16,
+     27,
+     "COMPANY",
+     "Rolls-Royce",
+     0.7,
+     "pattern"
+    ],
+    [
+     31,
+     36,
+     "CITY",
+     "Derby",
+     0.989,
+     "ner"
+    ],
+    [
+     52,
+     56,
+     "COMPANY",
+     "Arup",
+     0.7,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Meeting notes: Kenji Watanabe (Toyota) and Lucia Ferreira (Galp) agreed on the pilot.",
+   "spans": [
+    [
+     15,
+     29,
+     "PERSON",
+     "Kenji Watanabe",
+     0.963,
+     "ner"
+    ],
+    [
+     31,
+     37,
+     "COMPANY",
+     "Toyota",
+     0.75,
+     "pattern"
+    ],
+    [
+     43,
+     57,
+     "PERSON",
+     "Lucia Ferreira",
+     0.999,
+     "ner"
+    ],
+    [
+     59,
+     63,
+     "COMPANY",
+     "Galp",
+     0.75,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Skills: SQL, Power BI, Tableau, Jira, Confluence.",
+   "spans": [],
+   "candidates": [
+    [
+     23,
+     30,
+     "CITY",
+     "Tableau",
+     0.427,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "On Tuesday the team travelled to Porto for the kickoff.",
+   "spans": [
+    [
+     33,
+     38,
+     "CITY",
+     "Porto",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Contact Marcus Brown on his mobile after 5 pm.",
+   "spans": [
+    [
+     8,
+     20,
+     "PERSON",
+     "Marcus Brown",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Applicant: ISABELLA MORENO, Valencia.",
+   "spans": [
+    [
+     11,
+     26,
+     "PERSON",
+     "ISABELLA MORENO",
+     0.999,
+     "ner"
+    ],
+    [
+     28,
+     36,
+     "CITY",
+     "Valencia",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Isabella relocated from Spain to Sweden in 2021.",
+   "spans": [
+    [
+     0,
+     8,
+     "PERSON",
+     "Isabella",
+     0.99,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     24,
+     29,
+     "CITY",
+     "Spain",
+     0.993,
+     "country (kept by default)"
+    ],
+    [
+     33,
+     39,
+     "CITY",
+     "Sweden",
+     0.978,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Invoices are processed by Stellar Freight Ltd, 9 Dock Road, Southampton.",
+   "spans": [
+    [
+     26,
+     45,
+     "COMPANY",
+     "Stellar Freight Ltd",
+     0.9,
+     "pattern"
+    ],
+    [
+     47,
+     58,
+     "STREET",
+     "9 Dock Road",
+     0.85,
+     "pattern"
+    ],
+    [
+     60,
+     71,
+     "CITY",
+     "Southampton",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Thanks to Wei Zhang and the Shenzhen team for their support.",
+   "spans": [
+    [
+     10,
+     19,
+     "PERSON",
+     "Wei Zhang",
+     0.956,
+     "ner"
+    ],
+    [
+     28,
+     36,
+     "CITY",
+     "Shenzhen",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Our landlord, Mrs. Abigail Turner, lives in Bath.",
+   "spans": [
+    [
+     19,
+     33,
+     "PERSON",
+     "Abigail Turner",
+     1.0,
+     "ner"
+    ],
+    [
+     44,
+     48,
+     "CITY",
+     "Bath",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kandidaten Moa Hedberg har en master från Imperial College London.",
+   "spans": [
+    [
+     11,
+     22,
+     "PERSON",
+     "Moa Hedberg",
+     0.999,
+     "ner"
+    ],
+    [
+     42,
+     65,
+     "COMPANY",
+     "Imperial College London",
+     0.931,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Moa worked as a consultant at Netlight in Stockholm and Oslo.",
+   "spans": [
+    [
+     0,
+     3,
+     "PERSON",
+     "Moa",
+     0.958,
+     "ner"
+    ],
+    [
+     30,
+     38,
+     "COMPANY",
+     "Netlight",
+     0.7,
+     "pattern"
+    ],
+    [
+     42,
+     51,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ],
+    [
+     56,
+     60,
+     "CITY",
+     "Oslo",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Referens: Daniel Oyelaran, Engineering Manager, Spotify, London.",
+   "spans": [
+    [
+     10,
+     25,
+     "PERSON",
+     "Daniel Oyelaran",
+     0.999,
+     "ner"
+    ],
+    [
+     48,
+     55,
+     "COMPANY",
+     "Spotify",
+     0.9,
+     "pattern"
+    ],
+    [
+     57,
+     63,
+     "CITY",
+     "London",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Please book a room for Viktor Engström and Chloe Martin in Malmö.",
+   "spans": [
+    [
+     23,
+     38,
+     "PERSON",
+     "Viktor Engström",
+     0.999,
+     "ner"
+    ],
+    [
+     43,
+     55,
+     "PERSON",
+     "Chloe Martin",
+     0.999,
+     "ner"
+    ],
+    [
+     59,
+     64,
+     "CITY",
+     "Malmö",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hyreskontraktet för Riddargatan 22 undertecknades av James O'Neill.",
+   "spans": [
+    [
+     20,
+     34,
+     "STREET",
+     "Riddargatan 22",
+     0.9,
+     "pattern"
+    ],
+    [
+     53,
+     66,
+     "PERSON",
+     "James O'Neill",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  }
+ ],
+ "heldout2": [
+  {
+   "text": "After graduating, Priya Raman joined Deloitte as a junior auditor.",
+   "spans": [
+    [
+     18,
+     29,
+     "PERSON",
+     "Priya Raman",
+     0.983,
+     "ner"
+    ],
+    [
+     37,
+     45,
+     "COMPANY",
+     "Deloitte",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Tom Ashworth spent six years at Unilever before moving to Leeds.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Tom Ashworth",
+     0.999,
+     "ner"
+    ],
+    [
+     32,
+     40,
+     "COMPANY",
+     "Unilever",
+     0.9,
+     "pattern"
+    ],
+    [
+     58,
+     63,
+     "CITY",
+     "Leeds",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Attendees: Sarah Okafor (Barclays), Liam Doyle (Accenture) and Mei Chen.",
+   "spans": [
+    [
+     11,
+     23,
+     "PERSON",
+     "Sarah Okafor",
+     0.998,
+     "ner"
+    ],
+    [
+     25,
+     33,
+     "COMPANY",
+     "Barclays",
+     0.9,
+     "pattern"
+    ],
+    [
+     36,
+     46,
+     "PERSON",
+     "Liam Doyle",
+     0.997,
+     "ner"
+    ],
+    [
+     48,
+     57,
+     "COMPANY",
+     "Accenture",
+     0.9,
+     "pattern"
+    ],
+    [
+     63,
+     71,
+     "PERSON",
+     "Mei Chen",
+     0.988,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The invoice was issued by Harbourview Logistics to our office in Bristol.",
+   "spans": [
+    [
+     26,
+     47,
+     "COMPANY",
+     "Harbourview Logistics",
+     0.8,
+     "pattern"
+    ],
+    [
+     65,
+     72,
+     "CITY",
+     "Bristol",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Daniel Price works for Expedia.com in their Seattle branch.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Daniel Price",
+     0.999,
+     "ner"
+    ],
+    [
+     23,
+     34,
+     "COMPANY",
+     "Expedia.com",
+     0.8,
+     "pattern"
+    ],
+    [
+     44,
+     51,
+     "CITY",
+     "Seattle",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "She previously interned at Hewlett-Packard and later at Siemens.",
+   "spans": [
+    [
+     27,
+     42,
+     "COMPANY",
+     "Hewlett-Packard",
+     0.7,
+     "pattern"
+    ],
+    [
+     56,
+     63,
+     "COMPANY",
+     "Siemens",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Contact Oliver Grant at Northbridge Consulting for the pricing sheet.",
+   "spans": [
+    [
+     8,
+     20,
+     "PERSON",
+     "Oliver Grant",
+     0.999,
+     "ner"
+    ],
+    [
+     24,
+     46,
+     "COMPANY",
+     "Northbridge Consulting",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "We use Microsoft Excel and Slack for most of our planning.",
+   "spans": [
+    [
+     7,
+     16,
+     "COMPANY",
+     "Microsoft",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The meeting is on Monday in March, unless Christmas plans interfere.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Experience: Product Manager, Spotify, London; Engineer, Klarna, Berlin.",
+   "spans": [
+    [
+     29,
+     36,
+     "COMPANY",
+     "Spotify",
+     0.9,
+     "pattern"
+    ],
+    [
+     38,
+     44,
+     "CITY",
+     "London",
+     0.8,
+     "pattern"
+    ],
+    [
+     56,
+     62,
+     "COMPANY",
+     "Klarna",
+     0.9,
+     "pattern"
+    ],
+    [
+     64,
+     70,
+     "CITY",
+     "Berlin",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     46,
+     54,
+     "PERSON",
+     "Engineer",
+     0.336,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "Grace Holloway lives at 22 Elm Grove, Cambridge, with her partner Ben.",
+   "spans": [
+    [
+     0,
+     14,
+     "PERSON",
+     "Grace Holloway",
+     0.999,
+     "ner"
+    ],
+    [
+     24,
+     36,
+     "STREET",
+     "22 Elm Grove",
+     0.85,
+     "pattern"
+    ],
+    [
+     38,
+     47,
+     "CITY",
+     "Cambridge",
+     0.8,
+     "pattern"
+    ],
+    [
+     66,
+     69,
+     "PERSON",
+     "Ben",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The contract between Redwood Capital Partners and Ilse Brandt was signed in Munich.",
+   "spans": [
+    [
+     21,
+     45,
+     "COMPANY",
+     "Redwood Capital Partners",
+     0.8,
+     "pattern"
+    ],
+    [
+     50,
+     61,
+     "PERSON",
+     "Ilse Brandt",
+     0.999,
+     "ner"
+    ],
+    [
+     76,
+     82,
+     "CITY",
+     "Munich",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "He studied in France and Germany before working in Canada.",
+   "spans": [],
+   "candidates": [
+    [
+     14,
+     20,
+     "CITY",
+     "France",
+     0.452,
+     "low model confidence"
+    ],
+    [
+     51,
+     57,
+     "CITY",
+     "Canada",
+     0.992,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Our auditors from KPMG flagged two issues in the Q3 report.",
+   "spans": [
+    [
+     18,
+     22,
+     "COMPANY",
+     "KPMG",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Laura Mendes was hired by Vodafone after an internship with Ericsson.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Laura Mendes",
+     1.0,
+     "ner"
+    ],
+    [
+     26,
+     34,
+     "COMPANY",
+     "Vodafone",
+     0.9,
+     "pattern"
+    ],
+    [
+     60,
+     68,
+     "COMPANY",
+     "Ericsson",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Please send the signed form to Hannah Whitfield by Friday.",
+   "spans": [
+    [
+     31,
+     47,
+     "PERSON",
+     "Hannah Whitfield",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     51,
+     57,
+     "PERSON",
+     "Friday",
+     0.473,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "Supplier: Bluestone Systems Ltd, 4 Mill Lane, Norwich.",
+   "spans": [
+    [
+     10,
+     31,
+     "COMPANY",
+     "Bluestone Systems Ltd",
+     0.9,
+     "pattern"
+    ],
+    [
+     33,
+     44,
+     "STREET",
+     "4 Mill Lane",
+     0.85,
+     "pattern"
+    ],
+    [
+     46,
+     53,
+     "CITY",
+     "Norwich",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Marcus Lee left Tesla in 2021 and co-founded Brightleaf Labs.",
+   "spans": [
+    [
+     0,
+     10,
+     "PERSON",
+     "Marcus Lee",
+     1.0,
+     "ner"
+    ],
+    [
+     16,
+     21,
+     "COMPANY",
+     "Tesla",
+     0.7,
+     "pattern"
+    ],
+    [
+     45,
+     60,
+     "COMPANY",
+     "Brightleaf Labs",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The referee, Dr. Alan Pierce of Imperial College, confirmed the results.",
+   "spans": [
+    [
+     17,
+     28,
+     "PERSON",
+     "Alan Pierce",
+     0.997,
+     "ner"
+    ],
+    [
+     32,
+     48,
+     "COMPANY",
+     "Imperial College",
+     0.871,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "I wrote the summary in English and shared it on Teams with the team.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Funding came from Wellcome Trust and a grant handled by Nadia Rossi.",
+   "spans": [
+    [
+     18,
+     32,
+     "COMPANY",
+     "Wellcome Trust",
+     0.8,
+     "pattern"
+    ],
+    [
+     56,
+     67,
+     "PERSON",
+     "Nadia Rossi",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Chris Morgan, a consultant at Capgemini, reviewed the migration plan.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Chris Morgan",
+     1.0,
+     "ner"
+    ],
+    [
+     30,
+     39,
+     "COMPANY",
+     "Capgemini",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Quarterly sales grew in Europe and Asia despite the strong dollar.",
+   "spans": [],
+   "candidates": [
+    [
+     24,
+     30,
+     "CITY",
+     "Europe",
+     0.969,
+     "country (kept by default)"
+    ],
+    [
+     35,
+     39,
+     "CITY",
+     "Asia",
+     0.448,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "Emma Novak's manager at Airbnb approved the remote-work request.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Emma Novak's",
+     0.901,
+     "ner"
+    ],
+    [
+     24,
+     30,
+     "COMPANY",
+     "Airbnb",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Rachel Kim and her brother Joseph moved from Toronto to Dublin.",
+   "spans": [
+    [
+     0,
+     10,
+     "PERSON",
+     "Rachel Kim",
+     1.0,
+     "ner"
+    ],
+    [
+     27,
+     33,
+     "PERSON",
+     "Joseph",
+     0.99,
+     "ner"
+    ],
+    [
+     45,
+     52,
+     "CITY",
+     "Toronto",
+     0.8,
+     "pattern"
+    ],
+    [
+     56,
+     62,
+     "CITY",
+     "Dublin",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Elsa Bergström började på Volvo Cars i Torslanda förra året.",
+   "spans": [
+    [
+     0,
+     14,
+     "PERSON",
+     "Elsa Bergström",
+     1.0,
+     "ner"
+    ],
+    [
+     26,
+     36,
+     "COMPANY",
+     "Volvo Cars",
+     0.9,
+     "pattern"
+    ],
+    [
+     39,
+     48,
+     "CITY",
+     "Torslanda",
+     0.998,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hyresavtalet för Lövängsgatan 3 tecknades med Fastighets AB Eken.",
+   "spans": [
+    [
+     17,
+     31,
+     "STREET",
+     "Lövängsgatan 3",
+     0.9,
+     "pattern"
+    ],
+    [
+     46,
+     64,
+     "COMPANY",
+     "Fastighets AB Eken",
+     0.993,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kalle Nyström arbetar som säljare hos Elgiganten i Borås.",
+   "spans": [
+    [
+     0,
+     13,
+     "PERSON",
+     "Kalle Nyström",
+     1.0,
+     "ner"
+    ],
+    [
+     38,
+     48,
+     "COMPANY",
+     "Elgiganten",
+     0.985,
+     "ner"
+    ],
+    [
+     51,
+     56,
+     "CITY",
+     "Borås",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mötet hölls på måndagen och protokollet skrevs i Word.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Saga Lindqvists mamma, Ingrid, bor kvar i Härnösand.",
+   "spans": [
+    [
+     0,
+     15,
+     "PERSON",
+     "Saga Lindqvists",
+     1.0,
+     "ner"
+    ],
+    [
+     23,
+     29,
+     "PERSON",
+     "Ingrid",
+     1.0,
+     "ner"
+    ],
+    [
+     42,
+     51,
+     "CITY",
+     "Härnösand",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Ärendet handläggs av Försäkringskassan och Johan Ek är kontaktperson.",
+   "spans": [
+    [
+     43,
+     51,
+     "PERSON",
+     "Johan Ek",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     21,
+     38,
+     "COMPANY",
+     "Försäkringskassan",
+     0.998,
+     "product, platform or public agency (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Ombud för kärandena är advokat Maria Sandell, Advokatfirman Lindahl.",
+   "spans": [
+    [
+     31,
+     44,
+     "PERSON",
+     "Maria Sandell",
+     0.999,
+     "ner"
+    ],
+    [
+     46,
+     59,
+     "COMPANY",
+     "Advokatfirman",
+     0.756,
+     "ner"
+    ],
+    [
+     60,
+     67,
+     "PERSON",
+     "Lindahl",
+     0.781,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Björn och Annika Holm äger en sommarstuga utanför Trosa.",
+   "spans": [
+    [
+     0,
+     5,
+     "PERSON",
+     "Björn",
+     1.0,
+     "ner"
+    ],
+    [
+     10,
+     21,
+     "PERSON",
+     "Annika Holm",
+     1.0,
+     "ner"
+    ],
+    [
+     50,
+     55,
+     "CITY",
+     "Trosa",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Leverantören Nordisk Kyl & Värme AB har sitt säte i Umeå.",
+   "spans": [
+    [
+     13,
+     35,
+     "COMPANY",
+     "Nordisk Kyl & Värme AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     52,
+     56,
+     "CITY",
+     "Umeå",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Hon flyttade från Norge till Sverige och jobbar nu på ICA.",
+   "spans": [
+    [
+     54,
+     57,
+     "COMPANY",
+     "ICA",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     18,
+     23,
+     "CITY",
+     "Norge",
+     0.998,
+     "country (kept by default)"
+    ],
+    [
+     29,
+     36,
+     "CITY",
+     "Sverige",
+     0.998,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "Pojken, Viktor Åman, går i årskurs fyra på Ekbackeskolan.",
+   "spans": [
+    [
+     8,
+     19,
+     "PERSON",
+     "Viktor Åman",
+     0.999,
+     "ner"
+    ],
+    [
+     43,
+     56,
+     "CITY",
+     "Ekbackeskolan",
+     0.977,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Fakturan skickades till Gustav Hedlund, Storgatan 8, Skellefteå.",
+   "spans": [
+    [
+     24,
+     38,
+     "PERSON",
+     "Gustav Hedlund",
+     0.998,
+     "ner"
+    ],
+    [
+     40,
+     51,
+     "STREET",
+     "Storgatan 8",
+     0.9,
+     "pattern"
+    ],
+    [
+     53,
+     63,
+     "CITY",
+     "Skellefteå",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Under januari och februari sköttes kontakten via Teams.",
+   "spans": [],
+   "candidates": [
+    [
+     49,
+     54,
+     "PERSON",
+     "Teams",
+     0.468,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "LINNÉA FORSBERG har sagt upp sin anställning hos Postnord.",
+   "spans": [
+    [
+     0,
+     15,
+     "PERSON",
+     "LINNÉA FORSBERG",
+     1.0,
+     "ner"
+    ],
+    [
+     49,
+     57,
+     "COMPANY",
+     "Postnord",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Avtalet med Byggmästarna i Mälardalen AB avslutades i maj.",
+   "spans": [
+    [
+     12,
+     40,
+     "COMPANY",
+     "Byggmästarna i Mälardalen AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Johanna Berg (Spotify) presenterade resultaten för styrelsen.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Johanna Berg",
+     1.0,
+     "ner"
+    ],
+    [
+     14,
+     21,
+     "COMPANY",
+     "Spotify",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Erik Sandberg worked at Scania in Södertälje before joining Google.",
+   "spans": [
+    [
+     0,
+     13,
+     "PERSON",
+     "Erik Sandberg",
+     1.0,
+     "ner"
+    ],
+    [
+     24,
+     30,
+     "COMPANY",
+     "Scania",
+     0.9,
+     "pattern"
+    ],
+    [
+     34,
+     44,
+     "CITY",
+     "Södertälje",
+     0.8,
+     "pattern"
+    ],
+    [
+     60,
+     66,
+     "COMPANY",
+     "Google",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Referens: Anders Wikström, Head of Sales at Atlas Copco, Nacka.",
+   "spans": [
+    [
+     10,
+     25,
+     "PERSON",
+     "Anders Wikström",
+     1.0,
+     "ner"
+    ],
+    [
+     44,
+     55,
+     "COMPANY",
+     "Atlas Copco",
+     0.9,
+     "pattern"
+    ],
+    [
+     57,
+     62,
+     "CITY",
+     "Nacka",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Malin Ekdahl is moving to Oslo to work for Equinor.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Malin Ekdahl",
+     1.0,
+     "ner"
+    ],
+    [
+     26,
+     30,
+     "CITY",
+     "Oslo",
+     0.8,
+     "pattern"
+    ],
+    [
+     43,
+     50,
+     "COMPANY",
+     "Equinor",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kontaktperson på Fjällräven: Oskar Lund, oskar is available on Tuesdays.",
+   "spans": [
+    [
+     17,
+     27,
+     "CITY",
+     "Fjällräven",
+     0.952,
+     "ner"
+    ],
+    [
+     29,
+     39,
+     "PERSON",
+     "Oskar Lund",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "The tender was won by Westgate Engineering over two Swedish rivals.",
+   "spans": [
+    [
+     22,
+     42,
+     "COMPANY",
+     "Westgate Engineering",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Sophie Turner-Hale has been with Lloyds for nine years.",
+   "spans": [
+    [
+     0,
+     18,
+     "PERSON",
+     "Sophie Turner-Hale",
+     0.968,
+     "ner"
+    ],
+    [
+     33,
+     39,
+     "PERSON",
+     "Lloyds",
+     0.813,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Lunch at Nando's was paid for by Kevin Walsh.",
+   "spans": [
+    [
+     9,
+     14,
+     "CITY",
+     "Nando",
+     0.43,
+     "ner"
+    ],
+    [
+     33,
+     44,
+     "PERSON",
+     "Kevin Walsh",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "References available on request from Fiona Clarke, Zendesk.",
+   "spans": [
+    [
+     37,
+     49,
+     "PERSON",
+     "Fiona Clarke",
+     1.0,
+     "ner"
+    ],
+    [
+     51,
+     58,
+     "PERSON",
+     "Zendesk",
+     0.981,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "During the summer of 2019 he volunteered with the Red Cross in Kenya.",
+   "spans": [],
+   "candidates": [
+    [
+     63,
+     68,
+     "CITY",
+     "Kenya",
+     0.995,
+     "country (kept by default)"
+    ]
+   ]
+  }
+ ],
+ "cv": [
+  {
+   "text": "# CV / Curriculum Vitae — Emilia Åström Lind",
+   "spans": [
+    [
+     26,
+     44,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "> SYNTETISK TESTDATA / SYNTHETIC TEST DATA. Detta CV, samtliga personer, arbetsgivare, meriter och referensomdömen är påhittade. Inga uppgifter har hämtats från verkliga personers CV. Kontaktuppgifter och adresser är konstruerade; eventuella överensstämmelser är oavsiktliga. All email addresses and profile URLs use example.com. Phone numbers are unverified synthetic values. Not for use as a genuine job application.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Kontaktuppgifter / Contact details",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "| Fält / Field | Uppgift / Value |",
+   "spans": [],
+   "candidates": [
+    [
+     27,
+     32,
+     "PERSON",
+     "Value",
+     0.493,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "| --- | --- |",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "| Fullständigt namn / Full name | Emilia Åström Lind |",
+   "spans": [
+    [
+     34,
+     52,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Tilltalsnamn / Preferred name | Emilia |",
+   "spans": [
+    [
+     34,
+     40,
+     "PERSON",
+     "Emilia",
+     0.982,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Födelsedatum / Date of birth | 1989-04-17 |",
+   "spans": [
+    [
+     33,
+     43,
+     "DATE",
+     "1989-04-17",
+     0.7,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Personnummer / Swedish identity number | 19890417-2840 (avsiktligt ogiltig kontrollsiffra / deliberately invalid checksum) |",
+   "spans": [
+    [
+     43,
+     56,
+     "PERSONNUMMER",
+     "19890417-2840",
+     0.8,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Bostadsadress / Home address | Exempelbjörksvägen 18 B, lgh 1302, 117 43 Stockholm, Sverige |",
+   "spans": [
+    [
+     33,
+     56,
+     "STREET",
+     "Exempelbjörksvägen 18 B",
+     0.9,
+     "pattern"
+    ],
+    [
+     68,
+     74,
+     "POSTAL_CODE",
+     "117 43",
+     0.7,
+     "regex"
+    ],
+    [
+     75,
+     84,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     86,
+     93,
+     "CITY",
+     "Sverige",
+     0.993,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "| Tidigare adress / Previous address | Testallén 6, 752 28 Uppsala, Sverige |",
+   "spans": [
+    [
+     39,
+     50,
+     "STREET",
+     "Testallén 6",
+     0.9,
+     "pattern"
+    ],
+    [
+     52,
+     58,
+     "POSTAL_CODE",
+     "752 28",
+     0.7,
+     "regex"
+    ],
+    [
+     59,
+     66,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     2,
+     10,
+     "PERSON",
+     "Tidigare",
+     0.676,
+     "single word, low confidence"
+    ],
+    [
+     68,
+     75,
+     "CITY",
+     "Sverige",
+     0.991,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "| Mobil / Mobile | 070-000 01 21 |",
+   "spans": [
+    [
+     19,
+     32,
+     "PHONE",
+     "070-000 01 21",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Internationellt format / International format | +46 70 000 01 21 |",
+   "spans": [
+    [
+     50,
+     66,
+     "PHONE",
+     "+46 70 000 01 21",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Privat e-post / Personal email | emilia.astrom.lind@example.com |",
+   "spans": [
+    [
+     35,
+     65,
+     "EMAIL",
+     "emilia.astrom.lind@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Arbetsmejl / Work email | emilia.lind@sampleoperations.example.com |",
+   "spans": [
+    [
+     28,
+     68,
+     "EMAIL",
+     "emilia.lind@sampleoperations.example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Profil / Profile | https://example.com/in/emilia-astrom-lind |",
+   "spans": [
+    [
+     21,
+     62,
+     "URL",
+     "https://example.com/in/emilia-astrom-lind",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Portfolio | https://example.com/portfolio/emilia-lind |",
+   "spans": [
+    [
+     14,
+     55,
+     "URL",
+     "https://example.com/portfolio/emilia-lind",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "| Medborgarskap / Citizenship | Svenskt / Swedish |",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "| Körkort / Driving licence | B |",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "---",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "# Svensk version",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Profil",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Jag heter Emilia Åström Lind och är projektledare med erfarenhet av verksamhetsutveckling, kundrelationer och införande av digitala arbetssätt. Jag trivs i uppdrag där många personer behöver samordnas och där ansvar, beslut och uppföljning måste vara tydliga. Under min senaste anställning har jag lett ett team med åtta medarbetare och ansvarat för en projektportfölj på 12 miljoner kronor.",
+   "spans": [
+    [
+     10,
+     28,
+     "PERSON",
+     "Emilia Åström Lind",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "## Arbetslivserfarenhet",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### Senior projektledare — Exempel Operations AB, Stockholm",
+   "spans": [
+    [
+     27,
+     48,
+     "COMPANY",
+     "Exempel Operations AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     50,
+     59,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Augusti 2022–pågående**",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Kontorsadress: Fiktionsgatan 24, våning 4, 111 22 Stockholm.",
+   "spans": [
+    [
+     15,
+     31,
+     "STREET",
+     "Fiktionsgatan 24",
+     0.9,
+     "pattern"
+    ],
+    [
+     43,
+     49,
+     "POSTAL_CODE",
+     "111 22",
+     0.7,
+     "regex"
+    ],
+    [
+     50,
+     59,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Ledde införandet av ett nytt ärendehanteringssystem för 180 användare.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Ansvarade för projektplan, budget, utbildning och rapportering till styrgruppen.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Samarbetade med Sofia Bergström, ekonomichef Henrik Östlund och kundansvariga Amina El-Sayed.",
+   "spans": [
+    [
+     18,
+     33,
+     "PERSON",
+     "Sofia Bergström",
+     0.999,
+     "ner"
+    ],
+    [
+     47,
+     61,
+     "PERSON",
+     "Henrik Östlund",
+     0.998,
+     "ner"
+    ],
+    [
+     80,
+     94,
+     "PERSON",
+     "Amina El-Sayed",
+     0.933,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Minskade den genomsnittliga handläggningstiden från fem till tre arbetsdagar i det fiktiva projektet Klarblick.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Personal-ID: EMP-TEST-0217. Intern kontaktadress: emilia.lind@sampleoperations.example.com.",
+   "spans": [
+    [
+     52,
+     92,
+     "EMAIL",
+     "emilia.lind@sampleoperations.example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Närmaste chef: **Sofia Bergström**, verksamhetschef, sofia.bergstrom@example.com, +46 70 000 02 01.",
+   "spans": [
+    [
+     17,
+     32,
+     "PERSON",
+     "Sofia Bergström",
+     0.999,
+     "ner"
+    ],
+    [
+     53,
+     80,
+     "EMAIL",
+     "sofia.bergstrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     82,
+     98,
+     "PHONE",
+     "+46 70 000 02 01",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### Projektkoordinator — Provhamn Digital AB, Göteborg",
+   "spans": [
+    [
+     25,
+     44,
+     "COMPANY",
+     "Provhamn Digital AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     46,
+     54,
+     "CITY",
+     "Göteborg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Januari 2018–juli 2022**",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Kontorsadress: Exempelhamnsgatan 9 A, 411 23 Göteborg.",
+   "spans": [
+    [
+     15,
+     36,
+     "STREET",
+     "Exempelhamnsgatan 9 A",
+     0.9,
+     "pattern"
+    ],
+    [
+     38,
+     44,
+     "POSTAL_CODE",
+     "411 23",
+     0.7,
+     "regex"
+    ],
+    [
+     45,
+     53,
+     "CITY",
+     "Göteborg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Samordnade leverantörer, workshops och leveransplaner för fyra parallella kundprojekt.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Dokumenterade beslut tillsammans med Karl-Johan Nyström och Rebecca O'Neill.",
+   "spans": [
+    [
+     39,
+     57,
+     "PERSON",
+     "Karl-Johan Nyström",
+     1.0,
+     "ner"
+    ],
+    [
+     62,
+     77,
+     "PERSON",
+     "Rebecca O'Neill",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Tog fram svenska och engelska utbildningsmaterial tillsammans med Johan Åkesson.",
+   "spans": [
+    [
+     68,
+     81,
+     "PERSON",
+     "Johan Åkesson",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Följde upp kundärenden med Fatima Norén på Fiktiva Kundbolaget AB.",
+   "spans": [
+    [
+     29,
+     41,
+     "PERSON",
+     "Fatima Norén",
+     1.0,
+     "ner"
+    ],
+    [
+     45,
+     67,
+     "COMPANY",
+     "Fiktiva Kundbolaget AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Närmaste chef: **Karl-Johan Nyström**, leveranschef, karl-johan.nystrom@example.com, 070-000 02 02.",
+   "spans": [
+    [
+     17,
+     35,
+     "PERSON",
+     "Karl-Johan Nyström",
+     0.999,
+     "ner"
+    ],
+    [
+     53,
+     83,
+     "EMAIL",
+     "karl-johan.nystrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     85,
+     98,
+     "PHONE",
+     "070-000 02 02",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### Administrativ samordnare — Testlunden Service AB, Uppsala",
+   "spans": [
+    [
+     31,
+     52,
+     "COMPANY",
+     "Testlunden Service AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     54,
+     61,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Juni 2013–december 2017**",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Kontorsadress: Provtorget 3, 753 20 Uppsala.",
+   "spans": [
+    [
+     15,
+     27,
+     "STREET",
+     "Provtorget 3",
+     0.9,
+     "pattern"
+    ],
+    [
+     29,
+     35,
+     "POSTAL_CODE",
+     "753 20",
+     0.7,
+     "regex"
+    ],
+    [
+     36,
+     43,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Hanterade schemaläggning, mötesprotokoll och introduktion av nyanställda.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetade tillsammans med Maria Sjöström och Lars-Erik Holm.",
+   "spans": [
+    [
+     27,
+     41,
+     "PERSON",
+     "Maria Sjöström",
+     1.0,
+     "ner"
+    ],
+    [
+     46,
+     60,
+     "PERSON",
+     "Lars-Erik Holm",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Ansvarade för kontaktlistor och uppdatering av interna rutiner.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Närmaste chef: **Maria Sjöström**, enhetschef, maria.sjostrom@example.com, +46 (0)70 000 02 03.",
+   "spans": [
+    [
+     17,
+     31,
+     "PERSON",
+     "Maria Sjöström",
+     0.999,
+     "ner"
+    ],
+    [
+     47,
+     73,
+     "EMAIL",
+     "maria.sjostrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     75,
+     94,
+     "PHONE",
+     "+46 (0)70 000 02 03",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "## Utbildning",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### Kandidatexamen i verksamhetsinformatik, 180 hp",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "**Exempeluniversitetet, Uppsala — augusti 2010–juni 2013**",
+   "spans": [
+    [
+     24,
+     31,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Examensarbete: *Informationsflöden och ansvar i distribuerade projektgrupper*.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Handledare: **Dr. Åsa Wennerström**, asa.wennerstrom@example.com, 070 000 02 04.",
+   "spans": [
+    [
+     18,
+     33,
+     "PERSON",
+     "Åsa Wennerström",
+     1.0,
+     "ner"
+    ],
+    [
+     37,
+     64,
+     "EMAIL",
+     "asa.wennerstrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     66,
+     79,
+     "PHONE",
+     "070 000 02 04",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Student-ID: STUD-TEST-2010-1842.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### Kurser och internutbildningar",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Praktisk projektledning, Exempelakademin, 2024. Kursledare: Björn Håkansson.",
+   "spans": [
+    [
+     27,
+     42,
+     "COMPANY",
+     "Exempelakademin",
+     0.905,
+     "ner"
+    ],
+    [
+     62,
+     77,
+     "PERSON",
+     "Björn Håkansson",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Facilitering på engelska, Sample Learning Centre, 2021. Kursledare: Rebecca O'Neill.",
+   "spans": [
+    [
+     28,
+     50,
+     "COMPANY",
+     "Sample Learning Centre",
+     0.775,
+     "ner"
+    ],
+    [
+     70,
+     85,
+     "PERSON",
+     "Rebecca O'Neill",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Introduktion till informationssäkerhet, Testutbildning Norden, 2020. Kursledare: Lars-Erik Holm.",
+   "spans": [
+    [
+     83,
+     97,
+     "PERSON",
+     "Lars-Erik Holm",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     57,
+     63,
+     "CITY",
+     "Norden",
+     0.786,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "## Språk och kompetenser",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Svenska: modersmål.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Engelska: mycket goda kunskaper i tal och skrift.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Tyska: grundläggande kunskaper.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Projektledning, budgetuppföljning, kravinsamling, processkartläggning och workshops.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Kalkylblad, presentationsverktyg, ärendehantering och dokumentation.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Ideellt engagemang",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "**Sekreterare, Föreningen Exempelgrannar, 2021–2025.** Samordnade medlemsmöten med ordförande Nils-Åke Ek och kassör Chen Wei. Föreningens påhittade postadress: c/o Nils-Åke Ek, Testgränden 7, 117 43 Stockholm.",
+   "spans": [
+    [
+     15,
+     40,
+     "COMPANY",
+     "Föreningen Exempelgrannar",
+     0.989,
+     "ner"
+    ],
+    [
+     94,
+     105,
+     "PERSON",
+     "Nils-Åke Ek",
+     0.997,
+     "ner"
+    ],
+    [
+     117,
+     125,
+     "PERSON",
+     "Chen Wei",
+     0.994,
+     "ner"
+    ],
+    [
+     165,
+     176,
+     "PERSON",
+     "Nils-Åke Ek",
+     0.992,
+     "ner"
+    ],
+    [
+     178,
+     191,
+     "STREET",
+     "Testgränden 7",
+     0.9,
+     "pattern"
+    ],
+    [
+     193,
+     199,
+     "POSTAL_CODE",
+     "117 43",
+     0.7,
+     "regex"
+    ],
+    [
+     200,
+     209,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "## Referenser",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Samtliga referenser och citat nedan är fiktiva och ingår endast i testmaterialet.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### 1. Sofia Bergström — nuvarande chef",
+   "spans": [
+    [
+     7,
+     22,
+     "PERSON",
+     "Sofia Bergström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Befattning: Verksamhetschef, Exempel Operations AB.",
+   "spans": [
+    [
+     31,
+     52,
+     "COMPANY",
+     "Exempel Operations AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relation: Chef för Emilia Åström Lind sedan augusti 2022.",
+   "spans": [
+    [
+     21,
+     39,
+     "PERSON",
+     "Emilia Åström Lind",
+     0.993,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- E-post: sofia.bergstrom@example.com.",
+   "spans": [
+    [
+     10,
+     37,
+     "EMAIL",
+     "sofia.bergstrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telefon: +46 70 000 02 01.",
+   "spans": [
+    [
+     11,
+     27,
+     "PHONE",
+     "+46 70 000 02 01",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetsadress: Fiktionsgatan 24, våning 4, 111 22 Stockholm.",
+   "spans": [
+    [
+     16,
+     32,
+     "STREET",
+     "Fiktionsgatan 24",
+     0.9,
+     "pattern"
+    ],
+    [
+     44,
+     50,
+     "POSTAL_CODE",
+     "111 22",
+     0.7,
+     "regex"
+    ],
+    [
+     51,
+     60,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Referensspråk: svenska och engelska.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "> Emilia Åström Lind skapar tydlighet i komplexa uppdrag och följer upp det hon har lovat. Jag arbetade nära Emilia i projekt Klarblick.",
+   "spans": [
+    [
+     2,
+     20,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     109,
+     115,
+     "PERSON",
+     "Emilia",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### 2. Karl-Johan Nyström — tidigare chef",
+   "spans": [
+    [
+     7,
+     25,
+     "PERSON",
+     "Karl-Johan Nyström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Befattning: Leveranschef, Provhamn Digital AB.",
+   "spans": [
+    [
+     28,
+     47,
+     "COMPANY",
+     "Provhamn Digital AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relation: Närmaste chef 2018–2022.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- E-post: karl-johan.nystrom@example.com.",
+   "spans": [
+    [
+     10,
+     40,
+     "EMAIL",
+     "karl-johan.nystrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telefon: 070-000 02 02.",
+   "spans": [
+    [
+     11,
+     24,
+     "PHONE",
+     "070-000 02 02",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetsadress: Exempelhamnsgatan 9 A, 411 23 Göteborg.",
+   "spans": [
+    [
+     16,
+     37,
+     "STREET",
+     "Exempelhamnsgatan 9 A",
+     0.9,
+     "pattern"
+    ],
+    [
+     39,
+     45,
+     "POSTAL_CODE",
+     "411 23",
+     0.7,
+     "regex"
+    ],
+    [
+     46,
+     54,
+     "CITY",
+     "Göteborg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Referensspråk: svenska.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "> Emilia var länken mellan projektgruppen, leverantörerna och kunden. Hennes dokumentation gjorde överlämningarna betydligt enklare.",
+   "spans": [
+    [
+     2,
+     8,
+     "PERSON",
+     "Emilia",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### 3. Maria Sjöström — tidigare chef",
+   "spans": [
+    [
+     7,
+     21,
+     "PERSON",
+     "Maria Sjöström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Befattning: Enhetschef, Testlunden Service AB.",
+   "spans": [
+    [
+     26,
+     47,
+     "COMPANY",
+     "Testlunden Service AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relation: Chef 2013–2017.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- E-post: maria.sjostrom@example.com.",
+   "spans": [
+    [
+     10,
+     36,
+     "EMAIL",
+     "maria.sjostrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telefon: +46 (0)70 000 02 03.",
+   "spans": [
+    [
+     11,
+     30,
+     "PHONE",
+     "+46 (0)70 000 02 03",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetsadress: Provtorget 3, 753 20 Uppsala.",
+   "spans": [
+    [
+     16,
+     28,
+     "STREET",
+     "Provtorget 3",
+     0.9,
+     "pattern"
+    ],
+    [
+     30,
+     36,
+     "POSTAL_CODE",
+     "753 20",
+     0.7,
+     "regex"
+    ],
+    [
+     37,
+     44,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Referensspråk: svenska.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "> Jag rekryterade Emilia efter hennes examen och såg henne utvecklas till en självgående samordnare.",
+   "spans": [
+    [
+     18,
+     24,
+     "PERSON",
+     "Emilia",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### 4. Dr. Åsa Wennerström — akademisk referens",
+   "spans": [
+    [
+     11,
+     26,
+     "PERSON",
+     "Åsa Wennerström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Befattning: Universitetslektor, Exempeluniversitetet.",
+   "spans": [
+    [
+     34,
+     54,
+     "COMPANY",
+     "Exempeluniversitetet",
+     0.578,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relation: Handledare för examensarbete 2013.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- E-post: asa.wennerstrom@example.com.",
+   "spans": [
+    [
+     10,
+     37,
+     "EMAIL",
+     "asa.wennerstrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telefon: 070 000 02 04.",
+   "spans": [
+    [
+     11,
+     24,
+     "PHONE",
+     "070 000 02 04",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetsadress: Testcampusvägen 12, hus C, 752 36 Uppsala.",
+   "spans": [
+    [
+     16,
+     34,
+     "STREET",
+     "Testcampusvägen 12",
+     0.9,
+     "pattern"
+    ],
+    [
+     43,
+     49,
+     "POSTAL_CODE",
+     "752 36",
+     0.7,
+     "regex"
+    ],
+    [
+     50,
+     57,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Referensspråk: svenska och engelska.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### 5. Henrik Östlund — styrgruppskollega",
+   "spans": [
+    [
+     7,
+     21,
+     "PERSON",
+     "Henrik Östlund",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Befattning: Ekonomichef, Exempel Operations AB.",
+   "spans": [
+    [
+     27,
+     48,
+     "COMPANY",
+     "Exempel Operations AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relation: Gemensamt ansvar för budgetuppföljning 2022–2026.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- E-post: henrik.ostlund@example.com.",
+   "spans": [
+    [
+     10,
+     36,
+     "EMAIL",
+     "henrik.ostlund@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telefon: +46700000205.",
+   "spans": [
+    [
+     11,
+     23,
+     "PHONE",
+     "+46700000205",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetsadress: Fiktionsgatan 24, 111 22 Stockholm.",
+   "spans": [
+    [
+     16,
+     32,
+     "STREET",
+     "Fiktionsgatan 24",
+     0.9,
+     "pattern"
+    ],
+    [
+     34,
+     40,
+     "POSTAL_CODE",
+     "111 22",
+     0.7,
+     "regex"
+    ],
+    [
+     41,
+     50,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Referensspråk: svenska och engelska.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### 6. Fatima Norén — kundreferens",
+   "spans": [
+    [
+     7,
+     19,
+     "PERSON",
+     "Fatima Norén",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Befattning: Beställaransvarig, Fiktiva Kundbolaget AB.",
+   "spans": [
+    [
+     33,
+     55,
+     "COMPANY",
+     "Fiktiva Kundbolaget AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relation: Beställare i två projekt 2019–2022.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- E-post: fatima.noren@example.com.",
+   "spans": [
+    [
+     10,
+     34,
+     "EMAIL",
+     "fatima.noren@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telefon: 070-0000206.",
+   "spans": [
+    [
+     11,
+     22,
+     "PHONE",
+     "070-0000206",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Arbetsadress: Exempelparken 16 B, 214 32 Malmö.",
+   "spans": [
+    [
+     16,
+     34,
+     "STREET",
+     "Exempelparken 16 B",
+     0.9,
+     "pattern"
+    ],
+    [
+     36,
+     42,
+     "POSTAL_CODE",
+     "214 32",
+     0.7,
+     "regex"
+    ],
+    [
+     43,
+     48,
+     "CITY",
+     "Malmö",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Referensspråk: svenska och engelska.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "---",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "# English version",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Professional summary",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "My name is Emilia Åström Lind. I am a project manager with experience in operational improvement, client relationships and digital implementation. I coordinate people across departments, clarify ownership and translate project objectives into practical delivery plans. In my current fictional role, I lead eight team members and manage a project portfolio of SEK 12 million.",
+   "spans": [
+    [
+     11,
+     29,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "I am based at Exempelbjörksvägen 18 B, apartment 1302, 117 43 Stockholm, Sweden. Contact me at emilia.astrom.lind@example.com or +46700000121.",
+   "spans": [
+    [
+     14,
+     37,
+     "STREET",
+     "Exempelbjörksvägen 18 B",
+     0.9,
+     "pattern"
+    ],
+    [
+     55,
+     61,
+     "POSTAL_CODE",
+     "117 43",
+     0.7,
+     "regex"
+    ],
+    [
+     62,
+     71,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ],
+    [
+     95,
+     125,
+     "EMAIL",
+     "emilia.astrom.lind@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     129,
+     141,
+     "PHONE",
+     "+46700000121",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": [
+    [
+     73,
+     79,
+     "CITY",
+     "Sweden",
+     0.955,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "## Professional experience",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### Senior Project Manager — Exempel Operations AB, Stockholm, Sweden",
+   "spans": [
+    [
+     29,
+     50,
+     "COMPANY",
+     "Exempel Operations AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     52,
+     61,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     63,
+     69,
+     "CITY",
+     "Sweden",
+     0.551,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "**August 2022–present**",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Managed implementation of a case-management platform for 180 users.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Owned planning, budget reporting, staff training and steering committee updates.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Worked with Sofia Bergström, Henrik Östlund and Amina El-Sayed.",
+   "spans": [
+    [
+     14,
+     29,
+     "PERSON",
+     "Sofia Bergström",
+     1.0,
+     "ner"
+    ],
+    [
+     31,
+     45,
+     "PERSON",
+     "Henrik Östlund",
+     1.0,
+     "ner"
+    ],
+    [
+     50,
+     64,
+     "PERSON",
+     "Amina El-Sayed",
+     0.998,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Reduced average case-processing time from five to three business days in the fictional Klarblick project.",
+   "spans": [],
+   "candidates": [
+    [
+     79,
+     98,
+     "CITY",
+     "fictional Klarblick",
+     0.825,
+     "filtered by rules"
+    ]
+   ]
+  },
+  {
+   "text": "Reporting manager: **Sofia Bergström**, Head of Operations.",
+   "spans": [
+    [
+     21,
+     36,
+     "PERSON",
+     "Sofia Bergström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     40,
+     58,
+     "COMPANY",
+     "Head of Operations",
+     0.681,
+     "looks like a job title"
+    ]
+   ]
+  },
+  {
+   "text": "Contact: sofia.bergstrom@example.com; +46 70 000 02 01.",
+   "spans": [
+    [
+     9,
+     36,
+     "EMAIL",
+     "sofia.bergstrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     38,
+     54,
+     "PHONE",
+     "+46 70 000 02 01",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Office: Fiktionsgatan 24, floor 4, 111 22 Stockholm, Sweden.",
+   "spans": [
+    [
+     8,
+     24,
+     "STREET",
+     "Fiktionsgatan 24",
+     0.9,
+     "pattern"
+    ],
+    [
+     35,
+     41,
+     "POSTAL_CODE",
+     "111 22",
+     0.7,
+     "regex"
+    ],
+    [
+     42,
+     51,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### Project Coordinator — Provhamn Digital AB, Gothenburg, Sweden",
+   "spans": [
+    [
+     26,
+     45,
+     "COMPANY",
+     "Provhamn Digital AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     47,
+     57,
+     "CITY",
+     "Gothenburg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     4,
+     23,
+     "COMPANY",
+     "Project Coordinator",
+     0.924,
+     "looks like a job title"
+    ],
+    [
+     59,
+     65,
+     "CITY",
+     "Sweden",
+     0.982,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "**January 2018–July 2022**",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Coordinated suppliers, workshops and delivery schedules across four client projects.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Prepared bilingual training materials with Johan Åkesson and Rebecca O'Neill.",
+   "spans": [
+    [
+     45,
+     58,
+     "PERSON",
+     "Johan Åkesson",
+     1.0,
+     "ner"
+    ],
+    [
+     63,
+     78,
+     "PERSON",
+     "Rebecca O'Neill",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Worked with client representative Fatima Norén and delivery manager Karl-Johan Nyström.",
+   "spans": [
+    [
+     36,
+     48,
+     "PERSON",
+     "Fatima Norén",
+     0.999,
+     "ner"
+    ],
+    [
+     70,
+     88,
+     "PERSON",
+     "Karl-Johan Nyström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Supported cross-border meetings with James Whitmore and Charlotte Hughes.",
+   "spans": [
+    [
+     39,
+     53,
+     "PERSON",
+     "James Whitmore",
+     0.999,
+     "ner"
+    ],
+    [
+     58,
+     74,
+     "PERSON",
+     "Charlotte Hughes",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Reporting manager: **Karl-Johan Nyström**, Delivery Manager.",
+   "spans": [
+    [
+     21,
+     39,
+     "PERSON",
+     "Karl-Johan Nyström",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Contact: karl-johan.nystrom@example.com; +46 70 000 02 02.",
+   "spans": [
+    [
+     9,
+     39,
+     "EMAIL",
+     "karl-johan.nystrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     41,
+     57,
+     "PHONE",
+     "+46 70 000 02 02",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Office: Exempelhamnsgatan 9 A, 411 23 Gothenburg, Sweden.",
+   "spans": [
+    [
+     8,
+     29,
+     "STREET",
+     "Exempelhamnsgatan 9 A",
+     0.9,
+     "pattern"
+    ],
+    [
+     31,
+     37,
+     "POSTAL_CODE",
+     "411 23",
+     0.7,
+     "regex"
+    ],
+    [
+     38,
+     48,
+     "CITY",
+     "Gothenburg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     50,
+     56,
+     "CITY",
+     "Sweden",
+     0.743,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "### Administrative Coordinator — Testlunden Service AB, Uppsala, Sweden",
+   "spans": [
+    [
+     33,
+     54,
+     "COMPANY",
+     "Testlunden Service AB",
+     0.9,
+     "pattern"
+    ],
+    [
+     56,
+     63,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     65,
+     71,
+     "COMPANY",
+     "Sweden",
+     0.809,
+     "filtered by rules"
+    ]
+   ]
+  },
+  {
+   "text": "**June 2013–December 2017**",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Maintained schedules, meeting minutes and staff onboarding materials.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Collaborated with Maria Sjöström and Lars-Erik Holm.",
+   "spans": [
+    [
+     20,
+     34,
+     "PERSON",
+     "Maria Sjöström",
+     1.0,
+     "ner"
+    ],
+    [
+     39,
+     53,
+     "PERSON",
+     "Lars-Erik Holm",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Maintained internal contact records and operating procedures.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Reporting manager: **Maria Sjöström**, Unit Manager.",
+   "spans": [
+    [
+     21,
+     35,
+     "PERSON",
+     "Maria Sjöström",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Contact: maria.sjostrom@example.com; +46700000203.",
+   "spans": [
+    [
+     9,
+     35,
+     "EMAIL",
+     "maria.sjostrom@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     37,
+     49,
+     "PHONE",
+     "+46700000203",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "## Education and development",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "**Bachelor's degree in Business Informatics, 180 ECTS — Exempeluniversitetet, Uppsala, 2010–2013.**",
+   "spans": [
+    [
+     56,
+     76,
+     "COMPANY",
+     "Exempeluniversitetet",
+     0.724,
+     "ner"
+    ],
+    [
+     78,
+     85,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Thesis: *Information Flows and Accountability in Distributed Project Teams*.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Academic supervisor: Dr. Åsa Wennerström, asa.wennerstrom@example.com.",
+   "spans": [
+    [
+     25,
+     40,
+     "PERSON",
+     "Åsa Wennerström",
+     1.0,
+     "ner"
+    ],
+    [
+     42,
+     69,
+     "EMAIL",
+     "asa.wennerstrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Additional fictional training includes practical project management (2024), English-language facilitation (2021) and introductory information security (2020).",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Languages and capabilities",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Swedish: native. English: professional proficiency. German: basic.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Project planning, financial tracking, stakeholder interviews, process mapping, workshop facilitation and written reporting.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Additional professional references",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "All people, organisations, relationships and statements in this section are fictional.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### 7. Rebecca O'Neill — training partner",
+   "spans": [
+    [
+     7,
+     22,
+     "PERSON",
+     "Rebecca O'Neill",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Title: Learning Lead, Sample Learning Centre.",
+   "spans": [
+    [
+     24,
+     46,
+     "STREET",
+     "Sample Learning Centre",
+     0.601,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relationship: Collaborated with Emilia Åström Lind on bilingual training programmes, 2020–2022.",
+   "spans": [
+    [
+     34,
+     52,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Email: rebecca.oneill@example.com.",
+   "spans": [
+    [
+     9,
+     35,
+     "EMAIL",
+     "rebecca.oneill@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telephone: +44 7700 900121.",
+   "spans": [
+    [
+     14,
+     28,
+     "PHONE",
+     "44 7700 900121",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Office: 14 Example Orchard Lane, London, SW1A 1AA, United Kingdom (synthetic address).",
+   "spans": [
+    [
+     10,
+     33,
+     "STREET",
+     "14 Example Orchard Lane",
+     0.85,
+     "pattern"
+    ],
+    [
+     35,
+     41,
+     "CITY",
+     "London",
+     0.8,
+     "pattern"
+    ],
+    [
+     43,
+     51,
+     "POSTAL_CODE",
+     "SW1A 1AA",
+     0.85,
+     "regex"
+    ]
+   ],
+   "candidates": [
+    [
+     60,
+     67,
+     "CITY",
+     "Kingdom",
+     0.424,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "- Languages: English; conversational Swedish.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "> Emilia brings structure to workshops without losing sight of the people in the room. Her materials were clear in both Swedish and English.",
+   "spans": [
+    [
+     2,
+     8,
+     "PERSON",
+     "Emilia",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### 8. James Whitmore — international project sponsor",
+   "spans": [
+    [
+     7,
+     21,
+     "PERSON",
+     "James Whitmore",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Title: Programme Director, Example Harbour Consulting Ltd.",
+   "spans": [
+    [
+     29,
+     60,
+     "COMPANY",
+     "Example Harbour Consulting Ltd.",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relationship: Project sponsor for a fictional cross-border implementation in 2021.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Email: james.whitmore@example.com.",
+   "spans": [
+    [
+     9,
+     35,
+     "EMAIL",
+     "james.whitmore@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telephone: +44 7700 900122.",
+   "spans": [
+    [
+     14,
+     28,
+     "PHONE",
+     "44 7700 900122",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Office: 22 Sample Quay Road, Manchester, M1 1AE, United Kingdom (synthetic address).",
+   "spans": [
+    [
+     10,
+     29,
+     "STREET",
+     "22 Sample Quay Road",
+     0.85,
+     "pattern"
+    ],
+    [
+     31,
+     41,
+     "CITY",
+     "Manchester",
+     0.8,
+     "pattern"
+    ],
+    [
+     43,
+     49,
+     "POSTAL_CODE",
+     "M1 1AE",
+     0.85,
+     "regex"
+    ]
+   ],
+   "candidates": [
+    [
+     58,
+     65,
+     "CITY",
+     "Kingdom",
+     0.63,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "- Language: English.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "> I worked with Emilia Lind on the delivery plan and steering committee reporting. She raised issues early and gave us clear options.",
+   "spans": [
+    [
+     16,
+     27,
+     "PERSON",
+     "Emilia Lind",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### 9. Charlotte Hughes — client-side colleague",
+   "spans": [
+    [
+     7,
+     23,
+     "PERSON",
+     "Charlotte Hughes",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Title: Service Improvement Manager, Sample North Services Ltd.",
+   "spans": [
+    [
+     38,
+     64,
+     "COMPANY",
+     "Sample North Services Ltd.",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relationship: Client counterpart during a 2022 implementation.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Email: charlotte.hughes@example.com.",
+   "spans": [
+    [
+     9,
+     37,
+     "EMAIL",
+     "charlotte.hughes@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telephone: +44 7700 900123.",
+   "spans": [
+    [
+     14,
+     28,
+     "PHONE",
+     "44 7700 900123",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Office: 8 Fictional Meadow Court, Bristol, BS1 1AA, United Kingdom (synthetic address).",
+   "spans": [
+    [
+     10,
+     34,
+     "STREET",
+     "8 Fictional Meadow Court",
+     0.85,
+     "pattern"
+    ],
+    [
+     36,
+     43,
+     "CITY",
+     "Bristol",
+     0.8,
+     "pattern"
+    ],
+    [
+     45,
+     52,
+     "POSTAL_CODE",
+     "BS1 1AA",
+     0.85,
+     "regex"
+    ]
+   ],
+   "candidates": [
+    [
+     61,
+     68,
+     "CITY",
+     "Kingdom",
+     0.327,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "- Language: English.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### 10. Amina El-Sayed — current colleague",
+   "spans": [
+    [
+     8,
+     22,
+     "PERSON",
+     "Amina El-Sayed",
+     0.995,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Title: Client Relationship Manager, Exempel Operations AB.",
+   "spans": [
+    [
+     38,
+     59,
+     "COMPANY",
+     "Exempel Operations AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Relationship: Works with Emilia on client communication and project handovers.",
+   "spans": [
+    [
+     27,
+     33,
+     "PERSON",
+     "Emilia",
+     0.997,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Email: amina.el-sayed@example.com.",
+   "spans": [
+    [
+     9,
+     35,
+     "EMAIL",
+     "amina.el-sayed@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telephone: +46 70 000 02 10.",
+   "spans": [
+    [
+     13,
+     29,
+     "PHONE",
+     "+46 70 000 02 10",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Office: Fiktionsgatan 24, floor 4, 111 22 Stockholm, Sweden.",
+   "spans": [
+    [
+     10,
+     26,
+     "STREET",
+     "Fiktionsgatan 24",
+     0.9,
+     "pattern"
+    ],
+    [
+     37,
+     43,
+     "POSTAL_CODE",
+     "111 22",
+     0.7,
+     "regex"
+    ],
+    [
+     44,
+     53,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Languages: Swedish and English.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "> Emilia Åström Lind is dependable when several teams have competing priorities. We worked together on Klarblick alongside Sofia Bergström.",
+   "spans": [
+    [
+     2,
+     20,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     103,
+     112,
+     "STREET",
+     "Klarblick",
+     0.88,
+     "ner"
+    ],
+    [
+     123,
+     138,
+     "PERSON",
+     "Sofia Bergström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### 11. Lars-Erik Holm — former colleague and trainer",
+   "spans": [
+    [
+     8,
+     22,
+     "PERSON",
+     "Lars-Erik Holm",
+     0.994,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Title: Training Coordinator, Testutbildning Norden.",
+   "spans": [],
+   "candidates": [
+    [
+     46,
+     52,
+     "CITY",
+     "Norden",
+     0.79,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "- Relationship: Former colleague at Testlunden Service AB and subsequent course instructor.",
+   "spans": [
+    [
+     36,
+     57,
+     "COMPANY",
+     "Testlunden Service AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Email: lars-erik.holm@example.com.",
+   "spans": [
+    [
+     9,
+     35,
+     "EMAIL",
+     "lars-erik.holm@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telephone: 070 000 02 11.",
+   "spans": [
+    [
+     13,
+     26,
+     "PHONE",
+     "070 000 02 11",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Office: Provutbildningsvägen 5, 753 20 Uppsala, Sweden.",
+   "spans": [
+    [
+     10,
+     32,
+     "STREET",
+     "Provutbildningsvägen 5",
+     0.9,
+     "pattern"
+    ],
+    [
+     34,
+     40,
+     "POSTAL_CODE",
+     "753 20",
+     0.7,
+     "regex"
+    ],
+    [
+     41,
+     48,
+     "CITY",
+     "Uppsala",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     50,
+     56,
+     "CITY",
+     "Sweden",
+     0.742,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "- Languages: Swedish and English.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### 12. Nils-Åke Ek — voluntary organisation reference",
+   "spans": [
+    [
+     8,
+     19,
+     "PERSON",
+     "Nils-Åke Ek",
+     0.886,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Title: Chair, Föreningen Exempelgrannar.",
+   "spans": [
+    [
+     27,
+     41,
+     "COMPANY",
+     "Exempelgrannar",
+     0.871,
+     "ner"
+    ]
+   ],
+   "candidates": [
+    [
+     9,
+     14,
+     "COMPANY",
+     "Chair",
+     0.365,
+     "low model confidence"
+    ]
+   ]
+  },
+  {
+   "text": "- Relationship: Served on the same voluntary committee, 2021–2025.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Email: nils-ake.ek@example.com.",
+   "spans": [
+    [
+     9,
+     32,
+     "EMAIL",
+     "nils-ake.ek@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Telephone: +46 (0)70 000 02 12.",
+   "spans": [
+    [
+     13,
+     32,
+     "PHONE",
+     "+46 (0)70 000 02 12",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Correspondence address: c/o Nils-Åke Ek, Testgränden 7, 117 43 Stockholm, Sweden.",
+   "spans": [
+    [
+     30,
+     41,
+     "PERSON",
+     "Nils-Åke Ek",
+     0.999,
+     "ner"
+    ],
+    [
+     43,
+     56,
+     "STREET",
+     "Testgränden 7",
+     0.9,
+     "pattern"
+    ],
+    [
+     58,
+     64,
+     "POSTAL_CODE",
+     "117 43",
+     0.7,
+     "regex"
+    ],
+    [
+     65,
+     74,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": [
+    [
+     76,
+     82,
+     "CITY",
+     "Sweden",
+     0.689,
+     "country (kept by default)"
+    ]
+   ]
+  },
+  {
+   "text": "- Language: Swedish; written English accepted.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "---",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "## Bilaga / Appendix — korrespondens om referenser / Reference correspondence",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "### Meddelande från kandidaten",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "**Från:** Emilia Åström Lind <emilia.astrom.lind@example.com>  ",
+   "spans": [
+    [
+     10,
+     28,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     30,
+     60,
+     "EMAIL",
+     "emilia.astrom.lind@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Till:** Sofia Bergström <sofia.bergstrom@example.com>  ",
+   "spans": [
+    [
+     10,
+     25,
+     "PERSON",
+     "Sofia Bergström",
+     1.0,
+     "ner"
+    ],
+    [
+     27,
+     54,
+     "EMAIL",
+     "sofia.bergstrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Kopia:** Karl-Johan Nyström <karl-johan.nystrom@example.com>  ",
+   "spans": [
+    [
+     11,
+     29,
+     "PERSON",
+     "Karl-Johan Nyström",
+     0.999,
+     "ner"
+    ],
+    [
+     31,
+     61,
+     "EMAIL",
+     "karl-johan.nystrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Datum:** 2026-10-15  ",
+   "spans": [
+    [
+     11,
+     21,
+     "DATE",
+     "2026-10-15",
+     0.7,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Ämne:** Referenser för kommande rekryteringsprocess",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Hej Sofia,",
+   "spans": [
+    [
+     4,
+     9,
+     "PERSON",
+     "Sofia",
+     0.8,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Jag har angett dig och Karl-Johan Nyström som referenser. Rekryteraren kan kontakta dig på +46 70 000 02 01. För min tidigare anställning är Maria Sjöström tillgänglig via maria.sjostrom@example.com.",
+   "spans": [
+    [
+     23,
+     41,
+     "PERSON",
+     "Karl-Johan Nyström",
+     0.99,
+     "ner"
+    ],
+    [
+     91,
+     107,
+     "PHONE",
+     "+46 70 000 02 01",
+     0.9,
+     "regex"
+    ],
+    [
+     141,
+     155,
+     "PERSON",
+     "Maria Sjöström",
+     1.0,
+     "ner"
+    ],
+    [
+     172,
+     198,
+     "EMAIL",
+     "maria.sjostrom@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mina aktuella kontaktuppgifter är 070-000 01 21 och emilia.astrom.lind@example.com. Använd Exempelbjörksvägen 18 B, lgh 1302, 117 43 Stockholm om en postadress behövs.",
+   "spans": [
+    [
+     34,
+     47,
+     "PHONE",
+     "070-000 01 21",
+     0.9,
+     "regex"
+    ],
+    [
+     52,
+     82,
+     "EMAIL",
+     "emilia.astrom.lind@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     91,
+     114,
+     "STREET",
+     "Exempelbjörksvägen 18 B",
+     0.9,
+     "pattern"
+    ],
+    [
+     126,
+     132,
+     "POSTAL_CODE",
+     "117 43",
+     0.7,
+     "regex"
+    ],
+    [
+     133,
+     142,
+     "CITY",
+     "Stockholm",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Vänliga hälsningar,  ",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Emilia",
+   "spans": [
+    [
+     0,
+     6,
+     "PERSON",
+     "Emilia",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "### Message to international references",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "**From:** Emilia Lind <emilia.astrom.lind@example.com>  ",
+   "spans": [
+    [
+     10,
+     21,
+     "PERSON",
+     "Emilia Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     23,
+     53,
+     "EMAIL",
+     "emilia.astrom.lind@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**To:** Rebecca O'Neill <rebecca.oneill@example.com>; James Whitmore <james.whitmore@example.com>  ",
+   "spans": [
+    [
+     8,
+     23,
+     "PERSON",
+     "Rebecca O'Neill",
+     1.0,
+     "ner"
+    ],
+    [
+     25,
+     51,
+     "EMAIL",
+     "rebecca.oneill@example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     54,
+     68,
+     "PERSON",
+     "James Whitmore",
+     0.999,
+     "ner"
+    ],
+    [
+     70,
+     96,
+     "EMAIL",
+     "james.whitmore@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Cc:** Charlotte Hughes <charlotte.hughes@example.com>  ",
+   "spans": [
+    [
+     8,
+     24,
+     "PERSON",
+     "Charlotte Hughes",
+     1.0,
+     "ner"
+    ],
+    [
+     26,
+     54,
+     "EMAIL",
+     "charlotte.hughes@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Date:** 16 October 2026  ",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "**Subject:** Reference contact details",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Hi Rebecca and James,",
+   "spans": [
+    [
+     3,
+     10,
+     "PERSON",
+     "Rebecca",
+     1.0,
+     "ner"
+    ],
+    [
+     15,
+     20,
+     "PERSON",
+     "James",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "My CV lists Rebecca O'Neill at +44 7700 900121 and James Whitmore at +44 7700 900122. Charlotte Hughes is also included as a client-side reference. Sofia Bergström can discuss my current responsibilities, while Dr. Åsa Wennerström can comment on my academic work.",
+   "spans": [
+    [
+     12,
+     27,
+     "PERSON",
+     "Rebecca O'Neill",
+     0.999,
+     "ner"
+    ],
+    [
+     32,
+     46,
+     "PHONE",
+     "44 7700 900121",
+     0.956,
+     "ner"
+    ],
+    [
+     51,
+     65,
+     "PERSON",
+     "James Whitmore",
+     0.998,
+     "ner"
+    ],
+    [
+     70,
+     84,
+     "PHONE",
+     "44 7700 900122",
+     0.962,
+     "ner"
+    ],
+    [
+     86,
+     102,
+     "PERSON",
+     "Charlotte Hughes",
+     1.0,
+     "ner"
+    ],
+    [
+     148,
+     163,
+     "PERSON",
+     "Sofia Bergström",
+     1.0,
+     "ner"
+    ],
+    [
+     215,
+     230,
+     "PERSON",
+     "Åsa Wennerström",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Please use my full name, Emilia Åström Lind, in any written reference. My work email is emilia.lind@sampleoperations.example.com, but my preferred contact address is emilia.astrom.lind@example.com.",
+   "spans": [
+    [
+     25,
+     43,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     88,
+     128,
+     "EMAIL",
+     "emilia.lind@sampleoperations.example.com",
+     1.0,
+     "regex"
+    ],
+    [
+     166,
+     196,
+     "EMAIL",
+     "emilia.astrom.lind@example.com",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Best regards,  ",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Emilia Åström Lind  ",
+   "spans": [
+    [
+     0,
+     18,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "+46 70 000 01 21",
+   "spans": [
+    [
+     0,
+     16,
+     "PHONE",
+     "+46 70 000 01 21",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "## Testanteckningar / Testing notes",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Swedish and English sections refer to the same candidate and employment history.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- “Emilia Åström Lind”, “Emilia Lind” and the email signature “Emilia” refer to the same candidate in this document.",
+   "spans": [
+    [
+     3,
+     21,
+     "PERSON",
+     "Emilia Åström Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     25,
+     36,
+     "PERSON",
+     "Emilia Lind",
+     1.0,
+     "ner"
+    ],
+    [
+     63,
+     69,
+     "PERSON",
+     "Emilia",
+     1.0,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "- Names and contact details recur in headings, tables, quotations, bullet lists, URLs and email-style text.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Reference contacts include diacritics, hyphenated names and an apostrophe.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Shared office addresses do not mean that two references are the same person.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Phone numbers appear with local prefixes, international prefixes, spaces and optional “(0)”.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- The identity number is intentionally checksum-invalid; it tests detection, not acceptance of a valid identity number.",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "- Dates, budgets, headcounts and study credits provide surrounding numeric text that should not automatically be classified as personal identity numbers.",
+   "spans": [],
+   "candidates": []
+  }
+ ],
+ "edge": [
+  {
+   "text": "",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "   ",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "Mötet med 👩‍💼 Anna Ek och 🎉 Per Åkesson hölls i Västerås.",
+   "spans": [
+    [
+     16,
+     23,
+     "PERSON",
+     "Anna Ek",
+     0.996,
+     "ner"
+    ],
+    [
+     31,
+     42,
+     "PERSON",
+     "Per Åkesson",
+     0.999,
+     "ner"
+    ],
+    [
+     51,
+     59,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kontakt: Lena Holm, tfn 070-123 45 67.",
+   "spans": [
+    [
+     9,
+     18,
+     "PERSON",
+     "Lena Holm",
+     1.0,
+     "ner"
+    ],
+    [
+     24,
+     37,
+     "PHONE",
+     "070-123 45 67",
+     0.9,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kafé Ekdahl ägs av Bo Ek.",
+   "spans": [
+    [
+     0,
+     12,
+     "PERSON",
+     "Kafé Ekdahl",
+     0.789,
+     "ner"
+    ],
+    [
+     20,
+     25,
+     "PERSON",
+     "Bo Ek",
+     0.999,
+     "ner"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Namn:\tKARIN LUNDQVIST\tPersonnummer: 19850612-1238",
+   "spans": [
+    [
+     6,
+     21,
+     "PERSON",
+     "KARIN LUNDQVIST",
+     1.0,
+     "ner"
+    ],
+    [
+     36,
+     49,
+     "PERSONNUMMER",
+     "19850612-1238",
+     1.0,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "## Erfarenhet\n",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "| Namn | Företag |",
+   "spans": [],
+   "candidates": []
+  },
+  {
+   "text": "| Johan Berg | Nordström Bygg AB |",
+   "spans": [
+    [
+     2,
+     12,
+     "PERSON",
+     "Johan Berg",
+     0.935,
+     "ner"
+    ],
+    [
+     15,
+     32,
+     "COMPANY",
+     "Nordström Bygg AB",
+     0.9,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "**Referens:** Anna-Karin Lindqvist, *Volvo Cars*, Göteborg",
+   "spans": [
+    [
+     14,
+     34,
+     "PERSON",
+     "Anna-Karin Lindqvist",
+     0.953,
+     "ner"
+    ],
+    [
+     37,
+     47,
+     "COMPANY",
+     "Volvo Cars",
+     0.9,
+     "pattern"
+    ],
+    [
+     50,
+     58,
+     "CITY",
+     "Göteborg",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Dear Mr. O'Neill, please contact Siobhán Ní Bhriain at 14 Example Orchard Lane, Leeds LS1 4AB.",
+   "spans": [
+    [
+     9,
+     16,
+     "PERSON",
+     "O'Neill",
+     0.999,
+     "ner"
+    ],
+    [
+     33,
+     51,
+     "PERSON",
+     "Siobhán Ní Bhriain",
+     0.816,
+     "ner"
+    ],
+    [
+     55,
+     78,
+     "STREET",
+     "14 Example Orchard Lane",
+     0.85,
+     "pattern"
+    ],
+    [
+     80,
+     85,
+     "CITY",
+     "Leeds",
+     0.8,
+     "pattern"
+    ],
+    [
+     86,
+     93,
+     "POSTAL_CODE",
+     "LS1 4AB",
+     0.85,
+     "regex"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Kenji Watanabe (Toyota) and Lucia Ferreira (Galp) agreed on the pilot.",
+   "spans": [
+    [
+     0,
+     14,
+     "PERSON",
+     "Kenji Watanabe",
+     0.992,
+     "ner"
+    ],
+    [
+     16,
+     22,
+     "COMPANY",
+     "Toyota",
+     0.75,
+     "pattern"
+    ],
+    [
+     28,
+     42,
+     "PERSON",
+     "Lucia Ferreira",
+     0.999,
+     "ner"
+    ],
+    [
+     44,
+     48,
+     "COMPANY",
+     "Galp",
+     0.75,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  },
+  {
+   "text": "Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. Mötet med Volvo Personvagnar hölls i Västerås. ",
+   "spans": [
+    [
+     10,
+     28,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     37,
+     45,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     57,
+     75,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     84,
+     92,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     104,
+     122,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     131,
+     139,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     151,
+     169,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     178,
+     186,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     198,
+     216,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     225,
+     233,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     245,
+     263,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     272,
+     280,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     292,
+     310,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     319,
+     327,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     339,
+     357,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     366,
+     374,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     386,
+     404,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     413,
+     421,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     433,
+     451,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     460,
+     468,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     480,
+     498,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     507,
+     515,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     527,
+     545,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     554,
+     562,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     574,
+     592,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     601,
+     609,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     621,
+     639,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     648,
+     656,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     668,
+     686,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     695,
+     703,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     715,
+     733,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     742,
+     750,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     762,
+     780,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     789,
+     797,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     809,
+     827,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     836,
+     844,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     856,
+     874,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     883,
+     891,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     903,
+     921,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     930,
+     938,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     950,
+     968,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     977,
+     985,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     997,
+     1015,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1024,
+     1032,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1044,
+     1062,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1071,
+     1079,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1091,
+     1109,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1118,
+     1126,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1138,
+     1156,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1165,
+     1173,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1185,
+     1203,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1212,
+     1220,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1232,
+     1250,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1259,
+     1267,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1279,
+     1297,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1306,
+     1314,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1326,
+     1344,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1353,
+     1361,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1373,
+     1391,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1400,
+     1408,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1420,
+     1438,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1447,
+     1455,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1467,
+     1485,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1494,
+     1502,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1514,
+     1532,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1541,
+     1549,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1561,
+     1579,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1588,
+     1596,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1608,
+     1626,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1635,
+     1643,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1655,
+     1673,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1682,
+     1690,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1702,
+     1720,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1729,
+     1737,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1749,
+     1767,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1776,
+     1784,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1796,
+     1814,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1823,
+     1831,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1843,
+     1861,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1870,
+     1878,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1890,
+     1908,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1917,
+     1925,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1937,
+     1955,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     1964,
+     1972,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     1984,
+     2002,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2011,
+     2019,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2031,
+     2049,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2058,
+     2066,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2078,
+     2096,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2105,
+     2113,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2125,
+     2143,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2152,
+     2160,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2172,
+     2190,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2199,
+     2207,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2219,
+     2237,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2246,
+     2254,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2266,
+     2284,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2293,
+     2301,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2313,
+     2331,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2340,
+     2348,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2360,
+     2378,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2387,
+     2395,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2407,
+     2425,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2434,
+     2442,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2454,
+     2472,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2481,
+     2489,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2501,
+     2519,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2528,
+     2536,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2548,
+     2566,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2575,
+     2583,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2595,
+     2613,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2622,
+     2630,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2642,
+     2660,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2669,
+     2677,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2689,
+     2707,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2716,
+     2724,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2736,
+     2754,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2763,
+     2771,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ],
+    [
+     2783,
+     2801,
+     "COMPANY",
+     "Volvo Personvagnar",
+     0.9,
+     "pattern"
+    ],
+    [
+     2810,
+     2818,
+     "CITY",
+     "Västerås",
+     0.8,
+     "pattern"
+    ]
+   ],
+   "candidates": []
+  }
+ ]
+}
