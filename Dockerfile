@@ -18,8 +18,10 @@ RUN dotnet publish src/PseudoMaker.Web -c Release -o /app -a $TARGETARCH --no-se
 # Refuse model files that differ from the versioned checksums.
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS models
 WORKDIR /models
-COPY models/ ./
-RUN sha256sum -c SHA256SUMS && rm -f SHA256SUMS README.md
+COPY models/SHA256SUMS ./
+COPY models/kb-ner ./kb-ner
+COPY models/rampart ./rampart
+RUN sha256sum -c SHA256SUMS && rm SHA256SUMS
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
 WORKDIR /app
