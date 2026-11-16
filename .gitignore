@@ -4,6 +4,9 @@ obj/
 .vs/
 .idea/
 TestResults/
-/models/
 /out/
+# Model files are build artifacts (see tools/models); only their checksums are versioned.
+/models/*
+!/models/SHA256SUMS
+!/models/README.md
 *.onnx

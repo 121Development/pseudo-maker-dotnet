@@ -1,0 +1,17 @@
+services:
+  pseudo-maker:
+    build: .
+    image: pseudo-maker-dotnet:latest
+    container_name: pseudo-maker-dotnet
+    ports:
+      # Bind to localhost only. To serve a LAN, put an authenticating reverse proxy in front.
+      - "127.0.0.1:8766:8765"
+    environment:
+      PSEUDO_MAKER_SESSION_TTL: "300"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

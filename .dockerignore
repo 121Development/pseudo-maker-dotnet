@@ -1,0 +1,8 @@
+**/bin
+**/obj
+.git
+tests
+tools
+out
+*.md
+!models/README.md

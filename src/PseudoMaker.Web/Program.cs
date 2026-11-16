@@ -15,6 +15,19 @@ string[] supportedExts = [".docx", ".txt", ".md"];
 // Types a user can pick when adding a term by hand. CUSTOM → opaque placeholder.
 HashSet<string> addableTypes = ["PERSON", "COMPANY", "CITY", "STREET", "EMAIL", "PHONE", "ID_NUMBER", "PERSONNUMMER", "ORGNR", "DATE", "CASE_NUMBER", "CUSTOM"];
 
+// Container health check without curl or a shell (the runtime image has neither).
+if (args is ["--healthcheck"])
+{
+    var url = (Environment.GetEnvironmentVariable("ASPNETCORE_URLS") ?? "http://127.0.0.1:8765").Split(';')[0]
+        .Replace("0.0.0.0", "127.0.0.1").Replace("+", "127.0.0.1").Replace("*", "127.0.0.1").TrimEnd('/');
+    try
+    {
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+        return (await http.GetAsync(url + "/api/health")).IsSuccessStatusCode ? 0 : 1;
+    }
+    catch (Exception) { return 1; }
+}
+
 var builder = WebApplication.CreateBuilder(args);
 if (string.IsNullOrEmpty(builder.Configuration["urls"]) && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")))
     builder.WebHost.UseUrls("http://127.0.0.1:8765");
@@ -234,6 +247,7 @@ app.MapGet("/api/health", (SessionStore store, DetectionPipeline p) =>
     Results.Json(new { ok = true, sessions = store.Count, swedish_model = p.HasSwedishModel, english_model = p.HasEnglishModel }));
 
 app.Run();
+return 0;
 
 namespace PseudoMaker.Web
 {

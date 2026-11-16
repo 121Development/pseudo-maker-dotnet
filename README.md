@@ -1,0 +1,96 @@
+# pseudo-maker (.NET)
+
+Anonymize Swedish and English documents before you share them with a public LLM, then put the real values back into the LLM's answer.
+
+This is a .NET 10 port of [pseudo-maker-ml](https://github.com/121Development/pseudo-maker-ml), for organisations that only deploy .NET for sensitive services. The service needs no Python, no network access and no disk: uploads, cleaned files and mappings stay in memory and are dropped after a few idle minutes.
+
+**How it works:**
+1. **Clean:** upload a `.docx`, `.txt` or `.md` file. Names, companies, places, addresses, personnummer, organisationsnummer, phone numbers, emails, IBANs and other identifiers are found and replaced with realistic fakes ("Anna Lindqvist" → "Eva Berg", with a valid fake personnummer). You review the result in a table or the document itself, change or skip any replacement, and add terms the detection missed.
+2. **Share** the cleaned file with the LLM. Keep the mapping file private.
+3. **Restore:** upload the LLM's answer with the mapping. Fakes are turned back into the real values, including genitives ("Evas" → "Annas"), short forms ("Berg" → "Lindqvist") and small typos the LLM made.
+
+## Quick start (Docker)
+
+```bash
+# 1. Put the model files in models/ (see models/README.md); the build checks them against models/SHA256SUMS.
+# 2. Build and start:
+docker compose up -d --build
+# 3. Open http://127.0.0.1:8766
+```
+
+The runtime image is Microsoft's minimal "chiseled" ASP.NET image: no shell or package manager, runs as non-root, read-only filesystem, all capabilities dropped. It listens on localhost only. To serve a team, put an authenticating reverse proxy in front: the app has no login of its own.
+
+## Command line
+
+```bash
+dotnet run --project src/PseudoMaker.Cli -- clean report.docx --list     # → report_CLEANED.docx, report_MAPPING.json
+dotnet run --project src/PseudoMaker.Cli -- restore answer.docx -m report_MAPPING.json   # → report_RESTORED.docx, report_AUDIT.json
+```
+
+## Detection
+
+Models first, hard-coded rules as the fallback:
+
+| Layer | What it finds |
+|---|---|
+| [KB-BERT Swedish NER](https://huggingface.co/KBLab/bert-base-swedish-cased-ner) (int8 ONNX, 125 MB) | Swedish persons, organisations and places, on every paragraph |
+| [Rampart](https://github.com/nationaldesignstudio/rampart) (q4 ONNX, 15 MB) | English names, streets, cities and IDs, on English-looking paragraphs |
+| Checksum and format rules | personnummer, orgnr, IBAN, EU VAT, bankgiro/plusgiro, cards, phones, emails, URLs, postal codes, plates, case numbers, dates, ages |
+| Pattern rules | companies with a legal form, streets with a house number, known employers and places, companies from context ("worked at Netlight", "Kenji Watanabe (Toyota)", "Booking.com") |
+
+Both models run on CPU with ONNX Runtime. A two-page CV takes about 3 seconds.
+
+**Scores** (share of names, companies and places with every character replaced): 99.5% on the tuning set, 100% on held-out set 1 and **97.1% on held-out set 2**, which was written before the last rules and never used to tune them. Precision is 99.0%. The Python version scores the same, because detection is identical (see below).
+
+## Parity with the Python version
+
+The Python version is the reference. `tests/PseudoMaker.Tests/Golden/` holds its outputs, exported by `scripts/export_golden.py` in pseudo-maker-ml, and the tests require the .NET code to match them exactly:
+
+| Check | Result |
+|---|---|
+| Tokenizer: ids, offsets, word ids (both models, 415 texts incl. emoji, combining accents, no-break spaces) | identical |
+| Model labels per word (5,715 words per model) | identical; scores within 0.00001 |
+| Detected spans and ambiguous candidates (423 lines: gold, held-out, CV, edge cases) | identical |
+| Restore: text and report, unedited and "LLM-edited" (casing, typos, rewording) | identical |
+| Luhn / IBAN / EU VAT validation vs python-stdnum (46,755 cases) | identical |
+
+Fakes differ, since they are random. The tests check their properties instead: clean → restore gives back the exact original over 25 random seeds for three documents, and no real value is left in any cleaned file. Mapping files use the same format in both versions. Text and Markdown files cleaned by one version restore exactly in the other. Word files cleaned by .NET should be restored by .NET: the Python version can't read text inside hyperlinks, so it leaves those fakes in place.
+
+### Where .NET deliberately differs
+
+These fix leaks and restore errors the round-trip tests found in both versions:
+
+- **Word files:** text in hyperlinks, tracked insertions, content controls, footnotes, endnotes, comments and text boxes is anonymized too (Python skipped it). Hyperlink targets (`mailto:…`) are rewritten, and author names are removed from the file's metadata, comments and tracked changes.
+- **Repeat mentions:** a company, place or street found once is replaced wherever it appears again. Python only does this for person names.
+- **Fakes never collide with real words:** a fake is never a word that already occurs in the document. A fake first name "Inga" or "Mina" would otherwise turn the Swedish words "Inga" ("none") and "Mina" ("my") into names on restore.
+- **Short forms:** genitive-only names ("Saga Lindqvists") reserve their base form. A short form never gets the same fake as the full name.
+- **Fresh randomness:** fakes are random per session; Python used a fixed seed. Set `PSEUDO_MAKER_SEED` for reproducible output.
+
+## Configuration
+
+| Variable | Default | |
+|---|---|---|
+| `PSEUDO_MAKER_NER` | `auto` | Swedish model: `auto`, `kb`, `off` |
+| `PSEUDO_MAKER_ENGLISH_NER` | `auto` | Rampart: `auto` (English paragraphs), `on` (all), `off` |
+| `PSEUDO_MAKER_MODELS_DIR` | `<app>/models`, then `~/.cache/pseudo-maker/models` | where `kb-ner/` and `rampart/` are |
+| `PSEUDO_MAKER_THREADS` | min(8, CPUs) | ONNX Runtime threads per model |
+| `PSEUDO_MAKER_SESSION_TTL` | `300` | seconds before an idle session is deleted |
+| `PSEUDO_MAKER_SEED` | random | fixed seed for the fakes (tests only) |
+
+## Project layout
+
+```
+src/PseudoMaker.Models   WordPiece tokenizer + ONNX token tagger (no Core dependency)
+src/PseudoMaker.Docx     Word reading/writing with formatting preserved (Open XML SDK)
+src/PseudoMaker.Core     detection, checksums, fakes, mapping, restore, clean/restore sessions
+src/PseudoMaker.Web      ASP.NET Core API + the web UI (same API as the Python server)
+src/PseudoMaker.Cli      clean / restore from the command line
+tests/                   xUnit v3: golden parity, round trips, Word, checksums
+tools/models             build-time model export (Python, never deployed)
+```
+
+`dotnet test` runs everything. Tests that need the models skip when they aren't installed.
+
+## Licensing note
+
+The project is MIT-licensed (see `LICENSE`); third-party material is listed in `NOTICE`. `src/PseudoMaker.Core/Checksums/` is a close port of [python-stdnum](https://github.com/arthurdejong/python-stdnum), which is LGPL-2.1-or-later, and includes data generated from its IBAN and Belgian bank-code tables. Have that reviewed before distributing; the alternative is to re-implement the checks from the public specifications (SWIFT IBAN registry, national VAT formats).
