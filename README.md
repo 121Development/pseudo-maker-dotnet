@@ -1,8 +1,14 @@
-# pseudo-maker (.NET)
+# Pseudo Maker
 
-Anonymize Swedish and English documents before you share them with a public LLM, then put the real values back into the LLM's answer.
+Use public LLMs on sensitive Swedish and English documents without sending them the personal data. Pseudo Maker replaces names, numbers and addresses with realistic fakes, and puts the real values back into the LLM's answer.
 
-This is a .NET 10 port of [pseudo-maker-ml](https://github.com/121Development/pseudo-maker-ml), for organisations that only deploy .NET for sensitive services. The service needs no Python, no network access and no disk: uploads, cleaned files and mappings stay in memory and are dropped after a few idle minutes.
+![Pseudo Maker: a Swedish employment contract with names, numbers and addresses replaced by realistic fakes](docs/pseudo-maker.webp)
+
+Everything runs on your own machine or server, on CPU. The service needs no Python, no network access and no disk: uploads, cleaned files and mappings stay in memory and are dropped after a few idle minutes. It has a web UI and a command line, and handles `.docx`, `.txt` and `.md` files.
+
+This is the .NET 10 successor to [pseudo-maker-ml](https://github.com/121Development/pseudo-maker-ml) (Python). It began as an exact port, for organisations that only deploy .NET for sensitive services, and now finds more and restores more (see [Compared with the Python version](#compared-with-the-python-version)).
+
+**No detection is perfect.** Always review the result before you share a file: see [Known limits](#known-limits).
 
 **How it works:**
 1. **Clean:** upload a `.docx`, `.txt` or `.md` file. Names, companies, places, addresses, personnummer, organisationsnummer, bank cards and accounts, phone numbers, emails, passwords and other identifiers are found and replaced with realistic fakes ("Anna Lindqvist" → "Eva Berg", with a valid fake personnummer). You review the result in a table or the document itself, change or skip any replacement, and add terms the detection missed.
@@ -12,17 +18,23 @@ This is a .NET 10 port of [pseudo-maker-ml](https://github.com/121Development/ps
 ## Quick start (Docker)
 
 ```bash
-# 1. Put the model files in models/ (see models/README.md); the build checks them against models/SHA256SUMS.
+# 1. Get the models (94 MB). The build checks them against models/SHA256SUMS.
+curl -L https://github.com/121Development/pseudo-maker-dotnet/releases/download/models-v1/models-v1.tar.gz | tar -xz -C models
 # 2. Build and start:
 docker compose up -d --build
 # 3. Open http://127.0.0.1:8766
 ```
 
+To try it, clean [`samples/used_vehicle_contract.md`](samples/used_vehicle_contract.md), a made-up contract full of personal data.
+
 The runtime image is Microsoft's minimal "chiseled" ASP.NET image: no shell or package manager, runs as non-root, read-only filesystem, all capabilities dropped. It listens on localhost only. To serve a team, put an authenticating reverse proxy in front: the app has no login of its own.
 
 ## Command line
 
+Needs the .NET 10 SDK and the models from step 1.
+
 ```bash
+export PSEUDO_MAKER_MODELS_DIR="$PWD/models"
 dotnet run --project src/PseudoMaker.Cli -- clean report.docx --list     # → report_CLEANED.docx, report_MAPPING.json
 dotnet run --project src/PseudoMaker.Cli -- restore answer.docx -m report_MAPPING.json   # → report_RESTORED.docx, report_AUDIT.json
 ```
@@ -51,7 +63,14 @@ A finding that is too weak to replace ("ABC 123" with no car in sight, "Shell" i
 
 **Scores for whole documents:** `Data/forms/` holds 60 contracts, forms, invoices and letters in six sets, written by another AI model that did not see the rules. The rules were then adjusted on all six, so today's scores (`FormCorpusTests`) are a regression check. The fairest number is set F on its first run, before any adjustment to it: **97.7%** of 220 values found (90.0% before the field and code rules below) and 90.4% of replacements right (83.2% before). Set D is deliberately hard, with people named "Will Price" and "Björn Ek" beside colours, woods and job titles; expect some misses there.
 
-## Parity with the Python version
+### Known limits
+
+- **Names that are ordinary words** can be missed when they stand alone, such as "June" or "Maj" first in a sentence. In the hard set D, 6 of 227 values are missed and about 15% of the replacements are unnecessary.
+- **Dates** are shifted one by one, so a fake contract date can land after the delivery date.
+- **Meaning is not hidden.** A text can identify someone through what it describes, without any name or number.
+- **Only Swedish and English** are supported. Identifiers from some other countries are found, but names in other languages are not tested.
+
+## Compared with the Python version
 
 The .NET version started as an exact copy and now leads on detection and restore. `tests/PseudoMaker.Tests/Golden/` holds the Python version's outputs, exported by `scripts/export_golden.py` in pseudo-maker-ml. The .NET code must find at least as much:
 
@@ -72,6 +91,8 @@ These fix leaks and restore errors found in both versions:
 - **Word files:** text in hyperlinks, tracked insertions, content controls, footnotes, endnotes, comments and text boxes is anonymized too (Python skipped it). Hyperlink targets (`mailto:…`) are rewritten, and author names are removed from the file's metadata, comments and tracked changes. So is personal data in places the reader doesn't see: deleted text, alt texts, link tips, field codes, charts, SmartArt and embedded data. If a replaced value is still somewhere in the file, the result says where.
 - **Repeat mentions:** a company, place or street found once is replaced wherever it appears again. Python only does this for person names.
 - **Numbers:** more formats (see above). A number found once next to its label is replaced everywhere.
+- **Labels and codes:** a value is read together with its label, and reference codes are found in running text (see [Detection](#detection)).
+- **Fakes that fit:** English dates keep English month names, and order numbers inside links are replaced.
 - **Safe fakes:** phone numbers come from the ranges that [PTS](https://pts.se/internet-och-telefoni/telefonnummer-och-adressering/telefonnummer-till-bocker-och-filmer/) (Sweden), [Ofcom](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama) (UK) and NANPA (555-01xx, North America) keep for books and films, and cards are published test cards. Numbers from other countries are random, and so are numbers in a document that uses up a range (about 95 Swedish mobiles). Fake personnummer use the birth numbers 238 and 239, as Skatteverket's test numbers do. That makes a match with a real person unlikely but not impossible: Skatteverket only guarantees the dates on its own list. Organisationsnummer, bank accounts and plates are random.
 - **Restore:** a misspelled name keeps the punctuation around it, and every misspelled copy is restored. A misspelling that fits two people equally well is left alone.
 - **Long lines:** very long lines are checked in overlapping pieces. If a rule still takes too long the file is refused, never passed through half-checked.
@@ -98,11 +119,12 @@ src/PseudoMaker.Docx     Word reading/writing with formatting preserved (Open XM
 src/PseudoMaker.Core     detection, checksums, fakes, mapping, restore, clean/restore sessions
 src/PseudoMaker.Web      ASP.NET Core API + the web UI (same API as the Python server)
 src/PseudoMaker.Cli      clean / restore from the command line
-tests/                   xUnit v3: golden results, number formats, round trips, Word, checksums
+tests/                   xUnit v3: golden results, annotated documents, number formats, round trips, Word, checksums
+samples/                 a made-up contract to try the tool on
 tools/models             build-time model export (Python, never deployed)
 ```
 
-`dotnet test` runs everything. Tests that need the models skip when they aren't installed.
+`dotnet test` runs everything. Tests that need the models use `PSEUDO_MAKER_MODELS_DIR` and skip when they aren't installed. The int8 Swedish model rounds differently on different processors, so up to four golden tests (`DetectionGoldenTests`, `TaggerGoldenTests`) can fail on a machine unlike the one that made the golden files.
 
 ## Interface design
 
