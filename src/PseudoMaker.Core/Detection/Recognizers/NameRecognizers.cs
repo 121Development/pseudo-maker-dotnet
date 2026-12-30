@@ -14,7 +14,8 @@ public sealed class CompanySeRecognizer : IRecognizer
 {
     const string Cap = @"[A-ZÅÄÖÉ][\wåäöÅÄÖéü&.\-]*";
     static readonly Regex Company = Rx.Py(
-        $@"\b({Cap}(?:[ \t]+(?:{Cap}|&|och|i))*?)[ \t]+" +
+        // At most ten words: without a limit, a long line in Title Case takes quadratic time.
+        $@"\b({Cap}(?:[ \t]+(?:{Cap}|&|och|i)){{0,9}}?)[ \t]+" +
         @"(AB|HB|KB|Aktiebolag|Handelsbolag|Kommanditbolag|Ltd\.?|Limited|Inc\.?|LLC|LLP|plc|PLC|" +
         @"GmbH|AG|Oy|Oyj|ASA|A/S|B\.V\.|N\.V\.|S\.A\.|Corp\.?|Corporation|Solicitors)(?![\w])([ \t]*\(publ\))?");
 

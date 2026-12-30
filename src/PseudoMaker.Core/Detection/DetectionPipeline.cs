@@ -48,6 +48,13 @@ public sealed class DetectionPipeline
     public bool HasSwedishModel => _swedish is not null;
     public bool HasEnglishModel => _english is not null;
 
+    /// <summary>Load the models now instead of on the first document.</summary>
+    public void Load()
+    {
+        _swedish?.FindMany(["Anna"], [null]);
+        _english?.FindMany(["Anna"], [null]);
+    }
+
     static IReadOnlyList<IRecognizer> DefaultRecognizers() =>
     [
         // High-precision first so overlaps prefer them.
@@ -76,10 +83,7 @@ public sealed class DetectionPipeline
         var active = Enumerable.Range(0, n).Where(i => Py.Strip(texts[i]).Length > 0).ToList();
         foreach (var i in active)
             foreach (var r in _rules)
-            {
-                spans[i].AddRange(r.Find(texts[i]));
-                if (r is ICandidateRecognizer weak) rejected[i].AddRange(weak.Candidates(texts[i]));
-            }
+                RunRule(r, texts[i], spans[i], rejected[i]);
 
         void Run(INerRecognizer? rec, List<int> idx)
         {
@@ -101,6 +105,49 @@ public sealed class DetectionPipeline
             outp.Add((found, [.. rejected[i], .. KnownNameCandidates(texts[i])]));
         }
         return outp;
+    }
+
+    const int LongLine = 20_000, PieceLength = 2000, PieceOverlap = 300;
+
+    /// <summary>
+    /// Run one rule on a paragraph. A very long line, or one that is too slow for the rule, is checked in
+    /// overlapping pieces; the overlap is longer than anything the rules find. If a piece is too slow as
+    /// well the file is refused: skipping the rule would let personal data through unseen.
+    /// </summary>
+    static void RunRule(IRecognizer rule, string text, List<Span> spans, List<Candidate> candidates)
+    {
+        if (text.Length <= LongLine)
+            try
+            {
+                Find(0, text);
+                return;
+            }
+            catch (RegexMatchTimeoutException) { }
+        try
+        {
+            for (var start = 0; ;)
+            {
+                var end = Math.Min(start + PieceLength, text.Length);
+                // Cut at a space where there is one, so that no word or number is split.
+                if (end < text.Length && text.LastIndexOf(' ', end - 1, PieceOverlap) is > 0 and var space) end = space;
+                Find(start, text[start..end]);
+                if (end == text.Length) return;
+                var next = end - PieceOverlap;
+                start = text.IndexOf(' ', next, PieceOverlap) is > 0 and var gap ? gap + 1 : next;
+            }
+        }
+        catch (RegexMatchTimeoutException e)
+        {
+            throw new InvalidDataException($"a line of {text.Length:N0} characters takes too long to check. Split it into shorter lines and try again.", e);
+        }
+
+        void Find(int offset, string piece)
+        {
+            var found = rule.Find(piece).ToList();
+            var weak = rule is ICandidateRecognizer c ? c.Candidates(piece).ToList() : [];
+            spans.AddRange(offset == 0 ? found : found.Select(s => s with { Start = s.Start + offset, End = s.End + offset }));
+            candidates.AddRange(offset == 0 ? weak : weak.Select(x => x with { Start = x.Start + offset, End = x.End + offset }));
+        }
     }
 
     static readonly Regex CapWord = Rx.Py(@"(?<![\w-])[A-ZÅÄÖ][a-zåäöéü]{2,}(?:-[A-ZÅÄÖ][a-zåäöéü]+)?(?![\w-])");

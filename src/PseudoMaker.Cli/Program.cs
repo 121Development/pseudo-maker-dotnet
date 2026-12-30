@@ -24,6 +24,11 @@ catch (CliError e)
     Console.Error.WriteLine($"error: {e.Message}");
     return 2;
 }
+catch (InvalidDataException e)
+{
+    Console.Error.WriteLine($"error: could not read the file: {e.Message}");
+    return 1;
+}
 
 static int Run(string[] args)
 {
