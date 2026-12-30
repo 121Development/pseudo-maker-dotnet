@@ -214,6 +214,9 @@ input[type="checkbox"]:indeterminate { --mark: url("data:image/svg+xml,<svg xmln
 .alert h2 { font-size: var(--text-sm); }
 .alert p { max-width: var(--max-w-prose); overflow-wrap: anywhere; white-space: pre-line; }
 
+.leftovers { max-height: 15rem; margin-top: 0.5rem; overflow-y: auto; overflow-wrap: anywhere; }
+.leftovers li { margin-left: 1.25rem; list-style: disc; }
+
 /* Label/value list */
 .field-list {
   display: grid;

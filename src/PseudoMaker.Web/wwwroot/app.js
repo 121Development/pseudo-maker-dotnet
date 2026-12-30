@@ -141,6 +141,8 @@ const TYPE_LABELS = {
   PLUSGIRO: 'Plusgiro',
   IBAN: 'IBAN',
   CREDIT_CARD: 'Bank card',
+  BANK_ACCOUNT: 'Bank account',
+  SECRET: 'Password or key',
   PASSPORT: 'Passport',
   LICENSE_PLATE: 'Licence plate',
   ID_NUMBER: 'ID or account number',
@@ -716,6 +718,9 @@ function reasonLabel(reason) {
     'looks like a job title': 'it looks like a job title',
     'product, platform or public agency (kept by default)': 'products, platforms and public agencies are kept',
     'filtered by rules': 'it does not look like a name or place',
+    'known first name or surname': 'it may be a name, or an ordinary word',
+    'could be a licence plate': 'it may be a licence plate, or a product name',
+    'company name that is also an ordinary word': 'it may be a company, or an ordinary word',
   }[reason] || reason;
 }
 
@@ -804,11 +809,47 @@ $('#finalize-btn').addEventListener('click', async () => {
       ['Replaced', `${plural(data.kept_entity_count, 'detail')}${editCount ? `, ${editCount} edited by you` : ''}`],
       ['Kept as is', plural(kept, 'detail')],
     ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('');
+    renderLeftovers(data.leftovers);
     showStage('panel-clean', 'clean-done');
   } catch (err) {
     showCleanError(err);
   }
 });
+
+/** Where in the file a leftover is, from the name of the part it was found in. */
+function partLabel(where) {
+  if (where === 'text') return 'the text';
+  return [
+    [/\.rels$/, 'a link address'],
+    [/glossary/, 'saved building blocks (Quick Parts)'],
+    [/document\.xml$/, 'the document text'],
+    [/header\d*\.xml$/, 'a page header'],
+    [/footer\d*\.xml$/, 'a page footer'],
+    [/footnotes\.xml$/, 'a footnote'],
+    [/endnotes\.xml$/, 'an endnote'],
+    [/comments\w*\.xml$/, 'a comment'],
+    [/charts?\//, 'a chart'],
+    [/diagrams\//, 'a SmartArt graphic'],
+    [/^docProps\//, 'the document properties'],
+  ].find(([re]) => re.test(where))?.[1] || 'a hidden part of the Word file';
+}
+
+/** Warn about original values that are still in the cleaned file. The server may not send a list. */
+function renderLeftovers(leftovers) {
+  const places = new Map();
+  for (const l of leftovers || []) {
+    if (!places.has(l.value)) places.set(l.value, new Set());
+    places.get(l.value).add(partLabel(l.where));
+  }
+  const n = places.size;
+  $('#clean-leftovers').hidden = n === 0;
+  $('#clean-done-title').textContent = n ? 'Check the cleaned document before you share it' : 'Your cleaned document is ready';
+  if (!n) return;
+  $('#clean-leftovers-title').textContent =
+    `Very high risk: ${plural(n, 'original detail')} ${n === 1 ? 'is' : 'are'} still in the cleaned document`;
+  $('#clean-leftovers-list').innerHTML = [...places].map(([value, where]) =>
+    `<li><strong>${escapeHtml(value)}</strong> in ${escapeHtml([...where].join(' and '))}</li>`).join('');
+}
 
 $('#cancel-btn').addEventListener('click', resetCleanFlow);
 $('#clean-again-btn').addEventListener('click', resetCleanFlow);

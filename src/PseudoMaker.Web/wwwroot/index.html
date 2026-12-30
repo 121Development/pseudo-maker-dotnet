@@ -134,7 +134,15 @@
       </div>
 
       <div id="clean-done" class="stage">
-        <h2>Your cleaned document is ready</h2>
+        <h2 id="clean-done-title">Your cleaned document is ready</h2>
+        <div id="clean-leftovers" class="alert risk-5" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#triangle-alert"></use></svg>
+          <div>
+            <h2 id="clean-leftovers-title"></h2>
+            <p>Not everything could be replaced automatically. Remove what is listed here from the file yourself before you share it.</p>
+            <ul id="clean-leftovers-list" class="leftovers"></ul>
+          </div>
+        </div>
         <dl id="clean-done-summary" class="field-list"></dl>
         <div class="downloads">
           <a id="download-cleaned" class="btn primary" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"></use></svg>Download cleaned document</a>
