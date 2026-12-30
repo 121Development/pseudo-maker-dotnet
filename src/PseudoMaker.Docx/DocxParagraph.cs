@@ -20,12 +20,70 @@ public sealed class DocxParagraph : IDocxText
 
     private readonly OpenXmlElement _p;
 
-    internal DocxParagraph(OpenXmlElement p) => _p = p;
+    // Shared by the paragraphs of one document: the label of every cell by row, and by header row per table.
+    private readonly Dictionary<OpenXmlElement, string?[]> _labels;
+
+    internal DocxParagraph(OpenXmlElement p, Dictionary<OpenXmlElement, string?[]>? labels = null) => (_p, _labels) = (p, labels ?? []);
 
     /// <summary>The current full text of the paragraph.</summary>
     public string Text => string.Concat(CollectRuns(_p).Select(RunText));
 
     public bool Hidden => false;
+
+    /// <summary>
+    /// The first cell of a two-column row, or the cell in the table's first row for a wider table.
+    /// Null for the label cells themselves.
+    /// </summary>
+    public string? Label
+    {
+        get
+        {
+            var cell = Parent(_p, "tc");
+            var row = cell is null ? null : Parent(cell, "tr");
+            var table = row is null ? null : Parent(row, "tbl");
+            if (table is null) return null;
+            var cells = Children(row!, "tc", "tbl");
+            var at = cells.IndexOf(cell!);
+            if (cells.Count == 2)
+            {
+                if (at != 1) return null;
+                if (!_labels.TryGetValue(row!, out var own)) _labels[row!] = own = [CellText(cells[0])];
+                return own[0];
+            }
+            if (cells.Count < 2) return null;
+            if (!_labels.TryGetValue(table, out var header))
+            {
+                var first = Children(table, "tr", "tbl")[0];
+                _labels[table] = header = [.. Children(first, "tc", "tbl").Select(CellText)];
+                _labels[first] = [];
+            }
+            return header.Length == cells.Count && !_labels.ContainsKey(row!) ? header[at] : null;
+        }
+    }
+
+    private static string? CellText(OpenXmlElement cell)
+    {
+        var text = string.Join(" ", Children(cell, "p", "tbl").Select(p => string.Concat(CollectRuns(p).Select(RunText)))).Trim();
+        return text.Length is > 0 and <= 60 ? text : null;
+    }
+
+    private static bool Is(OpenXmlElement e, string name) => e.LocalName == name && e.NamespaceUri == W;
+
+    private static OpenXmlElement? Parent(OpenXmlElement e, string name) => e.Ancestors().FirstOrDefault(a => Is(a, name));
+
+    /// <summary>Descendants with this name, also inside content controls, but not those of a nested table.</summary>
+    private static List<OpenXmlElement> Children(OpenXmlElement e, string name, string stop)
+    {
+        var found = new List<OpenXmlElement>();
+        void Walk(OpenXmlElement x)
+        {
+            foreach (var c in x.ChildElements)
+                if (Is(c, name)) found.Add(c);
+                else if (!Is(c, stop)) Walk(c);
+        }
+        Walk(e);
+        return found;
+    }
 
     /// <summary>
     /// Apply replacements given as offsets into <see cref="Text"/> (as it is before the call).

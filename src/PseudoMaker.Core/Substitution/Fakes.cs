@@ -231,6 +231,9 @@ public static class Fakes
 
     static readonly Regex Profile = Rx.Py(@"^(/(?:in|pub|people|person|user|users|profile|profil|personal|medarbetare)/)[^/?#]+", RegexOptions.IgnoreCase);
 
+    // An order or customer number in the address: "/orders/004817".
+    static readonly Regex PathNumber = Rx.Py(@"\d{4,}");
+
     /// <summary>New domain, same path — except name parts in the path, which get the fake person's name.</summary>
     public static string Url(string original, Rng r, NameHint? hint = null)
     {
@@ -240,7 +243,7 @@ public static class Fakes
         var renamed = hint is { } h ? ReplaceNameParts(path, h.Original, h.Fake) : null;
         // A profile page names its owner, also when the name was not found in the text.
         path = renamed ?? Profile.Replace(path, p => p.Groups[1].Value + string.Join("-", NameParts(MiniFaker.Name(r))));
-        return $"{m.Groups[1].Value}{m.Groups[2].Value}{MiniFaker.DomainName(r)}{path}";
+        return $"{m.Groups[1].Value}{m.Groups[2].Value}{MiniFaker.DomainName(r)}{PathNumber.Replace(path, n => CaseNumber(n.Value, r))}";
     }
 
     /// <summary>
@@ -316,6 +319,9 @@ public static class Fakes
             };
         }
         var lm = LongDate.Match(Py.Strip(original));
+        // Swedish writes months in lower case: "14 November" is English.
+        if (lm.Success && EnglishMonths.Any(n => lm.Groups[4].Value.TrimEnd('.') is var w && (w == n || w == n[..3])) && !lm.Groups[2].Success
+            && EnglishDate(original, delta) is { } english) return english;
         if (lm.Success)
         {
             var monthTok = lm.Groups[4].Value;

@@ -17,7 +17,7 @@ public sealed class CompanySeRecognizer : IRecognizer
         // At most ten words: without a limit, a long line in Title Case takes quadratic time.
         $@"\b({Cap}(?:[ \t]+(?:{Cap}|&|och|i)){{0,9}}?)[ \t]+" +
         @"(AB|HB|KB|Aktiebolag|Handelsbolag|Kommanditbolag|Ltd\.?|Limited|Inc\.?|LLC|LLP|plc|PLC|" +
-        @"GmbH|AG|Oy|Oyj|ASA|A/S|B\.V\.|N\.V\.|S\.A\.|Corp\.?|Corporation|Solicitors)(?![\w])([ \t]*\(publ\))?");
+        @"GmbH|(?<=\p{Ll}[ \t])AS|ApS|AG|Oy|Oyj|ASA|A/S|B\.V\.|N\.V\.|S\.A\.|Corp\.?|Corporation|Solicitors)(?![\w])([ \t]*\(publ\))?");
 
     // Capitalised words that start clauses and are not part of the name: "Mellan Volvo AB och …".
     static readonly HashSet<string> LeadingStopwords =
@@ -28,8 +28,8 @@ public sealed class CompanySeRecognizer : IRecognizer
         "kunden", "leverantören", "arbetsgivaren", "uppdragsgivaren", "säljaren",
         "köparen", "hyresvärden", "hyresgästen", "vi", "jag", "han", "hon",
         "dotterbolaget", "moderbolaget", "koncernen", "firma", "firman", "kund",
-        "leverantör", "part", "anställd", "vd", "ordförande", "styrelsen", "the",
-        "and", "with", "between", "at", "for", "inom", "under", "efter", "innan",
+        "leverantör", "part", "fastighetsägaren", "entreprenören", "långivaren", "låntagaren", "beställaren", "konsulten", "anställd", "vd", "ordförande", "styrelsen", "the",
+        "and", "with", "between", "at", "for", "to", "from", "dear", "by", "inom", "under", "efter", "innan",
         "samt", "eller", "även", "också", "när", "då", "så", "men", "både",
     ];
 
@@ -65,6 +65,9 @@ public sealed class StreetSeRecognizer : IRecognizer
         @"(?:Street|St\.|Road|Rd\.|Lane|Ln\.|Avenue|Ave\.|Court|Ct\.|Close|Drive|Way|Place|Square|" +
         @"Terrace|Gardens|Crescent|Quay|Row|Mews|Hill|Boulevard|Blvd\.|Parkway|Grove|Walk|Wharf|Yard)\b");
 
+    // "14 Lärkgatan": the number first, as in English.
+    static readonly Regex NumberFirst = Rx.Py($@"(?<![\w,.\-])\d{{1,4}}[ \t]+[A-ZÅÄÖ][a-zåäöéü]+(?:gatan|vägen|gränd|stigen|allén)(?![\wåäö]|[ \t]+\d)");
+
     static readonly Regex Box = Rx.Py(@"\bBox[ \t]+\d{1,5}(?!\w)(?=[ \t]*(?:,|$|\d{3}[ \t]?\d{2}))");
 
     // A property is as identifying as an address: "fastigheten Malmö Hyllie 4:12".
@@ -78,6 +81,8 @@ public sealed class StreetSeRecognizer : IRecognizer
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.9, "pattern");
         foreach (Match m in EnStreet.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.85, "pattern");
+        foreach (Match m in NumberFirst.Matches(text))
+            yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.8, "pattern");
         foreach (Match m in Box.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.8, "pattern");
         foreach (Match m in Property.Matches(text))
@@ -128,6 +133,10 @@ public sealed class KnownCompanySeRecognizer : IRecognizer, ICandidateRecognizer
         @"Maxi|Kvantum|Supermarket|Nära|Cars|Trucks|Bank|Fastigheter|Bostad|Energi|" +
         @"Försäkring|Försäkringar|Liv|Pension|Construction|Holding|Konsult))*)" +
         @"(?![\wåäöÅÄÖ])");
+
+    static readonly HashSet<string> Names = [.. KnownCompanies];
+
+    internal static bool IsKnown(string value) => Names.Contains(value);
 
     static readonly Regex Club = Rx.Py(
         @"\b(?:(?:IFK|AIK|IK|IF|BK|GIF|HK|SK)[ \t]+[A-ZÅÄÖ][\wåäö]+|[A-ZÅÄÖ][\wåäö]+[ \t]+(?:FF|BK|IF|IK|HK|SK))\b");
@@ -184,6 +193,10 @@ São Paulo Rio de Janeiro Buenos Aires Santiago Bogotá Lima Mogadishu Mogadishu
 Damascus Damaskus Tehran Teheran Kabul Gothenburg
 """), "Cape Town", "San Francisco", "Los Angeles", "New York", "Mexico City", "São Paulo", "Rio de Janeiro", "Buenos Aires"];
 
+    static readonly HashSet<string> Known = [.. SwedishPlaces, .. WorldCities];
+
+    internal static bool IsKnown(string value) => Known.Contains(value);
+
     static readonly HashSet<string> SingleWordParts =
     [
         "Cape", "Town", "San", "Francisco", "Los", "Angeles", "New", "York", "Mexico",
@@ -201,8 +214,17 @@ Damascus Damaskus Tehran Teheran Kabul Gothenburg
     // "Nice to meet you": the city needs a preposition in front, or a model that says so.
     static readonly Regex Preposition = Rx.Py(@"(?i)\b(?:i|in|till|to|från|from|via|near|utanför|outside)\s$");
 
+    static readonly Regex BeforeUkPostcode = Rx.Py(@"(?:^|,[ \t]*|\|[ \t]*)(\p{Lu}\p{Ll}+)(?=,?[ \t]+[A-Z]{1,2}\d[A-Z\d]?[ \t]\d[A-Z]{2}(?![\w-]))");
+    // The town in an address, also one that is an ordinary word: "733 31 Sala".
+    static readonly Regex AfterPostalCode = Rx.Py(@"(?<![\w-])(?:SE-|S-)?[1-9]\d{2}[ \u00a0]\d{2}[ \u00a0]+(\p{Lu}\p{Ll}+)(?=[ \t]*(?:$|[,.|;)*]))");
+
     public IEnumerable<Span> Find(string text)
     {
+        foreach (Match m in BeforeUkPostcode.Matches(text))
+            yield return new Span(m.Groups[1].Index, m.Groups[1].Index + m.Groups[1].Length, "CITY", m.Groups[1].Value, 0.8, "pattern");
+        foreach (Match m in AfterPostalCode.Matches(text))
+            if (m.Groups[1] is var town && !Blocklist.IsCountryOrContinent(town.Value) && !Blocklist.IsCurrency(town.Value))
+                yield return new Span(town.Index, town.Index + town.Length, "CITY", town.Value, 0.8, "pattern");
         foreach (Match m in Pattern.Matches(text))
             if (m.Value != "Nice" || Preposition.IsMatch(text[Math.Max(0, m.Index - 10)..m.Index]))
                 yield return new Span(m.Index, m.Index + m.Length, "CITY", m.Value, 0.8, "pattern");
@@ -277,7 +299,7 @@ research clinical medical risk asset wealth capital supply product strategic man
 
     static string Plain(string word) => word.EndsWith("'s", StringComparison.Ordinal) ? word[..^2] : word;
 
-    static bool Common(string word) => CommonWords.Value is { } c && c.Contains(Py.Lower(Plain(word)));
+    internal static bool Common(string word) => CommonWords.Value is { } c && c.Contains(Py.Lower(Plain(word)));
 
     /// <summary>Words that are not company names whatever their context.</summary>
     static bool Rejected(string value)

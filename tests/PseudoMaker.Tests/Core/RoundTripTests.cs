@@ -10,7 +10,28 @@ namespace PseudoMaker.Tests.Core;
 /// <summary>Clean → restore gives back the exact original, whatever fakes the random generator picks.</summary>
 public class RoundTripTests
 {
-    static readonly Lazy<DetectionPipeline> Pipeline = new(() => new DetectionPipeline());
+    static readonly Lazy<DetectionPipeline> Pipeline = new(() => new DetectionPipeline(new Remembering(new KbSwedishNerRecognizer()), new Remembering(new RampartRecognizer())));
+
+    /// <summary>Runs the model once per document: the seeds only change the fakes, never what the model sees.</summary>
+    sealed class Remembering(INerRecognizer inner) : INerRecognizer
+    {
+        readonly Dictionary<string, (List<List<Span>> Found, List<List<Candidate>> Rejected)> _seen = [];
+
+        public List<List<Span>> FindMany(IReadOnlyList<string> texts, IReadOnlyList<List<Candidate>?> rejected)
+        {
+            lock (_seen)
+            {
+                var key = string.Join('\n', texts);
+                if (!_seen.TryGetValue(key, out var answer))
+                {
+                    var noted = texts.Select(_ => new List<Candidate>()).ToList();
+                    _seen[key] = answer = (inner.FindMany(texts, noted), noted);
+                }
+                for (var i = 0; i < texts.Count; i++) rejected[i]?.AddRange(answer.Rejected[i]);
+                return [.. answer.Found.Select(f => f.ToList())];
+            }
+        }
+    }
 
     public static TheoryData<string> Documents() => ["fake_cv_swedish_english.md", "ner_gold.jsonl", "ner_heldout2.jsonl"];
 
