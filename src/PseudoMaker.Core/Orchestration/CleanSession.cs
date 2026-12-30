@@ -99,7 +99,7 @@ public sealed class CleanSession : IDisposable
         {
             var doc = DocxDocument.Load(new MemoryStream(content, writable: false));
             var texts = doc.Texts.Select(t => t.Text).ToList();
-            var detected = pipeline.DetectMany(texts);
+            var detected = pipeline.DetectMany(texts, [.. doc.Texts.Select(t => t.Label)]);
             var spans = DetectionPipeline.PropagateValues(texts, DetectionPipeline.PropagatePersonNames(texts, [.. detected.Select(d => d.Spans)]));
             var cands = spans.Select((sp, i) => DetectionPipeline.FilterCandidates(sp, detected[i].Candidates)).ToList();
             mapper.ReserveWords(texts);

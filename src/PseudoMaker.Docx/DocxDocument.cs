@@ -268,6 +268,7 @@ public sealed partial class DocxDocument : IDisposable
     private List<DocxParagraph> BuildParagraphs()
     {
         var result = new List<DocxParagraph>();
+        var labels = new Dictionary<OpenXmlElement, string?[]>();
         foreach (var part in TextParts())
         {
             if (part.RootElement is not { } root)
@@ -278,7 +279,7 @@ public sealed partial class DocxDocument : IDisposable
             {
                 if (el.LocalName == "p" && el.NamespaceUri == DocxParagraph.W)
                 {
-                    result.Add(new DocxParagraph(el));
+                    result.Add(new DocxParagraph(el, labels));
                 }
             }
         }

@@ -318,15 +318,19 @@ public sealed class BankAccountRecognizer : IRecognizer
 {
     const string Number = @"(\d(?:[\s.,\-\u2010-\u2015]{0,2}\d)";
     static readonly Regex Labelled = Rx.Py(
-        @"(?i)\b(?:(?:bank|löne|spar|giro|person)?kontonummer|(?:bank|löne|spar)konto(?:t|nr)?|konto\s?(?:nr|no)\.?|clearing(?:nummer|nr|\s?nr\.?)?|" +
-        @"account (?:number|no\.?)|acc(?:t|ount)\.? ?(?:no\.?|number|#)|sort code|swish(?:nummer|nr)?|swisha(?:\s[\d\s]+kr)?\still)" +
-        @"(?:(?:\s\p{L}+){0,4}?\s(?:är|is))?\W{0,4}" + Number + @"{3,15})(?!\d)");
+        @"(?i)\b(?:(?:bank|löne|spar|giro|person)?kontonummer|(?:bank|löne|spar)konto(?:t|nr)?|konto\s?(?:nr|no)\.?|clearing(?:[\s\-]?(?:nummer|numret|number|code|nr\.?|no\.?))?|" +
+        @"account (?:number|no\.?)|acc(?:t|ount)\.? ?(?:no\.?|number|#)|sort code)" + Rest);
+    static readonly Regex Swish = Rx.Py(@"(?i)\b(?:swish(?:nummer|nr)?|swisha(?:\s[\d\s]+kr)?\still)" + Rest);
+    // "Saldo på lönekonto | 38 460,00"
+    static readonly Regex Amount = Rx.PyFull(@"\d{1,3}(?:[\s.]?\d{3})*,\d{2}");
+    const string Rest = @"(?:(?:\s\p{L}+){0,4}?\s(?:är|is))?\W{0,8}" + Number + @"{3,15})(?!\d)";
     // Plain "konto" is also an account in the books ("konto 1930"): only longer numbers.
     static readonly Regex Plain = Rx.Py(@"(?i)\b(?:konto|account)\W{1,4}" + Number + @"{6,15})(?!\d)");
     static readonly Regex Bic = Rx.Py(@"(?i)\b(?:BIC|SWIFT)(?:[\s/\-]*(?:BIC|SWIFT|kod|code))*\W{0,4}((?-i:[A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?))(?!\w)");
 
     public IEnumerable<Span> Find(string text) =>
-        IdPattern.Labelled(Labelled, text, "BANK_ACCOUNT", 0.85)
+        IdPattern.Labelled(Labelled, text, "BANK_ACCOUNT", 0.95).Where(s => !Amount.IsMatch(s.Value))
+            .Concat(IdPattern.Labelled(Swish, text, "BANK_ACCOUNT", 0.85))
             .Concat(IdPattern.Labelled(Plain, text, "BANK_ACCOUNT", 0.7))
             .Concat(IdPattern.Labelled(Bic, text, "BANK_ACCOUNT", 0.9));
 }
@@ -428,8 +432,8 @@ public sealed class LicensePlateSeRecognizer : IRecognizer, ICandidateRecognizer
 {
     const string Letters = "ABCDEFGHJKLMNOPRSTUWXYZ";
     static readonly Regex Pattern = Rx.Py($@"(?<![A-Z\d])([{Letters}]{{3}})\s?(\d{{3}}|\d{{2}}[{Letters}])(?![A-Z\d])");
-    static readonly Regex Vehicle = Rx.Py(
-        @"(?i)(?:reg(?:\.|istrerings)?[\s\-]?(?:nr|nummer|skylt)|\b(?:tjänste|person|last|hyr|firma)?bil(?:en|ar|arna)?\b|fordon|motorcykel|\bmc\b|släp|husvagn|parker|plåt|" +
+    internal static readonly Regex Vehicle = Rx.Py(
+        @"(?i)(?:reg(?:\.|istrerings)?[\s\-]?(?:nr|nummer|skylt)|\b(?:tjänste|person|last|hyr|firma|drag|skåp|paket)?bil(?:en|ar|arna)?\b|fordon|motorcykel|\bmc\b|släp|trailer|husvagn|parker|plåt|" +
         @"\b(?:car|vehicle|truck|van|plate|registration)\b)");
 
     // Three-letter tokens followed by numbers in normal text ("SEK 500", "ISO 900").
@@ -469,6 +473,8 @@ public sealed class PostalCodeSeRecognizer : IRecognizer
 {
     static readonly Regex Pattern = Rx.Py(@"(?<![\w-])(?:SE-|S-)?(\d{3})\s(\d{2})(?!\d)");
     static readonly Regex Joined = Rx.Py(@"(?<![\w-])(?:(?:SE-|S-)\d{5}(?!\w)|\d{5}(?=,?[ \t]+([A-ZÅÄÖ][A-Za-zÅÄÖåäö]+)))");
+    // Nordic neighbours: "Purjepolku 12, 20100 Turku", "Storgata 5, 0155 Oslo".
+    static readonly Regex AfterStreet = Rx.Py(@"(?<=\p{L}[ \t]\d{1,4}[ \t]?[A-Za-z]?,[ \t])(?!(?:19|20)\d{2}[ \t])\d{4,5}(?=[ \t]\p{Lu}\p{Ll}+)");
     static readonly HashSet<string> Towns = [.. KnownPlaceRecognizer.SwedishPlaces.Select(Py.Lower)];
     static readonly Regex StandardsPrefix = Rx.Py(
         @"\b(?:ISO|IEC|EN|SS|ASTM|DIN|BS|RFC|ISBN|ANSI|IEEE|UL|CE|NIST|PCI)\b[\s/\-]*\Z", RegexOptions.IgnoreCase);
@@ -487,6 +493,8 @@ public sealed class PostalCodeSeRecognizer : IRecognizer
             if (Amount.IsMatch(text, m.Index + m.Length)) continue;
             yield return new Span(m.Index, m.Index + m.Length, "POSTAL_CODE", m.Value, 0.7, "regex");
         }
+        foreach (Match m in AfterStreet.Matches(text))
+            yield return new Span(m.Index, m.Index + m.Length, "POSTAL_CODE", m.Value, 0.75, "regex");
         foreach (Match m in Joined.Matches(text))
             if (InRange(IdPattern.Digits(m.Value)) && (!m.Groups[1].Success || Towns.Contains(Py.Lower(m.Groups[1].Value))))
                 yield return new Span(m.Index, m.Index + m.Length, "POSTAL_CODE", m.Value, 0.7, "regex");
@@ -537,9 +545,9 @@ public sealed class DateRecognizer : IRecognizer
 public sealed class AgeRecognizer : IRecognizer
 {
     static readonly Regex Pattern = Rx.Py(
-        @"\b(\d{1,3})\s*(?:år\s+(?:gammal|gamla|gammalt|ung)|-?årig[at]?|-?åring(?:en)?|års\s+ålder)\b" +
+        @"\b(\d{1,3})\s*(?:[ \-]years?[ \-]old|år\s+(?:gammal|gamla|gammalt|ung)|-?årig[at]?|-?åring(?:en)?|års\s+ålder)\b" +
         @"|\bålder(?:n)?\s*:?\s*(\d{1,3})(?:\s*år)?\b" +
-        @"|\((\d{1,3})\s*år\)",
+        @"|\((\d{1,3})\s*år\)|\baged?\s+(\d{1,3})(?=\s*(?:[,.;)]|$))",
         RegexOptions.IgnoreCase);
 
     public IEnumerable<Span> Find(string text)
@@ -594,12 +602,19 @@ public sealed class ForeignIdRecognizer : IRecognizer
 /// </summary>
 public sealed class LabelledNumberRecognizer : IRecognizer
 {
+    // "Försäkringsbrev HF 643-118-92", "Äppelgården 9 B, lgh 1103"
+    static readonly Regex Policy = Rx.Py(@"(?i)\b(?:försäkringsbrev|försäkring|policy)(?:\s(?:nr|no))?\.?[\s:]{1,3}((?-i:[A-Z]{1,4})[ \-]?\d[\d \-]{4,}\d)(?!\w)");
+    static readonly Regex Apartment = Rx.Py(@"(?i)\b(?:lgh|lägenhet|apartment|apt)(?:\.|\s?nr)?\s?(\d{3,4})(?![\w:])");
+
+    // The last four digits of a card: "card ending 4242", "kort som slutar på 4242", "•••• 4242".
+    static readonly Regex CardEnd = Rx.Py(@"(?i)(?:\b(?:card|visa|mastercard|amex|\w*kort(?:et)?)\s(?:number\s)?(?:ending|ends|som slutar|slutar|med slutsiffrorna)(?:\s(?:in|with|på|med))?\s|(?:[•*xX]{4}[\s\-]?)+)(\d{4})(?!\d)");
     static readonly Regex Labelled = Rx.Py(
         @"(?i)\b(?:anställnings?|anst|kund|avtals?|kontrakts?|faktura|order|beställnings?|offert|försäkrings?|skade|medlems?|leverantörs?|" +
         @"projekt|personal|ärende|diarie|patient|journal|elev|student|låne?|serie|inköpsorder|" +
-        @"employee|customer|client|contract|agreement|invoice|purchase order|policy|insurance|claim|member(?:ship)?|supplier|vendor|project|case|ticket|staff|patient|student|loan|serial)" +
+        @"employee|customer|client|contract|agreement|invoice|purchase order|policy|insurance|claim|member(?:ship)?|supplier|vendor|project|case|ticket|staff|patient|student|loan|serial|" +
+        @"booking|reference|account|registry|company|payroll|warranty|bokning|referens|garanti|reservation|chassis|ram|chassi|tillverknings?)" +
         @"[\s\-]?(?:nummer|nr|number|no|id|#)\b\.?(?:\s(?:är|is))?\s*[:#=]?\s*" +
-        @"((?=[A-Z\-/_.]*\d)[A-Z0-9][A-Z0-9\-/_.]{2,28}[A-Z0-9])(?!\w)");
+        @"((?=[A-Z\-/_.#:]*\d)[A-Z0-9][A-Z0-9\-/_.#:]{2,28}[A-Z0-9])(?!\w)");
     static readonly Regex Lei = Rx.Py(@"(?<!\w)[A-Z0-9]{18}\d{2}(?!\w)");
 
     /// <summary>ISO 7064 mod 97-10, with letters as 10–35.</summary>
@@ -612,7 +627,10 @@ public sealed class LabelledNumberRecognizer : IRecognizer
 
     public IEnumerable<Span> Find(string text)
     {
-        foreach (var s in IdPattern.Labelled(Labelled, text, "ID_NUMBER", 0.8)) yield return s;
+        foreach (var s in IdPattern.Labelled(Labelled, text, "ID_NUMBER", 0.92)) yield return s;
+        foreach (var s in IdPattern.Labelled(Policy, text, "ID_NUMBER", 0.85)) yield return s;
+        foreach (var s in IdPattern.Labelled(Apartment, text, "ID_NUMBER", 0.8)) yield return s;
+        foreach (var s in IdPattern.Labelled(CardEnd, text, "ID_NUMBER", 0.85)) yield return s;
         foreach (Match m in Lei.Matches(text))
             if (m.Value.Any(char.IsAsciiLetter) && LeiValid(m.Value))
                 yield return new Span(m.Index, m.Index + m.Length, "ID_NUMBER", m.Value, 1.0, "regex");
@@ -631,6 +649,9 @@ public sealed class SecretRecognizer : IRecognizer
         @"client[\s_\-]?secret|secret|token|accountkey|sharedaccesskey)\s?(?:är|is|[:=])\s*[""'“”]?((?=[^\s""'“”;,]*[\d!#$%&*+=?@^_~])[^\s""'“”;,]{4,}[^\s""'“”;,.])");
     // Without a colon it must look like one: "lösenord Vinter#22".
     static readonly Regex PasswordAfterSpace = Rx.Py(@"(?i)\b(?:password|lösenord(?:et)?)\s((?=[^\s,;]*\d)(?=[^\s,;]*\p{L})[^\s,;]{5,}[^\s,;.])");
+    static readonly Regex DoorCode = Rx.Py(
+        @"(?i)\b(?:port-?kod(?:en)?|dörrkod(?:en)?|larmkod(?:en)?|engångskod(?:en)?|personlig kod|kod till (?:porten|larmet|dörren)|(?:door|gate|entry|alarm|access|activation|enrol?lment|verification|one-time|personal|lock|safe) (?:pass)?code)(?:\s\([^)\n]{1,40}\))?" +
+        @"(?:\s(?:är|is))?[\s:=`""'“”|*]{1,6}((?=[^\s,;`]*\d)[^\s,;`""'“”|]{2,}[^\s,;.`""'“”|*])");
     static readonly Regex Cvc = Rx.Py(@"(?i)\b(?:cvc2?|cvv2?|säkerhetskod(?:en)?|security code)(?:\s(?:är|is))?\W{0,4}(\d{3,4})(?!\d)");
 
     public IEnumerable<Span> Find(string text)
@@ -639,6 +660,7 @@ public sealed class SecretRecognizer : IRecognizer
             yield return new Span(m.Index, m.Index + m.Length, "SECRET", m.Value, 1.0, "regex");
         foreach (var s in IdPattern.Labelled(Password, text, "SECRET", 0.9)) yield return s;
         foreach (var s in IdPattern.Labelled(PasswordAfterSpace, text, "SECRET", 0.8)) yield return s;
+        foreach (var s in IdPattern.Labelled(DoorCode, text, "SECRET", 0.85)) yield return s;
         foreach (var s in IdPattern.Labelled(Cvc, text, "SECRET", 0.95)) yield return s;
     }
 }

@@ -45,6 +45,10 @@ public sealed class DetectionPipeline
         }
     }
 
+    /// <summary>A pipeline with other model recognizers, such as ones that remember their answers.</summary>
+    public DetectionPipeline(INerRecognizer? swedish, INerRecognizer? english, EnglishMode mode = EnglishMode.Auto) =>
+        (_swedish, _english, _englishMode) = (swedish, english, mode);
+
     public bool HasSwedishModel => _swedish is not null;
     public bool HasEnglishModel => _english is not null;
 
@@ -64,7 +68,7 @@ public sealed class DetectionPipeline
         new UrlRecognizer(), new IpRecognizer(), new PhoneRecognizer(),
         new LicensePlateSeRecognizer(), new PassportRecognizer(), new PostalCodeSeRecognizer(),
         new UkPostcodeRecognizer(), new DateRecognizer(), new AgeRecognizer(),
-        new BankAccountRecognizer(), new ForeignIdRecognizer(), new LabelledNumberRecognizer(), new SecretRecognizer(),
+        new BankAccountRecognizer(), new ForeignIdRecognizer(), new LabelledNumberRecognizer(), new CodeRecognizer(), new SecretRecognizer(),
         new StreetSeRecognizer(), new CompanySeRecognizer(), new KnownCompanySeRecognizer(),
         new ContextCompanyRecognizer(), new KnownPlaceRecognizer(),
     ];
@@ -74,8 +78,9 @@ public sealed class DetectionPipeline
     /// <summary>
     /// Accepted spans and ambiguous candidates (not yet filtered against the spans; see
     /// <see cref="FilterCandidates"/>) for each paragraph, with batched model calls.
+    /// <paramref name="labels"/>: the label of a paragraph that is a table cell in a Word form (see <see cref="Fields"/>).
     /// </summary>
-    public List<(List<Span> Spans, List<Candidate> Candidates)> DetectMany(IReadOnlyList<string> texts)
+    public List<(List<Span> Spans, List<Candidate> Candidates)> DetectMany(IReadOnlyList<string> texts, IReadOnlyList<string?>? labels = null)
     {
         var n = texts.Count;
         var spans = Enumerable.Range(0, n).Select(_ => new List<Span>()).ToArray();
@@ -84,6 +89,8 @@ public sealed class DetectionPipeline
         foreach (var i in active)
             foreach (var r in _rules)
                 RunRule(r, texts[i], spans[i], rejected[i]);
+        var fields = Fields.Of(texts, labels);
+        foreach (var i in active) spans[i].AddRange(Fields.Find(texts[i], fields[i], spans[i]).ToList());
 
         void Run(INerRecognizer? rec, List<int> idx)
         {
@@ -100,7 +107,13 @@ public sealed class DetectionPipeline
         for (var i = 0; i < n; i++)
         {
             if (!activeSet.Contains(i)) { outp.Add(([], [])); continue; }
-            var found = ResolveOverlaps(spans[i].Select(s => KnownCompanySeRecognizer.FixType(ExtendStreetNumber(texts[i], s))));
+            foreach (var s in spans[i].ToList())
+                if (Fields.Contradiction(texts[i], s, fields[i]) is { } reason)
+                {
+                    spans[i].Remove(s);
+                    NerPostprocess.NoteRejected(rejected[i], s.Type, texts[i], s.Start, s.End, s.Confidence, reason);
+                }
+            var found = ResolveOverlaps(spans[i].Select(s => KnownCompanySeRecognizer.FixType(ExtendName(texts[i], ExtendStreetNumber(texts[i], s)))));
             found = AddParenCompanies(texts[i], found);
             outp.Add((found, [.. rejected[i], .. KnownNameCandidates(texts[i])]));
         }
@@ -221,7 +234,7 @@ public sealed class DetectionPipeline
             var text = texts[t];
             // "Hej Sofia," tagged as the city Sofia while "Sofia Bergström" is a person: it's her first name.
             var cur = spansPerText[t]
-                .Select(s => s.Type == "CITY" && firstNames.Contains(s.Value) ? s with { Type = "PERSON", Source = "ner" } : s)
+                .Select(s => s.Type == "CITY" && firstNames.Contains(s.Value) ? s with { Type = "PERSON", Source = "ner" } : NamedPerson(text, s, parts))
                 .ToList();
             if (parts.Count > 0)
                 foreach (Match m in pat.Matches(text))
@@ -234,11 +247,29 @@ public sealed class DetectionPipeline
                         var fg = fm.Groups[1];
                         if (Sv.IsKnownFirstName(fg.Value) && !cur.Any(s => fg.Index < s.End && s.Start < start)) start = fg.Index;
                     }
+                    if (Initials.Match(text[Math.Max(0, start - 12)..start]) is { Success: true } i && !cur.Any(s => start - i.Length < s.End && s.Start < start)) start -= i.Length;
                     cur.Add(new Span(start, end, "PERSON", text[start..end], 0.75, "ner"));
                 }
             outp.Add([.. cur.OrderBy(s => s.Start)]);
         }
         return outp;
+    }
+
+    static readonly Regex NameStart = Rx.PyAnchored(@"[\d\s.)]*(?:\p{Lu}\.\s?)*");
+
+    /// <summary>A model's company or street that consists of a known person's names is that person.</summary>
+    static Span NamedPerson(string text, Span s, HashSet<string> parts)
+    {
+        if (s.Source != "ner" || s.Type is not ("COMPANY" or "CITY" or "STREET")) return s;
+        var lead = NameStart.Match(s.Value);
+        var initial = lead.Value.IndexOfAny([.. lead.Value.Where(char.IsUpper)]);
+        var start = s.Start + (initial >= 0 ? initial : lead.Length);
+        var words = Py.Split(s.Value[lead.Length..]);
+        // "Vittne 1  Fatima Zoric": the wide gap says that the number is not part of an address.
+        var numbered = lead.Length > 2 && lead.Value.EndsWith("  ", StringComparison.Ordinal) && words.Length == 2 && Sv.NameGender(words[0]) is not null;
+        if (words.Length == 0 || !(numbered || words.All(parts.Contains)) || (words.Length == 1 && KnownPlaceRecognizer.IsKnown(words[0]))) return s;
+        if (start == s.Start && Initials.Match(text[Math.Max(0, start - 12)..start]) is { Success: true } i) start -= i.Length;
+        return s with { Start = start, Type = "PERSON", Value = text[start..s.End] };
     }
 
     static readonly HashSet<string> PropagatedTypes =
@@ -285,6 +316,27 @@ public sealed class DetectionPipeline
         if (!m.Success) return span;
         var end = m.Index + m.Length;
         return span with { End = end, Value = text[span.Start..end] };
+    }
+
+    static readonly Regex Initials = Rx.Py(@"(?<![\w.])(?:\p{Lu}\.[ \t\-]?){1,3}$");
+    static readonly Regex LastWord = Rx.PyAnchored(@"[ \t](\p{Lu}[\p{L}\p{M}'’\-]+)(?=[ \t]*(?:\*\*)?[ \t]*(?:$|\||,|_))");
+
+    // "[Birch Arch] Family Practice"
+    static readonly Regex Institution = Rx.PyAnchored(
+        @"(?:[ \t](?:Family|Medical|Dental|Primary|Secondary|Health|Community|Veterinary|High|Grammar))*[ \t](?:Practice|Clinic|Surgery|Hospital|School|College|Academy|Nursery)(?![\w\-])");
+
+    /// <summary>The rest of a name a model cut short: "[Minh] Đào" at the end of a cell or line, "L. [Orrevik]".</summary>
+    static Span ExtendName(string text, Span s)
+    {
+        if (s.Source != "ner" || s.Type is not ("PERSON" or "COMPANY")) return s;
+        if (Institution.Match(text, s.End) is { Success: true } inst)
+            return s with { End = inst.Index + inst.Length, Type = "COMPANY", Value = text[s.Start..(inst.Index + inst.Length)] };
+        if (s.Type != "PERSON") return s;
+        int start = s.Start, end = s.End;
+        if (Initials.Match(text[Math.Max(0, start - 12)..start]) is { Success: true } i) start -= i.Length;
+        if (LastWord.Match(text, end) is { Success: true } w && !Blocklist.IsBlocklistedPerson(w.Groups[1].Value)
+            && !Blocklist.IsPartyRole(w.Groups[1].Value) && !ContextCompanyRecognizer.Common(w.Groups[1].Value)) end = w.Index + w.Length;
+        return start == s.Start && end == s.End ? s : s with { Start = start, End = end, Value = text[start..end] };
     }
 
     /// <summary>"Kenji Watanabe (Toyota)": a name in parentheses after a person is their employer.</summary>

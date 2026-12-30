@@ -37,6 +37,8 @@ Models first, hard-coded rules as the fallback:
 | [Rampart](https://github.com/nationaldesignstudio/rampart) (q4 ONNX, 15 MB) | English names, streets, cities and IDs, on English-looking paragraphs |
 | Checksum and format rules | personnummer, orgnr, IBAN, EU VAT, bankgiro/plusgiro, cards, phones, emails, URLs, IP addresses, postal codes, plates, case numbers, dates, ages, in the spellings people use (spaces, dashes, dots, line-end hyphens) |
 | Label rules | numbers without a checksum, found by the word next to them: bank accounts, customer, employee and policy numbers, passports, foreign ID numbers, API keys and passwords |
+| Field rules | a value read together with its label, in Markdown tables, "Label: value" lines and Word tables: "Employee number \| 40718" is replaced, "Colour \| Denim Blue" is not. Headings, contract roles ("the Landlord") and product names that a model took for names are suggested in the review instead |
+| Code rules | reference codes in running text: "VPA-2026-004817", "order CO-7718" |
 | Pattern rules | companies with a legal form, streets with a house number, known employers and places, companies from context ("worked at Netlight", "Kenji Watanabe (Toyota)", "Booking.com") |
 
 Both models run on CPU with ONNX Runtime. Paragraphs are checked side by side, so a two-page CV takes about a second on four cores.
@@ -46,6 +48,8 @@ A finding that is too weak to replace ("ABC 123" with no car in sight, "Shell" i
 **Scores for names** (share of names, companies and places with every character replaced): 100% on the tuning set (182), 100% on held-out set 1 (88) and **98.1% on held-out set 2** (101 of 103). 4 of the 376 replaced names were not in the answer key.
 
 **Scores for numbers:** `Data/id_cases.tsv` and `id_cases_heldout.tsv` hold 134 lines with cards, accounts, ID numbers, phones and secrets in many spellings, and `id_negatives.txt` holds 35 lines that must stay untouched. All pass, but the rules were adjusted on these lines, so that is a regression check and no estimate for new documents. The fairest number is the first run on the held-out file, before any adjustment: 38 of 46.
+
+**Scores for whole documents:** `Data/forms/` holds 60 contracts, forms, invoices and letters in six sets, written by another AI model that did not see the rules. The rules were then adjusted on all six, so today's scores (`FormCorpusTests`) are a regression check. The fairest number is set F on its first run, before any adjustment to it: **97.7%** of 220 values found (90.0% before the field and code rules below) and 90.4% of replacements right (83.2% before). Set D is deliberately hard, with people named "Will Price" and "Björn Ek" beside colours, woods and job titles; expect some misses there.
 
 ## Parity with the Python version
 

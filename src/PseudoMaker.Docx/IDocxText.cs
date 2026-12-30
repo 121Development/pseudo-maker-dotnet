@@ -11,6 +11,9 @@ public interface IDocxText
     /// </summary>
     bool Hidden { get; }
 
+    /// <summary>In a table: what the row or column says this cell is ("Employee number"). Null elsewhere.</summary>
+    string? Label => null;
+
     /// <summary>Apply replacements given as offsets into <see cref="Text"/>.</summary>
     void ApplyReplacements(IEnumerable<TextReplacement> replacements);
 }

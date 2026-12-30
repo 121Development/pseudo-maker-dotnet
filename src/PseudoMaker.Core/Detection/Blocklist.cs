@@ -32,7 +32,8 @@ public static class Blocklist
         curriculum vitae, personligt brev, cover letter,
         jira, tableau, power bi, sql, confluence, figma, notion, trello, salesforce, hubspot, sap, visma, fortnox,
         och, and, samt, eller, or,
-        mainly, primarily, ongoing, recent, previous, current
+        mainly, primarily, ongoing, recent, previous, current,
+        bill to, ship to, sold to, goods in, goods out, bay, freight, shipping, carriage, delivery, subtotal, total, amount, discount, fee, deposit, balance, rent
         """);
 
     public static readonly HashSet<string> RoleWords = Words("""
@@ -52,7 +53,9 @@ public static class Blocklist
         united kingdom, kingdom, uk, great britain, united states, united states of america, us,
         the netherlands, the united kingdom,
         sweden, norway, denmark, germany, france, spain, italy, britain, netherlands, belgium, switzerland,
-        austria, poland, russia, ukraine, canada, brazil, china, india, korea, indonesia, philippines, iraq,
+        swiss, austrian, belgian, british, scottish, irish, welsh, american, canadian, australian, icelandic, estonian, latvian, lithuanian,
+        ukrainian, turkish, greek, portuguese, indian, japanese, korean, iranian, iraqi, syrian, finska, brittisk, amerikansk,
+        svensk, svenskt, norsk, norskt, dansk, danskt, finsk, finskt, tysk, tyskt, polsk, polskt, austria, poland, russia, ukraine, canada, brazil, china, india, korea, indonesia, philippines, iraq,
         syria, lebanon, europe, asia, africa,
         java
         """);
@@ -89,7 +92,8 @@ public static class Blocklist
         teacher, data, scientist, engineer, developer, analyst, manager, consultant, senior, junior, lead,
         head, chief, officer, director, designer, architect, specialist, assistant, intern, trainee, product,
         project, program, software, backend, frontend, fullstack, sales, marketing, finance, hr, support,
-        owner, of, utvecklare, konsult, chef, projektledare, säljare, ekonom, ingenjör
+        owner, of, utvecklare, konsult, chef, projektledare, säljare, ekonom, ingenjör,
+        harbour, harbor, master, clerk, inspector, surveyor, editor, issue, quality, assurance, business, customer, care, desk, helpdesk, team, department, accounts, payable, receivable, accountant, technician, mechanic, secretary, treasurer, warden, nurse, representative
         """);
 
     public static bool IsJobTitle(string value)
@@ -118,8 +122,26 @@ public static class Blocklist
         title, relationship, email, telephone, phone, mobile, office, address, language, languages, thesis,
         subject, date, from, to, cc, bcc, contact, profile, summary, experience, education, skills, references,
         reference, appendix, correspondence, name, field, value, nationality, citizenship, curriculum, vitae,
+        saldo, street, postcode, postal, town, city, ort, postort, gatuadress,
+        role, room, qty, quantity, unit, status, model, finish, roll, rum, antal, enhet, pris,
+        iban, bic, swift, vat, bankgiro, plusgiro, sort, code, gateway, invoice, order, account, number, registration, organisation, organization,
         resume, professional, dear, regards, best, kind, sincerely, note, notes
         """);
+
+    // Defined terms for the parties and the object of a contract ("the Landlord", "Köparen").
+    static readonly HashSet<string> PartyRoles = Words("""
+        seller, buyer, co-buyer, purchaser, vendor, landlord, tenant, lessor, lessee, employer, employee, lender, borrower, guarantor,
+        licensor, licensee, contractor, subcontractor, provider, supplier, client, customer, consultant, agent, principal, insurer, insured,
+        policyholder, applicant, claimant, witness, trustee, beneficiary, owner, holder, cardholder, company, party, parties, vehicle, property,
+        premises, goods, equipment, agreement, contract, services, buyers, sellers, tenants, witnesses, patient, guardian, guest, passenger,
+        säljare, säljaren, köpare, köparen, hyresvärd, hyresvärden, hyresgäst, hyresgästen, uthyrare, uthyraren, arbetsgivare, arbetsgivaren,
+        arbetstagare, arbetstagaren, långivare, långivaren, låntagare, låntagaren, beställare, beställaren, leverantör, leverantören, utförare,
+        utföraren, kund, kunden, konsulten, uppdragsgivare, uppdragsgivaren, uppdragstagare, uppdragstagaren, fullmaktsgivare, fullmaktsgivaren,
+        fullmaktshavare, fullmaktshavaren, försäkringstagare, försäkringstagaren, försäkringsgivaren, borgensman, vittne, vittnen, firma, bolag,
+        bolaget, företag, företaget, part, parten, parter, parterna, fordonet, bostaden, lokalen, avtalet, medlem, medlemmen, patienten, vårdnadshavare
+        """);
+
+    public static bool IsPartyRole(string value) => PartyRoles.Contains(Normalize(value).Trim(':', ',', '.', '*'));
 
     public static bool IsLabelWord(string value) => LabelWords.Contains(Normalize(value).TrimEnd(':'));
 

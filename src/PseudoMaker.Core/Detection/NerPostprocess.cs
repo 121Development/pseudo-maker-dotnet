@@ -43,6 +43,11 @@ public static class NerPostprocess
         @"|(?:mr|mrs|ms|dr|prof|professor|fru|herr|doktor|docent)\.?\s+)+",
         RegexOptions.IgnoreCase);
 
+    static readonly Regex Title = Rx.Py(@"(?<!\w)(?:Mr|Mrs|Ms|Miss|Dr|Prof|Professor|Fru|Herr|Fröken|Doktor)\.?[ \t]+$");
+
+    /// <summary>True right after "Mr", "Dr", "Fru" and the like.</summary>
+    public static bool HasTitle(string text, int start) => Title.IsMatch(text[Math.Max(0, start - 14)..start]);
+
     static readonly Regex Conjunction = Rx.Py(@"\s+(?:och|and|samt|eller|or|&)\s+");
 
     /// <summary>'Ebba och Hugo' → two spans. PERSON spans only (companies keep '&amp;').</summary>
@@ -98,7 +103,7 @@ public static class NerPostprocess
     public static bool AtLineStart(string text, int start) => LineStart.IsMatch(text[Math.Max(0, start - 40)..start]);
 
     const string EdgeWords = "(?:the|a|an|and|or|of|at|in|on|for|to|och|eller|i|på|vid|hos|från|till|en|ett|den|det)";
-    static readonly Regex EdgeWordsStart = Rx.Py($@"^(?:{EdgeWords}\s+)+");
+    static readonly Regex EdgeWordsStart = Rx.Py($@"^(?:(?:{EdgeWords}|For|För|Between|Mellan|To|Till|From|Från|Signed|Dear|Hej|Attn\.?|Undertecknat|Signerat|Signerad)\s+)+");
     static readonly Regex EdgeWordsEnd = Rx.Py($@"(?:\s+{EdgeWords})+$");
 
     // Lowercase nouns inside Swedish organisation names ("Uppsala universitet", "Örebro kommun").
@@ -125,7 +130,7 @@ public static class NerPostprocess
     static readonly Regex GenitiveEnd = Rx.Py("(?:'s|’s|s)$");
 
     /// <summary>Known Swedish first name/surname, or an English first name (also genitive).</summary>
-    static bool KnownAnyName(string word)
+    internal static bool KnownAnyName(string word)
     {
         foreach (var w in new[] { word, GenitiveEnd.Replace(word, "", 1) })
             if (w.Length > 0 && (Sv.IsKnownName(w) || Sv.NameGender(w) is not null)) return true;
@@ -141,6 +146,9 @@ public static class NerPostprocess
         // (quotes, brackets, markup, emoji the model glued on) is trimmed.
         while (start < end && !Py.IsAlnum(text[start])) start++;
         while (end > start && !Py.IsAlnum(text[end - 1])) end--;
+        // "Copper Kite Events AB · Facilities Department": the dot ends the name.
+        if (text.AsSpan(start, end - start).IndexOfAny('·', '•', '|') is > 0 and var dot)
+            for (end = start + dot; end > start && !Py.IsAlnum(text[end - 1]);) end--;
         var spanText = text[start..end];
         var lead = LeadingNoise.Match(spanText);
         if (lead.Success && lead.Length > 0)
@@ -169,6 +177,9 @@ public static class NerPostprocess
         if (NameTypes.Contains(entityType) && firstAlpha != default && char.IsLower(firstAlpha) && !char.IsDigit(spanText[0]))
             return null;
         if (Blocklist.IsCountryOrContinent(spanText) || Blocklist.IsCurrency(spanText)) return null;
+        // "Mr Baker", "Dr Hall": after a title even an ordinary word is a name.
+        var titled = entityType == "PERSON" && words.Length == 1 && !Blocklist.RoleWords.Contains(Blocklist.Normalize(spanText)) && HasTitle(text, start);
+        if (titled) return new Span(start, end, entityType, spanText, confidence, source);
         if (words.All(Blocklist.IsLabelWord)) return null;
         // A single unknown word at the start of a line or table cell is usually a heading or label.
         if (entityType == "PERSON" && words.Length == 1 && AtLineStart(text, start) && !KnownAnyName(spanText)) return null;
