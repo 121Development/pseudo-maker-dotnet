@@ -14,7 +14,7 @@ namespace PseudoMaker.Docx;
 /// A run's text follows python-docx: <c>w:t</c>, <c>w:tab</c>/<c>w:ptab</c> → "\t",
 /// <c>w:br</c> (text wrapping only) / <c>w:cr</c> → "\n", <c>w:noBreakHyphen</c> → "-".
 /// </remarks>
-public sealed class DocxParagraph
+public sealed class DocxParagraph : IDocxText
 {
     internal const string W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
@@ -24,6 +24,8 @@ public sealed class DocxParagraph
 
     /// <summary>The current full text of the paragraph.</summary>
     public string Text => string.Concat(CollectRuns(_p).Select(RunText));
+
+    public bool Hidden => false;
 
     /// <summary>
     /// Apply replacements given as offsets into <see cref="Text"/> (as it is before the call).

@@ -286,6 +286,21 @@ public sealed class Mapper
         return entry;
     }
 
+    /// <summary>
+    /// After a person was added by hand: their name may be part of links that were mapped
+    /// before the name was known ("…/personal/anna-lindqvist").
+    /// </summary>
+    public void RefreshUrls()
+    {
+        foreach (var e in AllEntries().Where(e => e.Type == "URL"))
+            if (EmailNameHint(AfterScheme(e.Original)) is { } h && Fakes.ReplaceNameParts(e.Fake, h.Original, h.Fake) is { } fake)
+            {
+                _usedFakes.Remove(e.Fake);
+                e.Fake = fake;
+                RegisterFake(fake);
+            }
+    }
+
     /// <summary>Python: original.split("://", 1)[-1].split("/", 1)[-1] (the path, or the host if none).</summary>
     static string AfterScheme(string url)
     {

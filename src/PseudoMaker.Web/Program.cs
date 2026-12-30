@@ -173,6 +173,7 @@ app.MapPost("/api/clean/finalize", async (HttpRequest req, SessionStore store) =
             mapping_url = $"/api/download/{session.Id}/mapping",
             cleaned_name = session.Files["cleaned"].Name,
             mapping_name = session.Files["mapping"].Name,
+            leftovers = clean.Leftovers,
             kept_entity_count = clean.Entities().Count(e => !excluded.Contains(e.Id)),
         });
     }

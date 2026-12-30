@@ -53,6 +53,8 @@ static int Run(string[] args)
             File.WriteAllBytes(outPath, cleaned);
             File.WriteAllText(mapPath, mapping, new UTF8Encoding(false));
             Console.WriteLine($"{session.Entities().Count} entities replaced → {outPath}\nmapping (keep private) → {mapPath}");
+            foreach (var l in session.Leftovers)
+                Console.Error.WriteLine($"warning: \"{l.Value}\" is still in the cleaned file ({l.Where})");
             return 0;
         }
         case "restore":

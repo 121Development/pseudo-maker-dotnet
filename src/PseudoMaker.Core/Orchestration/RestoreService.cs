@@ -25,7 +25,7 @@ public static class RestoreService
         using var doc = DocxDocument.Load(new MemoryStream(content, writable: false));
         var full = new RestoreReport();
         var matched = new HashSet<string>();
-        foreach (var p in doc.Paragraphs)
+        foreach (var p in doc.Texts)
         {
             var old = p.Text;
             if (old.Trim().Length == 0) continue;
