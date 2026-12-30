@@ -35,3 +35,16 @@ Data and code
 
   ONNX Runtime (Microsoft.ML.OnnxRuntime) — MIT License, © Microsoft.
   Open XML SDK (DocumentFormat.OpenXml) — MIT License, © Microsoft.
+
+Web interface
+
+  Inter — https://github.com/rsms/inter — © The Inter Project Authors. SIL Open Font License 1.1
+    (src/PseudoMaker.Web/wwwroot/fonts/LICENSE-Inter.txt). Font files from
+    @fontsource-variable/inter 6.0.2, unmodified.
+
+  Lucide — https://lucide.dev — ISC License, © Lucide Icons and Contributors; some icons
+    are derived from Feather, MIT License, © Cole Bemis. src/PseudoMaker.Web/wwwroot/icons.svg
+    holds a selection; license text in wwwroot/LICENSE-Lucide.txt.
+
+  shadcn/ui — https://ui.shadcn.com — MIT License, © shadcn.
+    src/PseudoMaker.Web/wwwroot/style.css follows its Maia component style.
