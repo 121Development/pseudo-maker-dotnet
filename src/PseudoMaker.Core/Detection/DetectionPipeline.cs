@@ -76,7 +76,10 @@ public sealed class DetectionPipeline
         var active = Enumerable.Range(0, n).Where(i => Py.Strip(texts[i]).Length > 0).ToList();
         foreach (var i in active)
             foreach (var r in _rules)
+            {
                 spans[i].AddRange(r.Find(texts[i]));
+                if (r is ICandidateRecognizer weak) rejected[i].AddRange(weak.Candidates(texts[i]));
+            }
 
         void Run(INerRecognizer? rec, List<int> idx)
         {
@@ -93,7 +96,7 @@ public sealed class DetectionPipeline
         for (var i = 0; i < n; i++)
         {
             if (!activeSet.Contains(i)) { outp.Add(([], [])); continue; }
-            var found = ResolveOverlaps(spans[i].Select(s => ExtendStreetNumber(texts[i], s)));
+            var found = ResolveOverlaps(spans[i].Select(s => KnownCompanySeRecognizer.FixType(ExtendStreetNumber(texts[i], s))));
             found = AddParenCompanies(texts[i], found);
             outp.Add((found, [.. rejected[i], .. KnownNameCandidates(texts[i])]));
         }

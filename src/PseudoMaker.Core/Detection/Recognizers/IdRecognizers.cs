@@ -420,11 +420,17 @@ public sealed class PhoneRecognizer : IRecognizer
     }
 }
 
-/// <summary>Swedish plates: ABC 123 or ABC 12D (no I, Q, V).</summary>
-public sealed class LicensePlateSeRecognizer : IRecognizer
+/// <summary>
+/// Swedish plates: ABC 123 or ABC 12D (no I, Q, V). "ABC 123" also fits product names ("BMW 320",
+/// "SSD 256"), so it needs a word about a vehicle nearby; otherwise it is only suggested.
+/// </summary>
+public sealed class LicensePlateSeRecognizer : IRecognizer, ICandidateRecognizer
 {
     const string Letters = "ABCDEFGHJKLMNOPRSTUWXYZ";
     static readonly Regex Pattern = Rx.Py($@"(?<![A-Z\d])([{Letters}]{{3}})\s?(\d{{3}}|\d{{2}}[{Letters}])(?![A-Z\d])");
+    static readonly Regex Vehicle = Rx.Py(
+        @"(?i)(?:reg(?:\.|istrerings)?[\s\-]?(?:nr|nummer|skylt)|\b(?:tjänste|person|last|hyr|firma)?bil(?:en|ar|arna)?\b|fordon|motorcykel|\bmc\b|släp|husvagn|parker|plåt|" +
+        @"\b(?:car|vehicle|truck|van|plate|registration)\b)");
 
     // Three-letter tokens followed by numbers in normal text ("SEK 500", "ISO 900").
     static readonly HashSet<string> NotPlates =
@@ -432,28 +438,30 @@ public sealed class LicensePlateSeRecognizer : IRecognizer
         "SEK", "EUR", "USD", "GBP", "NOK", "DKK", "CHF", "JPY", "ISO", "SFS", "SOU",
         "PRS", "AFS", "BFS", "KAP", "MOM", "TEL", "FAX", "NUM", "ART", "REF", "VER",
         "NRS", "LAS", "LOU", "PBL", "ABL", "AML", "FAR", "BFN", "RFR", "GDP", "BNP",
+        "BMW", "SSD", "RAM", "CPU", "GPU", "USB", "MAX", "MIN",
     ];
 
-    public IEnumerable<Span> Find(string text)
+    static IEnumerable<(Match Match, bool Sure)> Plates(string text)
     {
         foreach (Match m in Pattern.Matches(text))
             if (!NotPlates.Contains(m.Groups[1].Value))
-                yield return new Span(m.Index, m.Index + m.Length, "LICENSE_PLATE", m.Value, 0.7, "regex");
+                yield return (m, char.IsLetter(m.Value[^1]) || Vehicle.IsMatch(text[Math.Max(0, m.Index - 60)..Math.Min(text.Length, m.Index + m.Length + 30)]));
     }
+
+    public IEnumerable<Span> Find(string text) =>
+        Plates(text).Where(p => p.Sure).Select(p => new Span(p.Match.Index, p.Match.Index + p.Match.Length, "LICENSE_PLATE", p.Match.Value, 0.7, "regex"));
+
+    public IEnumerable<Candidate> Candidates(string text) =>
+        Plates(text).Where(p => !p.Sure).Select(p => new Candidate(p.Match.Index, p.Match.Index + p.Match.Length, "LICENSE_PLATE", p.Match.Value, 0.4, "could be a licence plate"));
 }
 
 public sealed class PassportRecognizer : IRecognizer
 {
-    static readonly Regex Pattern = Rx.Py(@"(?i)(?:pass(?:port)?(?:nummer|nr|no|number)?[:\s\-]+)([A-Z0-9]{6,9})");
+    // The value needs digits: "passport control" and "boarding pass before" are ordinary words.
+    static readonly Regex Pattern = Rx.Py(
+        @"(?i)\bpass(?:port)?(?:et|ets)?[\s\-]?(?:nummer|nr|number|no)?\.?(?:\s(?:är|is))?[:\s\-]+((?=[A-Z]*\d{4})[A-Z0-9]{6,9})(?!\w)");
 
-    public IEnumerable<Span> Find(string text)
-    {
-        foreach (Match m in Pattern.Matches(text))
-        {
-            var g = m.Groups[1];
-            yield return new Span(g.Index, g.Index + g.Length, "PASSPORT", g.Value, 0.85, "regex");
-        }
-    }
+    public IEnumerable<Span> Find(string text) => IdPattern.Labelled(Pattern, text, "PASSPORT", 0.85);
 }
 
 /// <summary>Swedish postal codes "NNN NN", optionally SE-/S- prefixed. "NNNNN" needs the prefix or a town after it.</summary>
@@ -465,6 +473,9 @@ public sealed class PostalCodeSeRecognizer : IRecognizer
     static readonly Regex StandardsPrefix = Rx.Py(
         @"\b(?:ISO|IEC|EN|SS|ASTM|DIN|BS|RFC|ISBN|ANSI|IEEE|UL|CE|NIST|PCI)\b[\s/\-]*\Z", RegexOptions.IgnoreCase);
 
+    // "250 00 kr", "100 50 per enhet"
+    static readonly Regex Amount = Rx.PyAnchored(@"\s?(?:kr|kronor|sek|eur|euro|usd|gbp|:-|%|st|per|procent)(?!\w)", RegexOptions.IgnoreCase);
+
     static bool InRange(string digits) => Py.Int(digits[..3]) is >= 100 and <= 989;
 
     public IEnumerable<Span> Find(string text)
@@ -473,6 +484,7 @@ public sealed class PostalCodeSeRecognizer : IRecognizer
         {
             if (!InRange(m.Groups[1].Value)) continue;
             if (StandardsPrefix.IsMatch(IdPattern.Before(text, m.Index, 24))) continue;
+            if (Amount.IsMatch(text, m.Index + m.Length)) continue;
             yield return new Span(m.Index, m.Index + m.Length, "POSTAL_CODE", m.Value, 0.7, "regex");
         }
         foreach (Match m in Joined.Matches(text))
