@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pseudo Maker</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%233A5F69'/></svg>" />
+  <script src="/static/theme.js"></script>
   <link rel="stylesheet" href="/static/tokens.css" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
@@ -14,9 +15,15 @@
       <h1>Pseudo Maker</h1>
       <p class="hint">Replace sensitive details before you share a document with an AI assistant, then put them back in the answer.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Task">
-      <button class="tab" role="tab" id="tab-clean" aria-controls="panel-clean" aria-selected="true">Clean</button>
-      <button class="tab" role="tab" id="tab-restore" aria-controls="panel-restore" aria-selected="false" tabindex="-1">Restore</button>
+    <div class="header-controls">
+      <div class="tabs" role="tablist" aria-label="Task">
+        <button class="tab" role="tab" id="tab-clean" aria-controls="panel-clean" aria-selected="true">Clean</button>
+        <button class="tab" role="tab" id="tab-restore" aria-controls="panel-restore" aria-selected="false" tabindex="-1">Restore</button>
+      </div>
+      <button type="button" class="btn ghost icon-only" id="theme-toggle" aria-label="Switch theme">
+        <svg class="icon to-dark" aria-hidden="true"><use href="/static/icons.svg#moon"></use></svg>
+        <svg class="icon to-light" aria-hidden="true"><use href="/static/icons.svg#sun"></use></svg>
+      </button>
     </div>
   </header>
 

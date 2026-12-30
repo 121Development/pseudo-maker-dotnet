@@ -23,6 +23,8 @@
 }
 
 :root {
+  color-scheme: light;
+
   /* Brand Colors */
   --teal-1: rgb(89, 111, 118);
   --teal-2: rgb(58, 95, 105);
@@ -80,6 +82,7 @@
    */
   --risk: var(--destructive);
   --caution: oklch(0.769 0.188 70.08);
+  --shadow: oklch(0 0 0 / 12%);
 
   /* Radius scale of the preset */
   --radius-sm: calc(var(--radius) * 0.6);
@@ -96,4 +99,42 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
+}
+
+/*
+ * Dark theme: shadcn's Neutral dark values. --primary is the lighter brand teal, because --teal-2
+ * is too close to the dark background to see. Set by theme.js.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --secondary-background: oklch(0.205 0 0);
+  --fine-print: oklch(0.556 0.014 214.4);
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--teal-1);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--teal-1);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  --shadow: oklch(0 0 0 / 50%);
 }

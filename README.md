@@ -97,7 +97,8 @@ The web UI follows the shadcn preset [`bbaQjxo`](https://ui.shadcn.com/create?pr
 
 - Use the tokens, never a colour code. No monospace font, and only Tailwind's text sizes.
 - Tabs have one look (`.tabs`). Label/value lists sit on a grey background (`.field-list`).
-- Status text is black; the colour shows only in the border and a faint tint. Risk uses `--risk`, never the brand reds.
+- Every colour token has a light and a dark value; check changes in both themes. The switcher (`theme.js`) follows the device until someone picks a theme.
+- Status text is black (white in the dark theme); the colour shows only in the border and a faint tint. Risk uses `--risk`, never the brand reds.
 - The main task fills the view. Helpers such as "Add a term" sit behind a button and start closed.
 - Write in plain business language, without type codes or technical terms. New entity types get a name in `TYPE_LABELS` in `app.js`.
 - Judge the layout with a long document with hundreds of findings.
