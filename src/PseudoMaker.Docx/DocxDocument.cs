@@ -14,7 +14,7 @@ namespace PseudoMaker.Docx;
 /// stored twice (<c>mc:Choice</c> and its VML <c>mc:Fallback</c>) yields two paragraphs, so both
 /// copies get rewritten.
 /// </remarks>
-public sealed class DocxDocument : IDisposable
+public sealed partial class DocxDocument : IDisposable
 {
     private const string W15 = "http://schemas.microsoft.com/office/word/2012/wordml";
 
@@ -146,7 +146,8 @@ public sealed class DocxDocument : IDisposable
     /// Remove identifying metadata: core properties (creator, last modified by, title, subject,
     /// keywords, description, category), app properties (company, manager), and the author
     /// names/initials on comments and tracked changes (set to "Author"/"A") and in the people part.
-    /// Meant for clean output only.
+    /// Meant for clean output only. Custom properties, document variables, the thumbnail and the
+    /// workbooks behind charts are dropped too.
     /// </summary>
     public void ScrubMetadata()
     {
@@ -158,12 +159,15 @@ public sealed class DocxDocument : IDisposable
         core.Keywords = null;
         core.Description = null;
         core.Category = null;
+        core.ContentStatus = null;
+        core.Identifier = null;
 
         if (_doc.ExtendedFilePropertiesPart?.Properties is { } app)
         {
             app.Company = null;
             app.Manager = null;
         }
+        ScrubHiddenParts();
 
         var roots = TextParts().Select(p => p.RootElement).ToList();
         if (_doc.MainDocumentPart?.WordprocessingPeoplePart?.People is { } people)
@@ -220,6 +224,7 @@ public sealed class DocxDocument : IDisposable
     public void Save(Stream stream)
     {
         ArgumentNullException.ThrowIfNull(stream);
+        FlushCustomXml();
         using var copy = new MemoryStream();
         using (_doc.Clone(copy))
         {

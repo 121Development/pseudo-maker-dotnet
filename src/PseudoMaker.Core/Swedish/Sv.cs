@@ -257,8 +257,10 @@ walter wayne william zachary ahmed ali hassan omar kenji wei raj arjun pedro die
             digits = (t.StartsWith("0046", StringComparison.Ordinal) ? "0046" : "46") + (t.Contains("(0)") ? "0" : "") + Slice(key, 1);
         }
         else digits = key;
-        if (digits.Length != template.Count(char.IsDigit)) return null;
-        return ReshapeDigits(template, digits);
+        // A key with a few more digits than the template has room for: the rest goes last.
+        var room = template.Count(char.IsDigit);
+        if (digits.Length < room || digits.Length > room + 3) return null;
+        return ReshapeDigits(template, digits[..room]) + digits[room..];
     }
 
     /// <summary>Python slicing s[a:b] that never throws.</summary>

@@ -126,6 +126,7 @@ public static class Fakes
     public static string Address(string original, Rng r)
     {
         if (original.Contains('\n')) return MiniFaker.Address(r).Replace("\n", ", ");
+        if (original.StartsWith("Box ", StringComparison.Ordinal)) return "Box " + r.RandInt(1, 9).ToString(Inv) + r.Digits(NonDigit.Replace(original, "").Length - 1);
         var street = MiniFaker.StreetName(r);
         var lead = LeadNumber.Match(original);
         if (lead.Success)
@@ -159,9 +160,13 @@ public static class Fakes
 
     static readonly Regex NonDigit = Rx.Py(@"\D");
 
-    /// <summary>Same format; keeps the country code and the area/mobile prefix.</summary>
-    public static string Phone(string original, Rng r)
+    /// <summary>
+    /// A number reserved for fiction, in the same format. Where there is none (or all are used), a random
+    /// number that keeps the country code and the area/mobile prefix.
+    /// </summary>
+    public static string Phone(string original, Rng r, bool reserved = true)
     {
+        if (reserved && SafeNumbers.Phone(original, r) is { } safe) return safe;
         var digits = NonDigit.Replace(original, "");
         var stripped = Py.LStrip(original);
         int keep;
@@ -222,16 +227,20 @@ public static class Fakes
         return $"{newLocal}@{newDomain}";
     }
 
-    static readonly Regex UrlParts = Rx.Py(@"^(https?://)([^/]+)(.*)$", RegexOptions.IgnoreCase | RegexOptions.Singleline);
+    static readonly Regex UrlParts = Rx.Py(@"^((?:https?|ftp)://)?(www\.)?([^/]+)(.*)$", RegexOptions.IgnoreCase | RegexOptions.Singleline);
+
+    static readonly Regex Profile = Rx.Py(@"^(/(?:in|pub|people|person|user|users|profile|profil|personal|medarbetare)/)[^/?#]+", RegexOptions.IgnoreCase);
 
     /// <summary>New domain, same path — except name parts in the path, which get the fake person's name.</summary>
     public static string Url(string original, Rng r, NameHint? hint = null)
     {
         var m = UrlParts.Match(original);
         if (!m.Success) return MiniFaker.Url(r);
-        var path = m.Groups[3].Value;
-        if (hint is { } h) path = ReplaceNameParts(path, h.Original, h.Fake) ?? path;
-        return $"{m.Groups[1].Value}{MiniFaker.DomainName(r)}{path}";
+        var path = m.Groups[4].Value;
+        var renamed = hint is { } h ? ReplaceNameParts(path, h.Original, h.Fake) : null;
+        // A profile page names its owner, also when the name was not found in the text.
+        path = renamed ?? Profile.Replace(path, p => p.Groups[1].Value + string.Join("-", NameParts(MiniFaker.Name(r))));
+        return $"{m.Groups[1].Value}{m.Groups[2].Value}{MiniFaker.DomainName(r)}{path}";
     }
 
     /// <summary>
@@ -278,7 +287,9 @@ public static class Fakes
     [
         (@"^(\d{4})-(\d{1,2})-(\d{1,2})$", "Y-m-d"), (@"^(\d{4})/(\d{1,2})/(\d{1,2})$", "Y/m/d"),
         (@"^(\d{1,2})/(\d{1,2})/(\d{4})$", "d/m/Y"), (@"^(\d{1,2})\.(\d{1,2})\.(\d{4})$", "d.m.Y"),
-        (@"^(\d{4})(\d{2})(\d{2})$", "Ymd"),
+        (@"^(\d{4})(\d{2})(\d{2})$", "Ymd"), (@"^(\d{1,2})/(\d{1,2}) (\d{4})$", "d/m Y"),
+        (@"^(\d{4})\.(\d{1,2})\.(\d{1,2})$", "Y.m.d"),
+        (@"^(\d{2})-(\d{2})-(\d{2})$", "y-m-d"), (@"^(\d{2})(\d{2})(\d{2})$", "ymd"),
     ];
 
     /// <summary>Shift the date by ±90 days, keeping the exact format (ISO, numeric, Swedish long forms).</summary>
@@ -291,14 +302,17 @@ public static class Fakes
             var m = Regex.Match(original, pattern, RegexOptions.CultureInvariant, Rx.Timeout);
             if (!m.Success) continue;
             var g = m.Groups.Values.Skip(1).Select(x => Py.Int(x.Value)).ToArray();
-            var (y, mo, d) = fmt[0] == 'Y' ? (g[0], g[1], g[2]) : (g[2], g[1], g[0]);
+            var (y, mo, d) = fmt[0] is 'Y' or 'y' ? (g[0], g[1], g[2]) : (g[2], g[1], g[0]);
+            if (fmt[0] == 'y') y += y > DateTime.Today.Year % 100 ? 1900 : 2000;
             if (y < 1 || mo is < 1 or > 12 || d < 1 || d > DateTime.DaysInMonth(y, mo)) continue;
             var dt = new DateTime(y, mo, d).AddDays(delta);
             string yy = dt.Year.ToString("D4", Inv), mm = dt.Month.ToString("D2", Inv), dd = dt.Day.ToString("D2", Inv);
             return fmt switch
             {
                 "Y-m-d" => $"{yy}-{mm}-{dd}", "Y/m/d" => $"{yy}/{mm}/{dd}", "d/m/Y" => $"{dd}/{mm}/{yy}",
-                "d.m.Y" => $"{dd}.{mm}.{yy}", _ => $"{yy}{mm}{dd}",
+                "d.m.Y" => $"{dd}.{mm}.{yy}", "d/m Y" => $"{dt.Day}/{dt.Month} {yy}",
+                "Y.m.d" => $"{yy}.{mm}.{dd}",
+                "y-m-d" => $"{yy[2..]}-{mm}-{dd}", "ymd" => $"{yy[2..]}{mm}{dd}", _ => $"{yy}{mm}{dd}",
             };
         }
         var lm = LongDate.Match(Py.Strip(original));
@@ -327,7 +341,31 @@ public static class Fakes
                 }
             }
         }
-        return MiniFaker.Date(r);
+        return EnglishDate(original, delta) ?? MiniFaker.Date(r);
+    }
+
+    static readonly string[] EnglishMonths =
+        ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    static readonly Regex EnglishMonth = Rx.Py(@"[A-Z][a-z]{2,}");
+    static readonly Regex EnglishDay = Rx.Py(@"(?<!\d)(\d{1,2})(st|nd|rd|th)?(?!\d)");
+    static readonly Regex EnglishYear = Rx.Py(@"(?<!\d)\d{4}(?!\d)");
+
+    /// <summary>"9 July 1985", "Jul 9th, 1985": day, month and year are swapped in place. Null if it is no such date.</summary>
+    static string? EnglishDate(string original, int delta)
+    {
+        Match mm = EnglishMonth.Match(original), dm = EnglishDay.Match(original), ym = EnglishYear.Match(original);
+        var month = Array.FindIndex(EnglishMonths, n => mm.Success && n.StartsWith(mm.Value[..3], StringComparison.Ordinal)) + 1;
+        if (month == 0 || !dm.Success) return null;
+        int year = ym.Success ? Py.Int(ym.Value) : 2000, day = Py.Int(dm.Groups[1].Value);
+        if (year < 1 || day < 1 || day > DateTime.DaysInMonth(year, month)) return null;
+        var dt = new DateTime(year, month, day).AddDays(delta);
+        var name = EnglishMonths[dt.Month - 1];
+        if (mm.Length <= 4 && mm.Value != EnglishMonths[month - 1]) name = name[..3];
+        var ordinal = !dm.Groups[2].Success ? "" : dt.Day is 11 or 12 or 13 ? "th" : (dt.Day % 10) switch { 1 => "st", 2 => "nd", 3 => "rd", _ => "th" };
+        var parts = new List<(int At, int Length, string Text)> { (mm.Index, mm.Length, name), (dm.Index, dm.Length, dt.Day.ToString(Inv) + ordinal) };
+        if (ym.Success) parts.Add((ym.Index, ym.Length, dt.Year.ToString("D4", Inv)));
+        foreach (var (at, length, text) in parts.OrderByDescending(p => p.At)) original = original[..at] + text + original[(at + length)..];
+        return original;
     }
 
     static readonly Regex Number = Rx.Py(@"\d+");
@@ -359,24 +397,23 @@ public static class Fakes
 
     // --- Valid-checksum generators (valid_format.py) -------------------------
 
-    static readonly Regex PlusMinus = Rx.Py("[-+]");
-
     /// <summary>
     /// Fake personnummer with the same shape and a valid checksum. Keeps 10/12-digit form,
     /// separator, legal gender digit, samordningsnummer (day+60) and age within ±3 years.
     /// </summary>
     public static string Personnummer(string original, Rng r)
     {
-        var d = PlusMinus.Replace(original, "");
+        // "850709-XXXX": the hidden digits stay hidden.
+        var masked = original.Length > 0 && original[^1] is 'X' or 'x' or '*';
+        var d = NonDigit.Replace(original, "") + (masked ? "0000" : "");
         var twelve = d.Length == 12;
-        var sep = original.Contains('-') ? "-" : original.Contains('+') ? "+" : "";
         var thisYear = DateTime.Today.Year;
         int? origYear = null;
         if (twelve) origYear = Py.Int(d[..4]);
         else if (d.Length == 10)
         {
             var yy = Py.Int(d[..2]);
-            var bas = thisYear - (sep == "+" ? 100 : 0);
+            var bas = thisYear - (original.Contains('+') ? 100 : 0);
             origYear = bas - ((bas - yy) % 100 + 100) % 100;
         }
         var year = origYear is { } oy && oy != 0 ? oy + r.RandInt(-3, 3) : r.RandInt(1940, 2005);
@@ -385,15 +422,14 @@ public static class Fakes
         var day = r.RandInt(1, 28);
         var coordination = d.Length >= 10 && Py.Int(d[^6..^4]) > 60;
         var dayField = coordination ? day + 60 : day;
-        var serial2 = r.RandInt(0, 99).ToString("D2", Inv);
-        var genderDigit = r.RandInt(0, 9);
-        if (d.Length >= 10 && genderDigit % 2 != Py.Int(d[^2]) % 2) genderDigit = (genderDigit + 1) % 10;
-        var serial = serial2 + genderDigit.ToString(Inv);
-        if (serial == "000") serial = "002";
+        // Birth numbers 238 (woman) and 239 (man), as in the Swedish Tax Agency's test numbers. The agency
+        // only guarantees the dates on its own list, so this makes a real person unlikely, not impossible.
+        var man = d.Length >= 10 ? Py.Int(d[^2]) % 2 == 1 : r.RandInt(0, 1) == 1;
+        var serial = man ? "239" : "238";
         var yymmdd = $"{(((year % 100) + 100) % 100).ToString("D2", Inv)}{month:D2}{dayField:D2}";
         var last4 = serial + Luhn.CheckDigit(yymmdd + serial).ToString(Inv);
         var head = twelve ? $"{year:D4}{month:D2}{dayField:D2}" : yymmdd;
-        return $"{head}{sep}{last4}";
+        return masked ? Sv.ReshapeDigits(original, head) : Sv.ReshapeDigits(original, head + last4);
     }
 
     /// <summary>Random valid org number in the original's format; keeps the legal-form digit.</summary>
@@ -410,16 +446,10 @@ public static class Fakes
         return NonDigit.Replace(original, "").Length == full.Length ? Sv.ReshapeDigits(original, full) : full;
     }
 
-    static readonly Regex BankgiroShape = Rx.PyAnchored(@"(\d{3,4})-(\d{4})");
-
     public static string Bankgiro(string original, Rng r)
     {
-        var m = BankgiroShape.Match(original);
-        if (!m.Success) return original;
-        var headLen = m.Groups[1].Length;
-        var body = r.RandInt(1, 9).ToString(Inv) + r.Digits(headLen + 4 - 2);
-        var full = body + Luhn.CheckDigit(body).ToString(Inv);
-        return $"{full[..headLen]}-{full[headLen..]}";
+        var body = r.RandInt(1, 9).ToString(Inv) + r.Digits(NonDigit.Replace(original, "").Length - 2);
+        return Sv.ReshapeDigits(original, body + Luhn.CheckDigit(body).ToString(Inv));
     }
 
     public static string Plusgiro(string original, Rng r)
@@ -429,15 +459,13 @@ public static class Fakes
         return Sv.ReshapeDigits(original, body + Luhn.CheckDigit(body).ToString(Inv));
     }
 
-    public static string CreditCard(string original, Rng r)
+    public static string CreditCard(string original, Rng r, bool reserved = true)
     {
-        var n = NonDigit.Replace(original, "").Length is var k && k > 0 ? k : 16;
-        var body = "4" + r.Digits(n - 2);
-        var full = body + Luhn.CheckDigit(body).ToString(Inv);
-        return original.Length > 0 ? Sv.ReshapeDigits(original, full) : full;
+        var card = SafeNumbers.Card(NonDigit.Replace(original, ""), r, reserved);
+        return original.Length > 0 ? Sv.ReshapeDigits(original, card) : card;
     }
 
-    /// <summary>A valid Swedish IBAN, grouped in 4s if the original was.</summary>
+    /// <summary>A valid Swedish IBAN, grouped in 4s with the original's separator if it had one.</summary>
     public static string IbanSe(string original, Rng r)
     {
         var bank = r.Choice(new[] { "500", "600", "800", "300", "120", "950" });
@@ -445,8 +473,9 @@ public static class Fakes
         var rearranged = System.Numerics.BigInteger.Parse(bban + "281400", Inv); // S=28, E=14, check "00"
         var check = 98 - (int)(rearranged % 97);
         var value = $"SE{check:D2}{bban}";
-        if (original.Contains(' '))
-            value = string.Join(" ", Enumerable.Range(0, (value.Length + 3) / 4).Select(i => Sv.Slice(value, i * 4, i * 4 + 4)));
+        var sep = original.FirstOrDefault(c => !char.IsLetterOrDigit(c));
+        if (sep != default)
+            value = string.Join(sep, Enumerable.Range(0, (value.Length + 3) / 4).Select(i => Sv.Slice(value, i * 4, i * 4 + 4)));
         return value;
     }
 
@@ -474,15 +503,18 @@ public static class Fakes
             char.IsLetter(c) ? r.Choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") : char.IsDigit(c) ? (char)('0' + r.RandInt(0, 9)) : c).ToArray());
     }
 
-    /// <summary>A fake for any entity type. Unknown types get an opaque token.</summary>
-    public static string Generate(string type, string original, Rng r, NameHint? hint = null) => type switch
+    /// <summary>
+    /// A fake for any entity type. Unknown types get an opaque token. <paramref name="reserved"/>: prefer
+    /// phone and card numbers that nobody has; there are few of them, so a long document can run out.
+    /// </summary>
+    public static string Generate(string type, string original, Rng r, NameHint? hint = null, bool reserved = true) => type switch
     {
         "PERSON" => Person(original, r),
         "COMPANY" => Company(original, r),
         "STREET" or "ADDRESS" => Address(original, r),
         "CITY" => City(original, r),
         "POSTAL_CODE" => PostalCode(original, r),
-        "PHONE" => Phone(original, r),
+        "PHONE" => Phone(original, r, reserved),
         "EMAIL" => Email(original, r, hint),
         "URL" => Url(original, r, hint),
         "IP" => Ip(original, r),
@@ -490,13 +522,14 @@ public static class Fakes
         "ORGNR" => Orgnr(original, r),
         "BANKGIRO" => Bankgiro(original, r),
         "PLUSGIRO" => Plusgiro(original, r),
-        "CREDIT_CARD" => CreditCard(original, r),
+        "CREDIT_CARD" => CreditCard(original, r, reserved),
         "IBAN" => IbanSe(original, r),
         "VAT" => Vat(original, r),
         "LICENSE_PLATE" => LicensePlate(original, r),
         "PASSPORT" => Passport(original, r),
         "CASE_NUMBER" => CaseNumber(original, r),
-        "ID_NUMBER" => IdNumber(original, r),
+        "ID_NUMBER" or "BANK_ACCOUNT" => IdNumber(original, r),
+        "SECRET" => $"[Secret-{r.RandInt(1000, 9999)}]",
         // Mixed case on purpose: an ALL-CAPS occurrence then gets "[REDACTED-123]", which restore can tell apart.
         "CUSTOM" => Sv.MatchCase(original, $"[Redacted-{r.RandInt(100, 999)}]"),
         "DATE" => Date(original, r),

@@ -44,6 +44,11 @@ public sealed record ViewParagraph(
     [property: JsonPropertyName("spans")] List<ViewSpan> Spans,
     [property: JsonPropertyName("candidates")] List<ViewCandidate> Candidates);
 
+/// <summary>A real value still present in the cleaned file, and where ("word/document.xml", or "text" for text files).</summary>
+public sealed record Leftover(
+    [property: JsonPropertyName("value")] string Value,
+    [property: JsonPropertyName("where")] string Where);
+
 /// <summary>
 /// The clean flow in two phases, so the UI can show a preview: <see cref="Preview"/> detects
 /// and maps but writes nothing; the user edits; <see cref="Finalize"/> writes the cleaned
@@ -59,15 +64,17 @@ public sealed class CleanSession : IDisposable
     public Mapper Mapper { get; }
 
     readonly DocxDocument? _doc;
+    readonly byte[] _source = [];
     readonly string _text = "";
     readonly List<List<MappedSpan>> _mapped;     // per paragraph (one list for text files)
     readonly List<List<Candidate>> _candidates;  // per paragraph, not replaced
 
-    CleanSession(string fileName, Mapper mapper, DocxDocument? doc, string text, List<List<MappedSpan>> mapped, List<List<Candidate>> cands)
+    CleanSession(string fileName, Mapper mapper, DocxDocument? doc, byte[] source, string text, List<List<MappedSpan>> mapped, List<List<Candidate>> cands)
     {
         FileName = fileName;
         Mapper = mapper;
         _doc = doc;
+        _source = source;
         _text = text;
         _mapped = mapped;
         _candidates = cands;
@@ -91,7 +98,7 @@ public sealed class CleanSession : IDisposable
         if (IsDocxName(fileName))
         {
             var doc = DocxDocument.Load(new MemoryStream(content, writable: false));
-            var texts = doc.Paragraphs.Select(p => p.Text).ToList();
+            var texts = doc.Texts.Select(t => t.Text).ToList();
             var detected = pipeline.DetectMany(texts);
             var spans = DetectionPipeline.PropagateValues(texts, DetectionPipeline.PropagatePersonNames(texts, [.. detected.Select(d => d.Spans)]));
             var cands = spans.Select((sp, i) => DetectionPipeline.FilterCandidates(sp, detected[i].Candidates)).ToList();
@@ -100,7 +107,7 @@ public sealed class CleanSession : IDisposable
             var perPara = new List<List<MappedSpan>>();
             var pos = 0;
             foreach (var sp in spans) { perPara.Add(flat.GetRange(pos, sp.Count)); pos += sp.Count; }
-            return new CleanSession(fileName, mapper, doc, "", perPara, cands);
+            return new CleanSession(fileName, mapper, doc, content, "", perPara, cands);
         }
         else
         {
@@ -121,7 +128,7 @@ public sealed class CleanSession : IDisposable
                     .Select(c => c with { Start = c.Start + off, End = c.End + off }));
             }
             mapper.ReserveWords([text]);
-            return new CleanSession(fileName, mapper, null, text, [MapSpans(mapper, spans)], [cands]);
+            return new CleanSession(fileName, mapper, null, [], text, [MapSpans(mapper, spans)], [cands]);
         }
     }
 
@@ -141,7 +148,7 @@ public sealed class CleanSession : IDisposable
         return [.. spans.Select((s, i) => new MappedSpan(s, entries[i].Id))];
     }
 
-    IReadOnlyList<string> Texts() => _doc is not null ? [.. _doc.Paragraphs.Select(p => p.Text)] : [_text];
+    IReadOnlyList<string> Texts() => _doc is not null ? [.. _doc.Texts.Select(t => t.Text)] : [_text];
 
     /// <summary>Entities with at least one span, with occurrence counts from the spans.</summary>
     public List<PreviewEntity> Entities()
@@ -176,12 +183,15 @@ public sealed class CleanSession : IDisposable
             .Select((g, i) => new CandidateGroup($"cand_{i + 1:D3}", g.Type, g.Value, g.Score, g.Reason, g.N))];
     }
 
-    /// <summary>The document as paragraphs with substitution and candidate offsets.</summary>
+    /// <summary>
+    /// The document as paragraphs with substitution and candidate offsets. Hidden Word text
+    /// (link targets, alt text …) comes last, and only where something was found in it.
+    /// </summary>
     public List<ViewParagraph> DocumentView()
     {
         var texts = Texts();
-        return [.. texts.Select((text, i) => new ViewParagraph(
-            text,
+        return [.. Enumerable.Range(0, texts.Count).Where(i => _doc is null || !_doc.Texts[i].Hidden || _mapped[i].Count + _candidates[i].Count > 0).Select(i => new ViewParagraph(
+            texts[i],
             [.. _mapped[i].OrderBy(m => m.Span.Start).Select(m => new ViewSpan(m.Span.Start, m.Span.End, m.EntityId,
                 Mapper.FakeForAlias(Mapper.GetEntry(m.EntityId), m.Span.Value)))],
             [.. _candidates[i].OrderBy(c => c.Start).Select(c => new ViewCandidate(c.Start, c.End, c.Type, c.Value))]))];
@@ -223,6 +233,7 @@ public sealed class CleanSession : IDisposable
             mapped.Add(new MappedSpan(new Span(a, b, entityType, value, 1.0, "manual"), entry.Id));
             _candidates[ti].RemoveAll(c => c.Start < b && a < c.End);
         }
+        if (entityType == "PERSON") Mapper.RefreshUrls();
         foreach (var m in _mapped) m.Sort((x, y) => x.Span.Start.CompareTo(y.Span.Start));
         return found.Count;
     }
@@ -233,7 +244,8 @@ public sealed class CleanSession : IDisposable
     /// <summary>
     /// Apply the replacements, skipping excluded entities. Returns the cleaned file and the
     /// mapping JSON (only entries actually used). Word files also get hyperlink targets
-    /// rewritten and author metadata removed.
+    /// rewritten, tracked deletions dropped and author metadata removed. <see cref="Leftovers"/>
+    /// then lists real values that are still somewhere in the file.
     /// </summary>
     public (byte[] Cleaned, string MappingJson) Finalize(IReadOnlySet<string>? excluded = null)
     {
@@ -242,17 +254,20 @@ public sealed class CleanSession : IDisposable
         byte[] cleaned;
         if (_doc is not null)
         {
+            // Work on a fresh copy, so the session can be edited and finalized again.
+            using var doc = DocxDocument.Load(new MemoryStream(_source, writable: false));
             var linkPairs = new List<(string, string)>();
-            for (var i = 0; i < _doc.Paragraphs.Count; i++)
+            for (var i = 0; i < doc.Texts.Count; i++)
             {
                 var repls = _mapped[i].Where(m => !excluded.Contains(m.EntityId)).ToList();
                 foreach (var m in repls.Where(m => LinkTypes.Contains(m.Span.Type))) linkPairs.Add((m.Span.Value, Resolve(m)));
-                if (repls.Count > 0) _doc.Paragraphs[i].ApplyReplacements(repls.Select(m => new TextReplacement(m.Span.Start, m.Span.End, Resolve(m))));
+                if (repls.Count > 0) doc.Texts[i].ApplyReplacements(repls.Select(m => new TextReplacement(m.Span.Start, m.Span.End, Resolve(m))));
             }
-            if (linkPairs.Count > 0) _doc.ReplaceInHyperlinkTargets([.. linkPairs.Distinct()]);
-            _doc.ScrubMetadata();
+            if (linkPairs.Count > 0) doc.ReplaceInHyperlinkTargets([.. linkPairs.Distinct()]);
+            doc.RemoveDeletedText();
+            doc.ScrubMetadata();
             using var ms = new MemoryStream();
-            _doc.Save(ms);
+            doc.Save(ms);
             cleaned = ms.ToArray();
         }
         else
@@ -262,9 +277,28 @@ public sealed class CleanSession : IDisposable
                 sb.Remove(m.Span.Start, m.Span.End - m.Span.Start).Insert(m.Span.Start, Resolve(m));
             cleaned = new UTF8Encoding(false).GetBytes(sb.ToString());
         }
+        Leftovers = FindLeftovers(cleaned, excluded, Resolve);
         var used = _mapped.SelectMany(x => x).Select(m => m.EntityId).ToHashSet();
         var kept = Mapper.AllEntries().Where(e => used.Contains(e.Id) && !excluded.Contains(e.Id));
         return (cleaned, MappingFile.Serialize(kept, FileName));
+    }
+
+    /// <summary>Real values still in the file written by the last <see cref="Finalize"/>. Should be empty.</summary>
+    public IReadOnlyList<Leftover> Leftovers { get; private set; } = [];
+
+    /// <summary>Last check: search every part of the finished file for the values that were to be replaced.</summary>
+    List<Leftover> FindLeftovers(byte[] cleaned, IReadOnlySet<string> excluded, Func<MappedSpan, string> resolve)
+    {
+        // Dates, ages and very short values also occur in ordinary text and in Word's own markup.
+        bool Checked(MappedSpan m) => m.Span.Type is not ("DATE" or "AGE" or "POSTAL_CODE") && m.Span.Value.Length >= 4;
+        var all = _mapped.SelectMany(x => x).ToList();
+        var kept = all.Where(m => excluded.Contains(m.EntityId)).Select(m => m.Span.Value).Distinct().ToList();
+        var replaced = all.Where(m => !excluded.Contains(m.EntityId) && Checked(m)).Select(m => (m.Span.Value, Fake: resolve(m))).Distinct().ToList();
+        // A value inside a kept value or a fake says nothing about a leak.
+        var values = replaced.Select(r => r.Value).Distinct()
+            .Where(v => !kept.Any(k => k.Contains(v, StringComparison.Ordinal)) && !replaced.Any(r => r.Fake.Contains(v, StringComparison.Ordinal))).ToList();
+        IReadOnlyList<(string Part, string Text)> parts = _doc is not null ? DocxDocument.AllText(cleaned) : [("text", Encoding.UTF8.GetString(cleaned))];
+        return [.. from p in parts from v in values where Words.Find(p.Text, v).Any() select new Leftover(v, p.Part)];
     }
 
     public void Dispose() => _doc?.Dispose();

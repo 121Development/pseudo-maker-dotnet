@@ -42,6 +42,9 @@ public static class Iban
         return registry;
     }
 
+    /// <summary>Total length of an IBAN for a country code (upper case), or null for an unknown country.</summary>
+    public static int? Length(string country) => Registry.TryGetValue(country, out var parts) ? 4 + parts.Sum(p => p.Count) : null;
+
     /// <summary>
     /// stdnum <c>iban.compact</c>: <c>clean(number, ' -.').strip().upper()</c>, i.e. maps
     /// Unicode dashes/spaces/digits to ASCII, removes spaces, dashes and dots,

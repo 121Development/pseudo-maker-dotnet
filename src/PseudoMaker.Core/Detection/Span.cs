@@ -16,3 +16,9 @@ public interface IRecognizer
 {
     IEnumerable<Span> Find(string text);
 }
+
+/// <summary>A rule that also has findings too weak to replace. They are suggested to the user.</summary>
+public interface ICandidateRecognizer
+{
+    IEnumerable<Candidate> Candidates(string text);
+}

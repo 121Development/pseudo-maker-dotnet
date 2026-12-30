@@ -71,21 +71,27 @@ public sealed class OnnxTokenTagger : IDisposable
 
     public int BatchSize { get; }
 
+    /// <summary>CPU threads for the models: PSEUDO_MAKER_THREADS, else one per core up to eight.</summary>
+    private static readonly int Threads =
+        int.TryParse(Environment.GetEnvironmentVariable("PSEUDO_MAKER_THREADS"), out int t) && t > 0 ? t : Math.Min(8, Environment.ProcessorCount);
+
     /// <summary>
-    /// CPU session settings, as in Python. Spinning is off: idle ONNX thread pools otherwise
-    /// busy-wait after each call, and with two models taking turns they starve each other.
+    /// Shared by all models and all documents, so that several users together never run more than
+    /// <see cref="Threads"/> model calls at once.
+    /// </summary>
+    private static readonly TaskScheduler ModelCalls = new ConcurrentExclusiveSchedulerPair(TaskScheduler.Default, Threads).ConcurrentScheduler;
+
+    /// <summary>
+    /// One thread per call and several calls side by side: a paragraph is too short to split over
+    /// threads, so this is several times faster than one call at a time with many threads.
     /// </summary>
     private static SessionOptions CreateSessionOptions()
     {
-        int threads = int.TryParse(Environment.GetEnvironmentVariable("PSEUDO_MAKER_THREADS"), out int t) && t > 0
-            ? t
-            : Math.Min(8, Environment.ProcessorCount);
         var opts = new SessionOptions
         {
             LogSeverityLevel = OrtLoggingLevel.ORT_LOGGING_LEVEL_ERROR, // 3
-            IntraOpNumThreads = threads,
+            IntraOpNumThreads = 1,
         };
-        opts.AddSessionConfigEntry("session.intra_op.allow_spinning", "0");
         return opts;
     }
 
@@ -129,10 +135,15 @@ public sealed class OnnxTokenTagger : IDisposable
 
         // Stable sort by window length, like Python's sorted().
         var order = Enumerable.Range(0, windows.Count).OrderBy(k => windows[k].End - windows[k].Start).ToArray();
-        for (int b = 0; b < order.Length; b += BatchSize)
+        var batches = order.Select(k => windows[k]).Chunk(BatchSize).ToArray();
+        var results = new float[batches.Length][][];
+        Parallel.For(0, batches.Length, new ParallelOptions { MaxDegreeOfParallelism = Threads, TaskScheduler = ModelCalls }, b =>
+            results[b] = RunBatch(batches[b].Select(w => (ReadOnlyMemory<int>)encs[w.Text]!.Ids.AsMemory(w.Start, w.End - w.Start)).ToArray(), nLabels));
+
+        // Merge in order: which window wins a tie must not depend on which call finished first.
+        for (int b = 0; b < batches.Length; b++)
         {
-            var chunk = order.Skip(b).Take(BatchSize).Select(k => windows[k]).ToArray();
-            var results = RunBatch(chunk.Select(w => (ReadOnlyMemory<int>)encs[w.Text]!.Ids.AsMemory(w.Start, w.End - w.Start)).ToArray(), nLabels);
+            var chunk = batches[b];
             for (int r = 0; r < chunk.Length; r++)
             {
                 var (t, s, e) = chunk[r];
@@ -142,7 +153,7 @@ public sealed class OnnxTokenTagger : IDisposable
                     if (margin > margins[t][i])
                     {
                         margins[t][i] = margin;
-                        results[r].AsSpan((i - s) * nLabels, nLabels).CopyTo(probs[t].AsSpan(i * nLabels, nLabels));
+                        results[b][r].AsSpan((i - s) * nLabels, nLabels).CopyTo(probs[t].AsSpan(i * nLabels, nLabels));
                     }
                 }
             }
