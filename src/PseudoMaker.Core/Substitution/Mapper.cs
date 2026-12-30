@@ -37,6 +37,8 @@ public sealed class Mapper
     readonly HashSet<string> _usedFakeParts = [];
     // Real values (and name parts) in the document; a fake must never equal one.
     readonly HashSet<string> _reserved = [];
+    // Numbers in the document: a fake number must not equal one that stays in the text.
+    readonly HashSet<string> _documentNumbers = [];
     int _nextId = 1;
 
     public Mapper(int? seed = null) => _rng = new Rng(seed);
@@ -98,6 +100,16 @@ public sealed class Mapper
     }
 
     static readonly Regex WordRx = Rx.Py(@"\w+");
+    static readonly Regex NumberRx = Rx.Py(@"\d(?:[\s\-./]?\d)*");
+
+    static string DigitsOf(string s) => string.Concat(s.Where(char.IsDigit));
+
+    /// <summary>True if a fake number (or a mostly numeric code) reads like one that is in the document.</summary>
+    bool IsDocumentNumber(string fake)
+    {
+        var digits = DigitsOf(fake);
+        return digits.Length >= 3 && _documentNumbers.Contains(digits) || _documentNumbers.Contains(fake);
+    }
 
     /// <summary>
     /// Every word of the document is off limits as a fake or fake part: a fake first name
@@ -106,11 +118,18 @@ public sealed class Mapper
     public void ReserveWords(IEnumerable<string> texts)
     {
         foreach (var t in texts)
+        {
+            foreach (Match m in NumberRx.Matches(t))
+            {
+                _documentNumbers.Add(DigitsOf(m.Value));
+                foreach (var part in WordRx.Matches(m.Value).Select(p => p.Value)) _documentNumbers.Add(part);
+            }
             foreach (Match m in WordRx.Matches(t))
             {
                 var w = Py.Lower(m.Value);
                 if (w.Length >= 2 && Py.IsAlpha(w) && !NotReserved.Contains(w) && !Sv.NameParticles.Contains(w)) _reserved.Add(w);
             }
+        }
     }
 
     static string LastToken(string s) => Py.Split(s) is { Length: > 0 } t ? Py.Lower(t[^1]) : "";
@@ -142,7 +161,7 @@ public sealed class Mapper
             candidate = Fakes.Generate(type, original, _rng, hint);
             var bad = GenitiveTypes.Contains(type)
                 ? Collides(candidate, original, type)
-                : _usedFakes.Contains(candidate) || candidate == original;
+                : _usedFakes.Contains(candidate) || candidate == original || (i < 40 && type is not ("DATE" or "AGE") && IsDocumentNumber(candidate));
             if (!bad) { RegisterFake(candidate); return candidate; }
         }
         if (GenitiveTypes.Contains(type))

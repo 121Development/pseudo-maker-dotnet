@@ -64,12 +64,23 @@ public sealed class StreetSeRecognizer : IRecognizer
         @"(?:Street|St\.|Road|Rd\.|Lane|Ln\.|Avenue|Ave\.|Court|Ct\.|Close|Drive|Way|Place|Square|" +
         @"Terrace|Gardens|Crescent|Quay|Row|Mews|Hill|Boulevard|Blvd\.|Parkway|Grove|Walk|Wharf|Yard)\b");
 
+    static readonly Regex Box = Rx.Py(@"\bBox[ \t]+\d{1,5}(?!\w)(?=[ \t]*(?:,|$|\d{3}[ \t]?\d{2}))");
+
+    // A property is as identifying as an address: "fastigheten Malmö Hyllie 4:12".
+    static readonly Regex Property = Rx.Py(
+        @"\b(?:[Ff]astighet(?:en|erna|er)?|[Ff]astighetsbeteckning(?:en)?)(?:[ \t]+(?:är))?[ \t]*:?[ \t]*" +
+        @"([A-ZÅÄÖ][\wåäö\-]+(?:[ \t]+[A-ZÅÄÖ][\wåäö\-]+){0,3}[ \t]+(?:s:)?\d{1,4}:\d{1,4})(?![\d:])");
+
     public IEnumerable<Span> Find(string text)
     {
         foreach (Match m in Street.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.9, "pattern");
         foreach (Match m in EnStreet.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.85, "pattern");
+        foreach (Match m in Box.Matches(text))
+            yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.8, "pattern");
+        foreach (Match m in Property.Matches(text))
+            yield return new Span(m.Groups[1].Index, m.Groups[1].Index + m.Groups[1].Length, "STREET", m.Groups[1].Value, 0.85, "pattern");
     }
 }
 

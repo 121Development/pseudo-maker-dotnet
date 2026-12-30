@@ -54,9 +54,10 @@ public sealed class DetectionPipeline
         new PersonnummerRecognizer(), new OrgnrRecognizer(), new CaseNumberSeRecognizer(),
         new IbanRecognizer(), new CreditCardRecognizer(), new VatRecognizer(),
         new BankgiroRecognizer(), new PlusgiroRecognizer(), new EmailRecognizer(),
-        new UrlRecognizer(), new IpRecognizer(), new PhoneSeRecognizer(),
+        new UrlRecognizer(), new IpRecognizer(), new PhoneRecognizer(),
         new LicensePlateSeRecognizer(), new PassportRecognizer(), new PostalCodeSeRecognizer(),
         new UkPostcodeRecognizer(), new DateRecognizer(), new AgeRecognizer(),
+        new BankAccountRecognizer(), new ForeignIdRecognizer(), new LabelledNumberRecognizer(), new SecretRecognizer(),
         new StreetSeRecognizer(), new CompanySeRecognizer(), new KnownCompanySeRecognizer(),
         new ContextCompanyRecognizer(), new KnownPlaceRecognizer(),
     ];
@@ -190,18 +191,20 @@ public sealed class DetectionPipeline
         return outp;
     }
 
-    static readonly HashSet<string> PropagatedTypes = ["COMPANY", "CITY", "STREET", "CUSTOM", "ID_NUMBER", "CASE_NUMBER"];
+    static readonly HashSet<string> PropagatedTypes =
+        ["COMPANY", "CITY", "STREET", "CUSTOM", "ID_NUMBER", "CASE_NUMBER", "BANK_ACCOUNT", "SECRET", "PASSPORT", "PERSONNUMMER", "ORGNR"];
 
     /// <summary>
     /// A company, place or street found once is replaced everywhere it appears (same spelling,
     /// whole word), also where the models missed it ("projektet Klarblick" three sections on).
+    /// The same goes for a number that a cue word gave away once ("Kundnummer 1029384").
     /// Not in the Python reference, which only propagates person names.
     /// </summary>
     public static List<List<Span>> PropagateValues(IReadOnlyList<string> texts, IReadOnlyList<List<Span>> spansPerText)
     {
         var values = new Dictionary<string, (string Type, double Conf)>(StringComparer.Ordinal);
         foreach (var s in spansPerText.SelectMany(x => x))
-            if (PropagatedTypes.Contains(s.Type) && s.Value.Length >= 4 && s.Value.Any(char.IsUpper)
+            if (PropagatedTypes.Contains(s.Type) && s.Value.Length >= 4 && (s.Value.Any(char.IsUpper) || s.Value.Count(char.IsDigit) >= 5)
                 && (!values.TryGetValue(s.Value, out var v) || v.Conf < s.Confidence))
                 values[s.Value] = (s.Type, s.Confidence);
         if (values.Count == 0) return [.. spansPerText.Select(s => s.ToList())];
