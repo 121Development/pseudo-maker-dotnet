@@ -188,6 +188,8 @@ public sealed class RampartRecognizer(string? modelDir = null, double minScore =
                     NerPostprocess.NoteRejected(rejected, ptype, text, start, end, score, "low model confidence");
                 continue;
             }
+            // An address needs an @, and a stray digit group is no phone number.
+            if (ptype == "EMAIL" && !value.Contains('@') || ptype == "PHONE" && value.Count(char.IsDigit) < 6) continue;
             // Uncased model: require a capital letter for names and places.
             if (ptype is "PERSON" or "CITY" or "STREET" && !value.Any(char.IsUpper)) continue;
             var single = !Py.Strip(value).Contains(' ');

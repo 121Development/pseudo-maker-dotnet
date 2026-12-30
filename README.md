@@ -5,9 +5,9 @@ Anonymize Swedish and English documents before you share them with a public LLM,
 This is a .NET 10 port of [pseudo-maker-ml](https://github.com/121Development/pseudo-maker-ml), for organisations that only deploy .NET for sensitive services. The service needs no Python, no network access and no disk: uploads, cleaned files and mappings stay in memory and are dropped after a few idle minutes.
 
 **How it works:**
-1. **Clean:** upload a `.docx`, `.txt` or `.md` file. Names, companies, places, addresses, personnummer, organisationsnummer, phone numbers, emails, IBANs and other identifiers are found and replaced with realistic fakes ("Anna Lindqvist" → "Eva Berg", with a valid fake personnummer). You review the result in a table or the document itself, change or skip any replacement, and add terms the detection missed.
+1. **Clean:** upload a `.docx`, `.txt` or `.md` file. Names, companies, places, addresses, personnummer, organisationsnummer, bank cards and accounts, phone numbers, emails, passwords and other identifiers are found and replaced with realistic fakes ("Anna Lindqvist" → "Eva Berg", with a valid fake personnummer). You review the result in a table or the document itself, change or skip any replacement, and add terms the detection missed.
 2. **Share** the cleaned file with the LLM. Keep the mapping file private.
-3. **Restore:** upload the LLM's answer with the mapping. Fakes are turned back into the real values, including genitives ("Evas" → "Annas"), short forms ("Berg" → "Lindqvist") and small typos the LLM made.
+3. **Restore:** upload the LLM's answer with the mapping. Fakes are turned back into the real values, including genitives ("Evas" → "Annas"), short forms ("Berg" → "Lindqvist") and small typos the LLM made. Numbers are only restored when every digit is right.
 
 ## Quick start (Docker)
 
@@ -35,33 +35,42 @@ Models first, hard-coded rules as the fallback:
 |---|---|
 | [KB-BERT Swedish NER](https://huggingface.co/KBLab/bert-base-swedish-cased-ner) (int8 ONNX, 125 MB) | Swedish persons, organisations and places, on every paragraph |
 | [Rampart](https://github.com/nationaldesignstudio/rampart) (q4 ONNX, 15 MB) | English names, streets, cities and IDs, on English-looking paragraphs |
-| Checksum and format rules | personnummer, orgnr, IBAN, EU VAT, bankgiro/plusgiro, cards, phones, emails, URLs, postal codes, plates, case numbers, dates, ages |
+| Checksum and format rules | personnummer, orgnr, IBAN, EU VAT, bankgiro/plusgiro, cards, phones, emails, URLs, IP addresses, postal codes, plates, case numbers, dates, ages, in the spellings people use (spaces, dashes, dots, line-end hyphens) |
+| Label rules | numbers without a checksum, found by the word next to them: bank accounts, customer, employee and policy numbers, passports, foreign ID numbers, API keys and passwords |
 | Pattern rules | companies with a legal form, streets with a house number, known employers and places, companies from context ("worked at Netlight", "Kenji Watanabe (Toyota)", "Booking.com") |
 
-Both models run on CPU with ONNX Runtime. A two-page CV takes about 3 seconds.
+Both models run on CPU with ONNX Runtime. Paragraphs are checked side by side, so a two-page CV takes about a second on four cores.
 
-**Scores** (share of names, companies and places with every character replaced): 99.5% on the tuning set, 100% on held-out set 1 and **97.1% on held-out set 2**, which was written before the last rules and never used to tune them. Precision is 99.0%. The Python version scores the same, because detection is identical (see below).
+A finding that is too weak to replace ("ABC 123" with no car in sight, "Shell" in a text about shells) is suggested in the review instead.
+
+**Scores for names** (share of names, companies and places with every character replaced): 100% on the tuning set (182), 100% on held-out set 1 (88) and **98.1% on held-out set 2** (101 of 103). 4 of the 376 replaced names were not in the answer key.
+
+**Scores for numbers:** `Data/id_cases.tsv` and `id_cases_heldout.tsv` hold 134 lines with cards, accounts, ID numbers, phones and secrets in many spellings, and `id_negatives.txt` holds 35 lines that must stay untouched. All pass, but the rules were adjusted on these lines, so that is a regression check and no estimate for new documents. The fairest number is the first run on the held-out file, before any adjustment: 38 of 46.
 
 ## Parity with the Python version
 
-The Python version is the reference. `tests/PseudoMaker.Tests/Golden/` holds its outputs, exported by `scripts/export_golden.py` in pseudo-maker-ml, and the tests require the .NET code to match them exactly:
+The .NET version started as an exact copy and now leads on detection and restore. `tests/PseudoMaker.Tests/Golden/` holds the Python version's outputs, exported by `scripts/export_golden.py` in pseudo-maker-ml. The .NET code must find at least as much:
 
 | Check | Result |
 |---|---|
 | Tokenizer: ids, offsets, word ids (both models, 415 texts incl. emoji, combining accents, no-break spaces) | identical |
-| Model labels per word (5,715 words per model) | identical; scores within 0.00001 |
-| Detected spans and ambiguous candidates (423 lines: gold, held-out, CV, edge cases) | identical |
-| Restore: text and report, unedited and "LLM-edited" (casing, typos, rewording) | identical |
+| Model labels per word (5,715 words per model) | identical; scores within 0.15 for KB-BERT (its int8 rounding depends on the CPU) and 0.001 for Rampart |
+| Detected spans (423 lines: gold, held-out, CV, edge cases) | names, companies and places identical; every number Python finds is found, and more |
+| Restore: text and report, unedited and "LLM-edited" (casing, typos, rewording) | identical, except two misspelled names that only .NET restores |
 | Luhn / IBAN / EU VAT validation vs python-stdnum (46,755 cases) | identical |
 
 Fakes differ, since they are random. The tests check their properties instead: clean → restore gives back the exact original over 25 random seeds for three documents, and no real value is left in any cleaned file. Mapping files use the same format in both versions. Text and Markdown files cleaned by one version restore exactly in the other. Word files cleaned by .NET should be restored by .NET: the Python version can't read text inside hyperlinks, so it leaves those fakes in place.
 
 ### Where .NET deliberately differs
 
-These fix leaks and restore errors the round-trip tests found in both versions:
+These fix leaks and restore errors found in both versions:
 
-- **Word files:** text in hyperlinks, tracked insertions, content controls, footnotes, endnotes, comments and text boxes is anonymized too (Python skipped it). Hyperlink targets (`mailto:…`) are rewritten, and author names are removed from the file's metadata, comments and tracked changes.
+- **Word files:** text in hyperlinks, tracked insertions, content controls, footnotes, endnotes, comments and text boxes is anonymized too (Python skipped it). Hyperlink targets (`mailto:…`) are rewritten, and author names are removed from the file's metadata, comments and tracked changes. So is personal data in places the reader doesn't see: deleted text, alt texts, link tips, field codes, charts, SmartArt and embedded data. If a replaced value is still somewhere in the file, the result says where.
 - **Repeat mentions:** a company, place or street found once is replaced wherever it appears again. Python only does this for person names.
+- **Numbers:** more formats (see above). A number found once next to its label is replaced everywhere.
+- **Safe fakes:** phone numbers come from the ranges that [PTS](https://pts.se/internet-och-telefoni/telefonnummer-och-adressering/telefonnummer-till-bocker-och-filmer/) (Sweden), [Ofcom](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama) (UK) and NANPA (555-01xx, North America) keep for books and films, and cards are published test cards. Numbers from other countries are random, and so are numbers in a document that uses up a range (about 95 Swedish mobiles). Fake personnummer use the birth numbers 238 and 239, as Skatteverket's test numbers do. That makes a match with a real person unlikely but not impossible: Skatteverket only guarantees the dates on its own list. Organisationsnummer, bank accounts and plates are random.
+- **Restore:** a misspelled name keeps the punctuation around it, and every misspelled copy is restored. A misspelling that fits two people equally well is left alone.
+- **Long lines:** very long lines are checked in overlapping pieces. If a rule still takes too long the file is refused, never passed through half-checked.
 - **Fakes never collide with real words:** a fake is never a word that already occurs in the document. A fake first name "Inga" or "Mina" would otherwise turn the Swedish words "Inga" ("none") and "Mina" ("my") into names on restore.
 - **Short forms:** genitive-only names ("Saga Lindqvists") reserve their base form. A short form never gets the same fake as the full name.
 - **Fresh randomness:** fakes are random per session; Python used a fixed seed. Set `PSEUDO_MAKER_SEED` for reproducible output.
@@ -73,7 +82,7 @@ These fix leaks and restore errors the round-trip tests found in both versions:
 | `PSEUDO_MAKER_NER` | `auto` | Swedish model: `auto`, `kb`, `off` |
 | `PSEUDO_MAKER_ENGLISH_NER` | `auto` | Rampart: `auto` (English paragraphs), `on` (all), `off` |
 | `PSEUDO_MAKER_MODELS_DIR` | `<app>/models`, then `~/.cache/pseudo-maker/models` | where `kb-ner/` and `rampart/` are |
-| `PSEUDO_MAKER_THREADS` | min(8, CPUs) | ONNX Runtime threads per model |
+| `PSEUDO_MAKER_THREADS` | min(8, CPUs) | model calls at the same time, shared by all users |
 | `PSEUDO_MAKER_SESSION_TTL` | `300` | seconds before an idle session is deleted |
 | `PSEUDO_MAKER_SEED` | random | fixed seed for the fakes (tests only) |
 
@@ -85,7 +94,7 @@ src/PseudoMaker.Docx     Word reading/writing with formatting preserved (Open XM
 src/PseudoMaker.Core     detection, checksums, fakes, mapping, restore, clean/restore sessions
 src/PseudoMaker.Web      ASP.NET Core API + the web UI (same API as the Python server)
 src/PseudoMaker.Cli      clean / restore from the command line
-tests/                   xUnit v3: golden parity, round trips, Word, checksums
+tests/                   xUnit v3: golden results, number formats, round trips, Word, checksums
 tools/models             build-time model export (Python, never deployed)
 ```
 

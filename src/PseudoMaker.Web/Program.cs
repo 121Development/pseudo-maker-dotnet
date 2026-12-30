@@ -46,7 +46,7 @@ builder.Services.AddHostedService(sp => sp.GetRequiredService<SessionStore>());
 
 var app = builder.Build();
 var seed = int.TryParse(Environment.GetEnvironmentVariable("PSEUDO_MAKER_SEED"), out var s) ? s : (int?)null;
-_ = app.Services.GetRequiredService<DetectionPipeline>(); // load the models at start-up, not on the first upload
+app.Services.GetRequiredService<DetectionPipeline>().Load(); // at start-up, not on the first upload
 
 app.Use(async (ctx, next) =>
 {
@@ -99,6 +99,8 @@ app.MapPost("/api/clean/upload", async (HttpRequest req, SessionStore store, Det
     try { clean = await Task.Run(() => CleanSession.Preview(file.FileName, bytes, pipeline, seed)); }
     catch (Exception e) when (e is FormatException or DecoderFallbackException or InvalidDataException or DocumentFormat.OpenXml.Packaging.OpenXmlPackageException)
     { throw new ApiError(400, $"Could not read the file: {e.Message}"); }
+    catch (System.Text.RegularExpressions.RegexMatchTimeoutException)
+    { throw new ApiError(400, "The file takes too long to check. Split it into smaller files and try again."); }
     var session = store.Create(Stem(file.FileName), ext);
     session.Clean = clean;
     var state = new Dictionary<string, object>((Dictionary<string, object>)PreviewState(clean))
@@ -173,6 +175,7 @@ app.MapPost("/api/clean/finalize", async (HttpRequest req, SessionStore store) =
             mapping_url = $"/api/download/{session.Id}/mapping",
             cleaned_name = session.Files["cleaned"].Name,
             mapping_name = session.Files["mapping"].Name,
+            leftovers = clean.Leftovers,
             kept_entity_count = clean.Entities().Count(e => !excluded.Contains(e.Id)),
         });
     }

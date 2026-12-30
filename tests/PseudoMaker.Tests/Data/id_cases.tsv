@@ -1,0 +1,88 @@
+card	Kortnummer: 4111 1111 1111 1111	4111 1111 1111 1111
+card	Kortnummer 4111 1111 1111 1111 12/27	4111 1111 1111 1111
+card	Visa 4111 1111 1111 1111 123	4111 1111 1111 1111
+card	Kort 2 4111 1111 1111 1111	4111 1111 1111 1111
+card	Mastercard 5555555555554444 exp 09/28 CVC 321	5555555555554444
+card	Mastercard 5555 5555 5555 4444, giltigt till 09/28, CVC 321	321
+card	Amex 3782 822463 10005	3782 822463 10005
+card	Kort: 4111.1111.1111.1111	4111.1111.1111.1111
+card	Kreditkort 4111 1111 1111 1112 (fel siffra)	4111 1111 1111 1112
+card	Card number 4111 1111 1111 1111 exp 12/27	4111 1111 1111 1111
+iban	IBAN SE45 5000 0000 0583 9825 7466	SE45 5000 0000 0583 9825 7466
+iban	IBAN SE45 5000 0000 0583 9825 7466 BIC ESSESESS	SE45 5000 0000 0583 9825 7466
+iban	IBAN: SE4550000000058398257466, BIC: ESSESESS	ESSESESS
+iban	iban se45 5000 0000 0583 9825 7466	se45 5000 0000 0583 9825 7466
+iban	Betala till DE89 3704 0044 0532 0130 00 SEK 500	DE89 3704 0044 0532 0130 00
+iban	IBAN SE45-5000-0000-0583-9825-7466	SE45-5000-0000-0583-9825-7466
+account	Clearingnummer 8327-9, kontonummer 123 456 789-7	123 456 789-7
+account	Lönekonto: 5201-1234567 i SEB	5201-1234567
+account	Kontonr 3300 850709-9805	3300 850709-9805
+account	Swish: 123 456 78 90	123 456 78 90
+giro	Bankgiro 5050-1055	5050-1055
+giro	Bankgiro 5050-1056 (feltryck)	5050-1056
+giro	Plusgiro 90 20 03-3	90 20 03-3
+pnr	Personnummer: 850709-9805	850709-9805
+pnr	Personnummer: 19850709-9805	19850709-9805
+pnr	Hon har pnr 850709 9805	850709 9805
+pnr	Född 19850709 9805	19850709 9805
+pnr	Anna, 850709–9805, är sökande	850709–9805
+pnr	Anna, 850709 - 9805, är sökande	850709 - 9805
+pnr	Anna (850709-9806) är sökande	850709-9806
+pnr	Anna (198507099806) är sökande	198507099806
+pnr	Personnummer 850709-XXXX	850709
+orgnr	Org.nr 556036-0793	556036-0793
+orgnr	Org.nr 556036–0793	556036–0793
+orgnr	Org.nr 556036 0793	556036 0793
+orgnr	Org.nr: 556036-0794 (feltryck)	556036-0794
+vat	VAT SE556036079301	SE556036079301
+vat	Momsreg.nr SE 556036-0793 01	SE 556036-0793 01
+vat	VAT no GB 980 7806 84	GB 980 7806 84
+phone	Ring 070-123 45 67	070-123 45 67
+phone	Ring +46 70 123 45 67	+46 70 123 45 67
+phone	Ring 070 - 123 45 67	070 - 123 45 67
+phone	Ring 070–123 45 67	070–123 45 67
+phone	Ring (08) 123 456 78	(08) 123 456 78
+phone	Ring mig på +47 912 34 567 imorgon	+47 912 34 567
+phone	Ring mig på +44 20 7946 0958 imorgon	+44 20 7946 0958
+phone	Kontakta oss på +358 40 1234567 vid frågor	+358 40 1234567
+phone	Call me at +1 (415) 555-0132 tomorrow	+1 (415) 555-0132
+email	Mejla anna.lindqvist@foretaget.se	anna.lindqvist@foretaget.se
+email	Mejla anna.öberg@företaget.se	anna.öberg@företaget.se
+email	Mejla anna.lindqvist (at) foretaget.se	anna.lindqvist (at) foretaget.se
+url	Se https://www.linkedin.com/in/anna-lindqvist	https://www.linkedin.com/in/anna-lindqvist
+url	Profil: linkedin.com/in/anna-lindqvist	linkedin.com/in/anna-lindqvist
+url	Webb: www.nordstrombygg.se	www.nordstrombygg.se
+url	Besök nordstrombygg.se för mer	nordstrombygg.se
+ip	Servern 10.20.30.40 svarar	10.20.30.40
+ip	Adress fe80::1ff:fe23:4567:890a	fe80::1ff:fe23:4567:890a
+ip	MAC 00:1A:2B:3C:4D:5E	00:1A:2B:3C:4D:5E
+date	Född 1985-07-09	1985-07-09
+date	Född den 9 juli 1985	9 juli 1985
+date	She was born on 9 July 1985	9 July 1985
+date	Date of birth: July 9, 1985	July 9, 1985
+date	Född 9/7 1985	9/7 1985
+date	Född 85-07-09	85-07-09
+address	Adress: Storgatan 12B, 211 34 Malmö	211 34
+address	Adress: Storgatan 12B, 21134 Malmö	21134
+address	Adress: Box 1234, 111 21 Stockholm	Box 1234
+address	Fastigheten Malmö Hyllie 4:12 ska säljas	Hyllie 4:12
+id	Passnummer: AA1234567	AA1234567
+id	Passport no. 123456789	123456789
+id	Her SSN is 123-45-6789	123-45-6789
+id	National Insurance number AB 12 34 56 C	AB 12 34 56 C
+id	Finsk personbeteckning 131052-308T	131052-308T
+id	Norsk fødselsnummer 01010750160	01010750160
+id	Bilen har regnr ABC 12D	ABC 12D
+corp	Anställningsnummer: 48213	48213
+corp	Kundnummer 1029384	1029384
+corp	Avtalsnr: AV-2024-0091	AV-2024-0091
+corp	Fakturanummer 20240077	20240077
+corp	LEI 5493001KJTIIGC8Y1R12	5493001KJTIIGC8Y1R12
+corp	API-nyckel: sk_live_4eC39HqLyjWDarjtT1zdp7dc	sk_live_4eC39HqLyjWDarjtT1zdp7dc
+corp	password=Sommar2024!	Sommar2024!
+corp	Servern srv-db01.nordstrom.local är nere	srv-db01.nordstrom.local
+card	Betalning med 4242 4242 4242 4242 (Visa) godkänd	4242 4242 4242 4242
+pnr	Han föddes 1985 och har pnr 19850709-9805.	19850709-9805
+account	Vårt bankgiro är 5050-1055 och kontot är 6112-123 456 789	5050-1055
+date	Signed on 3rd of March 2024 by both parties	3rd of March 2024
+url	Dokumentation på intranat.nordstrombygg.se/projekt/42.	intranat.nordstrombygg.se/projekt/42

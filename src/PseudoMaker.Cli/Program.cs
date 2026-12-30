@@ -24,6 +24,11 @@ catch (CliError e)
     Console.Error.WriteLine($"error: {e.Message}");
     return 2;
 }
+catch (InvalidDataException e)
+{
+    Console.Error.WriteLine($"error: could not read the file: {e.Message}");
+    return 1;
+}
 
 static int Run(string[] args)
 {
@@ -53,6 +58,8 @@ static int Run(string[] args)
             File.WriteAllBytes(outPath, cleaned);
             File.WriteAllText(mapPath, mapping, new UTF8Encoding(false));
             Console.WriteLine($"{session.Entities().Count} entities replaced → {outPath}\nmapping (keep private) → {mapPath}");
+            foreach (var l in session.Leftovers)
+                Console.Error.WriteLine($"warning: \"{l.Value}\" is still in the cleaned file ({l.Where})");
             return 0;
         }
         case "restore":

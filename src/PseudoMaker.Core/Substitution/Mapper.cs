@@ -37,6 +37,10 @@ public sealed class Mapper
     readonly HashSet<string> _usedFakeParts = [];
     // Real values (and name parts) in the document; a fake must never equal one.
     readonly HashSet<string> _reserved = [];
+    // Numbers in the document: a fake number must not equal one that stays in the text.
+    readonly HashSet<string> _documentNumbers = [];
+    // Fake phones and cards in use, whatever the format: two people must not get the same number.
+    readonly HashSet<string> _usedNumbers = [];
     int _nextId = 1;
 
     public Mapper(int? seed = null) => _rng = new Rng(seed);
@@ -98,6 +102,19 @@ public sealed class Mapper
     }
 
     static readonly Regex WordRx = Rx.Py(@"\w+");
+    static readonly Regex NumberRx = Rx.Py(@"\d(?:[\s\-./]?\d)*");
+
+    static string NumberKey(string type, string fake) =>
+        type switch { "PHONE" => Sv.PhoneKey(fake), "CREDIT_CARD" or "PERSONNUMMER" => DigitsOf(fake), _ => fake };
+
+    static string DigitsOf(string s) => string.Concat(s.Where(char.IsDigit));
+
+    /// <summary>True if a fake number (or a mostly numeric code) reads like one that is in the document.</summary>
+    bool IsDocumentNumber(string fake)
+    {
+        var digits = DigitsOf(fake);
+        return digits.Length >= 3 && _documentNumbers.Contains(digits) || _documentNumbers.Contains(fake);
+    }
 
     /// <summary>
     /// Every word of the document is off limits as a fake or fake part: a fake first name
@@ -106,11 +123,18 @@ public sealed class Mapper
     public void ReserveWords(IEnumerable<string> texts)
     {
         foreach (var t in texts)
+        {
+            foreach (Match m in NumberRx.Matches(t))
+            {
+                _documentNumbers.Add(DigitsOf(m.Value));
+                foreach (var part in WordRx.Matches(m.Value).Select(p => p.Value)) _documentNumbers.Add(part);
+            }
             foreach (Match m in WordRx.Matches(t))
             {
                 var w = Py.Lower(m.Value);
                 if (w.Length >= 2 && Py.IsAlpha(w) && !NotReserved.Contains(w) && !Sv.NameParticles.Contains(w)) _reserved.Add(w);
             }
+        }
     }
 
     static string LastToken(string s) => Py.Split(s) is { Length: > 0 } t ? Py.Lower(t[^1]) : "";
@@ -139,11 +163,11 @@ public sealed class Mapper
         var candidate = "";
         for (var i = 0; i < 50; i++)
         {
-            candidate = Fakes.Generate(type, original, _rng, hint);
+            candidate = Fakes.Generate(type, original, _rng, hint, reserved: i < 35);
             var bad = GenitiveTypes.Contains(type)
                 ? Collides(candidate, original, type)
-                : _usedFakes.Contains(candidate) || candidate == original;
-            if (!bad) { RegisterFake(candidate); return candidate; }
+                : _usedFakes.Contains(candidate) || _usedNumbers.Contains(NumberKey(type, candidate)) || candidate == original || (i < 40 && type is not ("DATE" or "AGE") && IsDocumentNumber(candidate));
+            if (!bad) { RegisterFake(candidate); _usedNumbers.Add(NumberKey(type, candidate)); return candidate; }
         }
         if (GenitiveTypes.Contains(type))
         {
@@ -284,6 +308,21 @@ public sealed class Mapper
         };
         _byKey[key] = entry;
         return entry;
+    }
+
+    /// <summary>
+    /// After a person was added by hand: their name may be part of links that were mapped
+    /// before the name was known ("…/personal/anna-lindqvist").
+    /// </summary>
+    public void RefreshUrls()
+    {
+        foreach (var e in AllEntries().Where(e => e.Type == "URL"))
+            if (EmailNameHint(AfterScheme(e.Original)) is { } h && Fakes.ReplaceNameParts(e.Fake, h.Original, h.Fake) is { } fake)
+            {
+                _usedFakes.Remove(e.Fake);
+                e.Fake = fake;
+                RegisterFake(fake);
+            }
     }
 
     /// <summary>Python: original.split("://", 1)[-1].split("/", 1)[-1] (the path, or the host if none).</summary>

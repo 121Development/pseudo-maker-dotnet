@@ -14,7 +14,8 @@ public sealed class CompanySeRecognizer : IRecognizer
 {
     const string Cap = @"[A-ZÅÄÖÉ][\wåäöÅÄÖéü&.\-]*";
     static readonly Regex Company = Rx.Py(
-        $@"\b({Cap}(?:[ \t]+(?:{Cap}|&|och|i))*?)[ \t]+" +
+        // At most ten words: without a limit, a long line in Title Case takes quadratic time.
+        $@"\b({Cap}(?:[ \t]+(?:{Cap}|&|och|i)){{0,9}}?)[ \t]+" +
         @"(AB|HB|KB|Aktiebolag|Handelsbolag|Kommanditbolag|Ltd\.?|Limited|Inc\.?|LLC|LLP|plc|PLC|" +
         @"GmbH|AG|Oy|Oyj|ASA|A/S|B\.V\.|N\.V\.|S\.A\.|Corp\.?|Corporation|Solicitors)(?![\w])([ \t]*\(publ\))?");
 
@@ -64,18 +65,38 @@ public sealed class StreetSeRecognizer : IRecognizer
         @"(?:Street|St\.|Road|Rd\.|Lane|Ln\.|Avenue|Ave\.|Court|Ct\.|Close|Drive|Way|Place|Square|" +
         @"Terrace|Gardens|Crescent|Quay|Row|Mews|Hill|Boulevard|Blvd\.|Parkway|Grove|Walk|Wharf|Yard)\b");
 
+    static readonly Regex Box = Rx.Py(@"\bBox[ \t]+\d{1,5}(?!\w)(?=[ \t]*(?:,|$|\d{3}[ \t]?\d{2}))");
+
+    // A property is as identifying as an address: "fastigheten Malmö Hyllie 4:12".
+    static readonly Regex Property = Rx.Py(
+        @"\b(?:[Ff]astighet(?:en|erna|er)?|[Ff]astighetsbeteckning(?:en)?)(?:[ \t]+(?:är))?[ \t]*:?[ \t]*" +
+        @"([A-ZÅÄÖ][\wåäö\-]+(?:[ \t]+[A-ZÅÄÖ][\wåäö\-]+){0,3}[ \t]+(?:s:)?\d{1,4}:\d{1,4})(?![\d:])");
+
     public IEnumerable<Span> Find(string text)
     {
         foreach (Match m in Street.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.9, "pattern");
         foreach (Match m in EnStreet.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.85, "pattern");
+        foreach (Match m in Box.Matches(text))
+            yield return new Span(m.Index, m.Index + m.Length, "STREET", m.Value, 0.8, "pattern");
+        foreach (Match m in Property.Matches(text))
+            yield return new Span(m.Groups[1].Index, m.Groups[1].Index + m.Groups[1].Length, "STREET", m.Groups[1].Value, 0.85, "pattern");
     }
 }
 
 /// <summary>Large employers and brands the models often miss or truncate, plus sports clubs.</summary>
-public sealed class KnownCompanySeRecognizer : IRecognizer
+public sealed class KnownCompanySeRecognizer : IRecognizer, ICandidateRecognizer
 {
+    // Names that are also ordinary words: "the Investor shall", "Apple juice", "Shell script".
+    // The models decide on these from the context; the list alone only suggests them.
+    static readonly HashSet<string> EverydayWords =
+        ["Investor", "Shell", "Apple", "Meta", "King", "Collector", "Hexagon", "Oracle"];
+
+    /// <summary>A lone "King" or "Oracle" that a model took for a person: it is a name, and this list knows whose.</summary>
+    public static Span FixType(Span s) =>
+        s is { Type: "PERSON", Source: "ner" } && EverydayWords.Contains(s.Value) ? s with { Type = "COMPANY", Source = "pattern" } : s;
+
     public static readonly string[] KnownCompanies =
     [
         "Volvo", "Volvo Cars", "Scania", "Ericsson", "IKEA", "Ikea", "H&M", "Spotify",
@@ -114,10 +135,14 @@ public sealed class KnownCompanySeRecognizer : IRecognizer
     public IEnumerable<Span> Find(string text)
     {
         foreach (Match m in Known.Matches(text))
-            yield return new Span(m.Index, m.Index + m.Length, "COMPANY", m.Value, 0.9, "pattern");
+            if (!EverydayWords.Contains(m.Value)) yield return new Span(m.Index, m.Index + m.Length, "COMPANY", m.Value, 0.9, "pattern");
         foreach (Match m in Club.Matches(text))
             yield return new Span(m.Index, m.Index + m.Length, "COMPANY", m.Value, 0.8, "pattern");
     }
+
+    public IEnumerable<Candidate> Candidates(string text) =>
+        Known.Matches(text).Where(m => EverydayWords.Contains(m.Value))
+            .Select(m => new Candidate(m.Index, m.Index + m.Length, "COMPANY", m.Value, 0.5, "company name that is also an ordinary word"));
 }
 
 /// <summary>Gazetteer of Swedish towns and major world cities, for places the models miss.</summary>
@@ -173,10 +198,14 @@ Damascus Damaskus Tehran Teheran Kabul Gothenburg
             .Distinct().OrderByDescending(p => p.Length).ThenBy(p => p, StringComparer.Ordinal).Select(Rx.Escape)) +
         @")(?![\wåäöÅÄÖ@-])");
 
+    // "Nice to meet you": the city needs a preposition in front, or a model that says so.
+    static readonly Regex Preposition = Rx.Py(@"(?i)\b(?:i|in|till|to|från|from|via|near|utanför|outside)\s$");
+
     public IEnumerable<Span> Find(string text)
     {
         foreach (Match m in Pattern.Matches(text))
-            yield return new Span(m.Index, m.Index + m.Length, "CITY", m.Value, 0.8, "pattern");
+            if (m.Value != "Nice" || Preposition.IsMatch(text[Math.Max(0, m.Index - 10)..m.Index]))
+                yield return new Span(m.Index, m.Index + m.Length, "CITY", m.Value, 0.8, "pattern");
     }
 }
 
