@@ -39,6 +39,8 @@ public sealed class Mapper
     readonly HashSet<string> _reserved = [];
     // Numbers in the document: a fake number must not equal one that stays in the text.
     readonly HashSet<string> _documentNumbers = [];
+    // Fake phones and cards in use, whatever the format: two people must not get the same number.
+    readonly HashSet<string> _usedNumbers = [];
     int _nextId = 1;
 
     public Mapper(int? seed = null) => _rng = new Rng(seed);
@@ -102,6 +104,9 @@ public sealed class Mapper
     static readonly Regex WordRx = Rx.Py(@"\w+");
     static readonly Regex NumberRx = Rx.Py(@"\d(?:[\s\-./]?\d)*");
 
+    static string NumberKey(string type, string fake) =>
+        type switch { "PHONE" => Sv.PhoneKey(fake), "CREDIT_CARD" or "PERSONNUMMER" => DigitsOf(fake), _ => fake };
+
     static string DigitsOf(string s) => string.Concat(s.Where(char.IsDigit));
 
     /// <summary>True if a fake number (or a mostly numeric code) reads like one that is in the document.</summary>
@@ -158,11 +163,11 @@ public sealed class Mapper
         var candidate = "";
         for (var i = 0; i < 50; i++)
         {
-            candidate = Fakes.Generate(type, original, _rng, hint);
+            candidate = Fakes.Generate(type, original, _rng, hint, reserved: i < 35);
             var bad = GenitiveTypes.Contains(type)
                 ? Collides(candidate, original, type)
-                : _usedFakes.Contains(candidate) || candidate == original || (i < 40 && type is not ("DATE" or "AGE") && IsDocumentNumber(candidate));
-            if (!bad) { RegisterFake(candidate); return candidate; }
+                : _usedFakes.Contains(candidate) || _usedNumbers.Contains(NumberKey(type, candidate)) || candidate == original || (i < 40 && type is not ("DATE" or "AGE") && IsDocumentNumber(candidate));
+            if (!bad) { RegisterFake(candidate); _usedNumbers.Add(NumberKey(type, candidate)); return candidate; }
         }
         if (GenitiveTypes.Contains(type))
         {

@@ -160,9 +160,13 @@ public static class Fakes
 
     static readonly Regex NonDigit = Rx.Py(@"\D");
 
-    /// <summary>Same format; keeps the country code and the area/mobile prefix.</summary>
-    public static string Phone(string original, Rng r)
+    /// <summary>
+    /// A number reserved for fiction, in the same format. Where there is none (or all are used), a random
+    /// number that keeps the country code and the area/mobile prefix.
+    /// </summary>
+    public static string Phone(string original, Rng r, bool reserved = true)
     {
+        if (reserved && SafeNumbers.Phone(original, r) is { } safe) return safe;
         var digits = NonDigit.Replace(original, "");
         var stripped = Py.LStrip(original);
         int keep;
@@ -418,11 +422,10 @@ public static class Fakes
         var day = r.RandInt(1, 28);
         var coordination = d.Length >= 10 && Py.Int(d[^6..^4]) > 60;
         var dayField = coordination ? day + 60 : day;
-        var serial2 = r.RandInt(0, 99).ToString("D2", Inv);
-        var genderDigit = r.RandInt(0, 9);
-        if (d.Length >= 10 && genderDigit % 2 != Py.Int(d[^2]) % 2) genderDigit = (genderDigit + 1) % 10;
-        var serial = serial2 + genderDigit.ToString(Inv);
-        if (serial == "000") serial = "002";
+        // Birth numbers 238 (woman) and 239 (man), as in the Swedish Tax Agency's test numbers. The agency
+        // only guarantees the dates on its own list, so this makes a real person unlikely, not impossible.
+        var man = d.Length >= 10 ? Py.Int(d[^2]) % 2 == 1 : r.RandInt(0, 1) == 1;
+        var serial = man ? "239" : "238";
         var yymmdd = $"{(((year % 100) + 100) % 100).ToString("D2", Inv)}{month:D2}{dayField:D2}";
         var last4 = serial + Luhn.CheckDigit(yymmdd + serial).ToString(Inv);
         var head = twelve ? $"{year:D4}{month:D2}{dayField:D2}" : yymmdd;
@@ -443,7 +446,7 @@ public static class Fakes
         return NonDigit.Replace(original, "").Length == full.Length ? Sv.ReshapeDigits(original, full) : full;
     }
 
-        public static string Bankgiro(string original, Rng r)
+    public static string Bankgiro(string original, Rng r)
     {
         var body = r.RandInt(1, 9).ToString(Inv) + r.Digits(NonDigit.Replace(original, "").Length - 2);
         return Sv.ReshapeDigits(original, body + Luhn.CheckDigit(body).ToString(Inv));
@@ -456,12 +459,10 @@ public static class Fakes
         return Sv.ReshapeDigits(original, body + Luhn.CheckDigit(body).ToString(Inv));
     }
 
-    public static string CreditCard(string original, Rng r)
+    public static string CreditCard(string original, Rng r, bool reserved = true)
     {
-        var n = NonDigit.Replace(original, "").Length is var k && k > 0 ? k : 16;
-        var body = "4" + r.Digits(n - 2);
-        var full = body + Luhn.CheckDigit(body).ToString(Inv);
-        return original.Length > 0 ? Sv.ReshapeDigits(original, full) : full;
+        var card = SafeNumbers.Card(NonDigit.Replace(original, ""), r, reserved);
+        return original.Length > 0 ? Sv.ReshapeDigits(original, card) : card;
     }
 
     /// <summary>A valid Swedish IBAN, grouped in 4s with the original's separator if it had one.</summary>
@@ -502,15 +503,18 @@ public static class Fakes
             char.IsLetter(c) ? r.Choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") : char.IsDigit(c) ? (char)('0' + r.RandInt(0, 9)) : c).ToArray());
     }
 
-    /// <summary>A fake for any entity type. Unknown types get an opaque token.</summary>
-    public static string Generate(string type, string original, Rng r, NameHint? hint = null) => type switch
+    /// <summary>
+    /// A fake for any entity type. Unknown types get an opaque token. <paramref name="reserved"/>: prefer
+    /// phone and card numbers that nobody has; there are few of them, so a long document can run out.
+    /// </summary>
+    public static string Generate(string type, string original, Rng r, NameHint? hint = null, bool reserved = true) => type switch
     {
         "PERSON" => Person(original, r),
         "COMPANY" => Company(original, r),
         "STREET" or "ADDRESS" => Address(original, r),
         "CITY" => City(original, r),
         "POSTAL_CODE" => PostalCode(original, r),
-        "PHONE" => Phone(original, r),
+        "PHONE" => Phone(original, r, reserved),
         "EMAIL" => Email(original, r, hint),
         "URL" => Url(original, r, hint),
         "IP" => Ip(original, r),
@@ -518,7 +522,7 @@ public static class Fakes
         "ORGNR" => Orgnr(original, r),
         "BANKGIRO" => Bankgiro(original, r),
         "PLUSGIRO" => Plusgiro(original, r),
-        "CREDIT_CARD" => CreditCard(original, r),
+        "CREDIT_CARD" => CreditCard(original, r, reserved),
         "IBAN" => IbanSe(original, r),
         "VAT" => Vat(original, r),
         "LICENSE_PLATE" => LicensePlate(original, r),
