@@ -95,10 +95,11 @@ tools/models             build-time model export (Python, never deployed)
 
 The web UI follows the shadcn preset [`bbaQjxo`](https://ui.shadcn.com/create?preset=bbaQjxo) (Maia, Neutral, teal theme, large radius, Inter, Lucide) in plain HTML and CSS, so the service still needs no Node build and loads nothing from other hosts. `wwwroot/tokens.css` holds every colour, radius and text size; `style.css` mirrors the shadcn components. When you change the UI:
 
-- Use the tokens, never a colour code. No monospace font, and only Tailwind's text sizes.
+- Use the tokens, never a colour code. The `:root` and `.dark` blocks are design tokens v2 as delivered; replace them as a whole.
+- Check every change in both themes. The dark theme is the class `dark` on `<html>`. The switcher (`theme.js`) follows the device until someone picks a theme.
+- Status and risk text keeps the normal text colour; the colour shows only in the border and a faint tint. Risk uses the scale `--risk-1` (very low) to `--risk-5` (very high), never the brand reds, and the level is always written out. Errors and actions that discard something use `--destructive`.
+- Text people need to read is `--text-sm` or larger, with at least 4.5:1 contrast and never faded with opacity. Running text is at most 65 characters wide. No monospace font.
 - Tabs have one look (`.tabs`). Label/value lists sit on a grey background (`.field-list`).
-- Every colour token has a light and a dark value; check changes in both themes. The switcher (`theme.js`) follows the device until someone picks a theme.
-- Status text is black (white in the dark theme); the colour shows only in the border and a faint tint. Risk uses `--risk`, never the brand reds.
 - The main task fills the view. Helpers such as "Add a term" sit behind a button and start closed.
 - Write in plain business language, without type codes or technical terms. New entity types get a name in `TYPE_LABELS` in `app.js`.
 - Judge the layout with a long document with hundreds of findings.

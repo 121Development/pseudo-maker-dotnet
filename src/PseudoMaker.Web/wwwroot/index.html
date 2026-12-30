@@ -60,15 +60,15 @@
         <div id="view-table" role="tabpanel" aria-labelledby="tab-view-table">
           <div class="toolbar">
             <input type="search" id="filter-text" class="input" placeholder="Search original or replacement" spellcheck="false" autocomplete="off" aria-label="Search original or replacement" />
-            <select id="filter-type" class="select" aria-label="Filter by type"></select>
-            <select id="filter-status" class="select" aria-label="Filter by status">
+            <span class="select-wrap"><select id="filter-type" class="select" aria-label="Filter by type"></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-down"></use></svg></span>
+            <span class="select-wrap"><select id="filter-status" class="select" aria-label="Filter by status">
               <option value="">All statuses</option>
               <option value="replaced">Replaced</option>
               <option value="kept">Kept as is</option>
               <option value="uncertain">Uncertain</option>
               <option value="manual">Added by you</option>
               <option value="edited">Edited by you</option>
-            </select>
+            </select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-down"></use></svg></span>
             <button type="button" class="btn ghost" id="filter-clear" hidden>Clear filters</button>
             <button type="button" class="btn outline" id="add-term-toggle" aria-expanded="false" aria-controls="add-term">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#plus"></use></svg>Add a term
@@ -81,11 +81,11 @@
               <label class="field grow"><span class="label">Term that was missed</span>
                 <input type="text" id="add-term-input" class="input" placeholder="For example Projekt Blåval" spellcheck="false" /></label>
               <label class="field"><span class="label">Type</span>
-                <select id="add-term-type" class="select"></select></label>
+                <span class="select-wrap"><select id="add-term-type" class="select"></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-down"></use></svg></span></label>
               <button type="submit" class="btn primary">Replace everywhere</button>
             </form>
             <p class="hint">The type decides what the replacement looks like: a person gets another name, a phone number another number. “Other” becomes a neutral placeholder.</p>
-            <p id="add-term-msg" class="status-note" role="status" hidden></p>
+            <p id="add-term-msg" class="status-note added" role="status" hidden></p>
           </div>
 
           <div class="card table-wrap">
@@ -106,8 +106,8 @@
           <p class="hint table-note">Clear a checkbox to keep the original text. Click a replacement to change it. <span id="filter-summary"></span></p>
 
           <!-- Findings the models were unsure about. Open from the start: these stay in the cleaned file. -->
-          <details id="ambiguous" class="card disclosure caution" open>
-            <summary><svg class="icon chevron" aria-hidden="true"><use href="/static/icons.svg#chevron-right"></use></svg>Possibly sensitive, not replaced <span id="ambiguous-count" class="hint"></span></summary>
+          <details id="ambiguous" class="card disclosure risk-4" open>
+            <summary><svg class="icon chevron" aria-hidden="true"><use href="/static/icons.svg#chevron-right"></use></svg>Possibly sensitive, not replaced <span id="ambiguous-count" class="hint"></span><span class="badge risk-4">High risk</span></summary>
             <p class="hint">These stay readable in the cleaned document unless you replace them.</p>
             <ul id="ambiguous-list" class="ambiguous-list"></ul>
           </details>
@@ -118,7 +118,7 @@
           <div class="card doc-card">
             <div class="doc-toolbar">
               <span class="badge" id="doc-label">Preview of the cleaned document</span>
-              <span class="legend"><mark class="sub">Replaced</mark> <mark class="sub excluded">Kept as is</mark> <span class="cand">Possibly sensitive, not replaced</span></span>
+              <span class="legend"><mark class="sub">Replaced</mark> <mark class="sub excluded">Kept as is</mark> <span class="cand">High risk: possibly sensitive, not replaced</span></span>
               <label class="check-label"><input type="checkbox" id="show-originals" />Show original text</label>
             </div>
             <div id="doc-view" class="doc-view"></div>
@@ -128,7 +128,7 @@
 
         <div class="action-bar">
           <p id="review-summary" class="hint" role="status"></p>
-          <button type="button" id="cancel-btn" class="btn outline">Start over</button>
+          <button type="button" id="cancel-btn" class="btn destructive">Start over</button>
           <button type="button" id="finalize-btn" class="btn primary">Create cleaned document</button>
         </div>
       </div>
@@ -140,15 +140,15 @@
           <a id="download-cleaned" class="btn primary" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"></use></svg>Download cleaned document</a>
           <a id="download-mapping" class="btn outline" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#key-round"></use></svg>Download mapping file</a>
         </div>
-        <div class="alert risk">
+        <div class="alert risk-5">
           <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#triangle-alert"></use></svg>
-          <p><strong>Never share the mapping file.</strong> It links every replacement to the original, and you need it to restore the answer. Save it somewhere safe.</p>
+          <p><strong>Very high risk: never share the mapping file.</strong> It links every replacement to the original, and you need it to restore the answer. Save it somewhere safe.</p>
         </div>
         <button type="button" id="clean-again-btn" class="btn outline">Clean another document</button>
       </div>
 
       <div id="clean-error" class="stage">
-        <div class="alert risk" role="alert">
+        <div class="alert error" role="alert">
           <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#circle-alert"></use></svg>
           <div><h2>Something went wrong</h2><p id="clean-error-msg"></p></div>
         </div>
@@ -194,7 +194,7 @@
       </div>
 
       <div id="restore-error" class="stage">
-        <div class="alert risk" role="alert">
+        <div class="alert error" role="alert">
           <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#circle-alert"></use></svg>
           <div><h2>Something went wrong</h2><p id="restore-error-msg"></p></div>
         </div>
@@ -205,7 +205,7 @@
 
   <div id="popover" class="popover" role="dialog" aria-label="Change replacement" hidden></div>
 
-  <footer class="hint">Files are kept in memory only and deleted after a few minutes without use. Nothing is sent to other services.</footer>
+  <footer>Files are kept in memory only and deleted after a few minutes without use. Nothing is sent to other services.</footer>
 
   <script src="/static/app.js"></script>
 </body>

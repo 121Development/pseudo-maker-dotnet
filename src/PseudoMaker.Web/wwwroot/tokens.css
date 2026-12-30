@@ -1,8 +1,9 @@
 /*
- * Design tokens: shadcn preset bbaQjxo (style Maia, base Neutral, teal theme, radius Large,
- * Inter, Lucide). https://ui.shadcn.com/create?preset=bbaQjxo
+ * Design tokens v2, on the shadcn preset bbaQjxo (style Maia, base Neutral, SRS teal, radius
+ * Large, Inter, Lucide). https://ui.shadcn.com/create?preset=bbaQjxo
  *
- * All colours live here. style.css and app.js use the tokens and never a colour code.
+ * The :root and .dark blocks are design-tokens-v2.css as delivered, without its Tailwind @theme
+ * block. Replace them as a whole when the design changes. theme.js sets .dark on <html>.
  */
 
 @font-face {
@@ -36,11 +37,18 @@
   --beige-2: rgb(241, 237, 224);
   --beige-3: rgb(230, 223, 210);
 
+  /* Risk levels, 5 = highest */
+  --risk-5: rgb(255, 0, 0);
+  --risk-4: rgb(255, 172, 0);
+  --risk-3: rgb(255, 245, 0);
+  --risk-2: rgb(11, 255, 0);
+  --risk-1: rgb(0, 230, 255);
+
   /* Other colors */
   --light-gray-1: oklch(97.5% 0 0);
   --light-gray-2: oklch(92% 0 0);
   --secondary-background: var(--light-gray-1);
-  --fine-print: oklch(72.3% 0.014 214.4);
+  --fine-print: oklch(54% 0.014 214.4);
 
   /* Variables needed for shadcn components */
   --background: oklch(1 0 0);
@@ -54,13 +62,13 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.54 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.485 0.2 27.5);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: var(--teal-2);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -74,17 +82,52 @@
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: var(--teal-3);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: var(--teal-2);
+}
 
-  /*
-   * Status colours, added for this app. Only for borders and faint tints; status text stays black.
-   * --risk is a red of its own, never the brand's --red-1/--red-2.
-   */
-  --risk: var(--destructive);
-  --caution: oklch(0.769 0.188 70.08);
-  --shadow: oklch(0 0 0 / 12%);
+.dark {
+  color-scheme: dark;
 
-  /* Radius scale of the preset */
+  /* Brand and risk colors are the same in both themes */
+  --secondary-background: oklch(0.175 0 0);
+  --fine-print: oklch(0.72 0.014 214.4);
+
+  /* Variables needed for shadcn components */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.78 0.045 212);
+  --primary-foreground: var(--teal-4);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.74 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.75 0.16 22);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.78 0.045 212);
+  --chart-1: oklch(0.47 0 0);
+  --chart-2: oklch(0.57 0 0);
+  --chart-3: oklch(0.68 0 0);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: oklch(0.92 0 0);
+  --sidebar: oklch(0.175 0 0);
+  --sidebar-foreground: oklch(0.97 0 0);
+  --sidebar-primary: oklch(0.78 0.045 212);
+  --sidebar-primary-foreground: var(--teal-4);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.87 0.03 212);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.78 0.045 212);
+}
+
+/* Not colours: the preset's radius scale, Tailwind's text sizes, and Tailwind's shadows. */
+:root {
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -92,49 +135,14 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Typography: one family, Tailwind's text sizes */
   --font-sans: "Inter Variable", sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
-}
+  --max-w-prose: 65ch;
 
-/*
- * Dark theme: shadcn's Neutral dark values. --primary is the lighter brand teal, because --teal-2
- * is too close to the dark background to see. Set by theme.js.
- */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --secondary-background: oklch(0.205 0 0);
-  --fine-print: oklch(0.556 0.014 214.4);
-
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--teal-1);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: var(--teal-1);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-
-  --shadow: oklch(0 0 0 / 50%);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }

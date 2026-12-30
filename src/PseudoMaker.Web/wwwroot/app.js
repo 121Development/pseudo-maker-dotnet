@@ -380,7 +380,7 @@ function renderEntities() {
     const excluded = cleanState.excluded.has(e.id);
     if (excluded) tr.classList.add('kept');
     const flags = [
-      e.uncertain ? `<span class="badge caution" title="The detection was ${Math.round(e.confidence * 100)}% sure">Uncertain</span>` : '',
+      e.uncertain ? `<span class="badge attention" title="The detection was ${Math.round(e.confidence * 100)}% sure">Uncertain</span>` : '',
       (e.sources || []).includes('manual') ? '<span class="badge added">Added by you</span>' : '',
     ].join('');
     const edited = cleanState.customFakes.has(e.id) ? '<span class="cell-flags"><span class="badge added">Edited by you</span></span>' : '';
@@ -391,7 +391,7 @@ function renderEntities() {
       <td>${escapeHtml(e.original)}${variants}${flags ? ` <span class="cell-flags">${flags}</span>` : ''}</td>
       <td class="col-fake">
         <button type="button" class="fake-display" title="Change replacement"><span class="fake-text">${escapeHtml(e.fake)}</span>${icon('pencil')}</button>${edited}
-        <p class="status-note caution fake-warning" hidden></p>
+        <p class="status-note attention fake-warning" hidden></p>
       </td>
       <td class="col-type">${typeBadge(e.type)}</td>
       <td class="col-count">${e.occurrences}</td>
@@ -557,7 +557,7 @@ function renderDocument() {
         const tip = excluded ? `${e ? typeLabel(e.type) : ''}, kept as is` : `“${original}” becomes “${m.fake}”`;
         html += `<mark class="${cls}" tabindex="0" role="button" data-eid="${m.entity_id}" data-pi="${pi}" data-si="${m.si}" title="${escapeHtml(tip)}">${escapeHtml(shown)}</mark>`;
       } else {
-        html += `<span class="cand" tabindex="0" role="button" data-pi="${pi}" data-ci="${m.ci}" title="Possibly sensitive, not replaced. Click to replace.">${escapeHtml(original)}</span>`;
+        html += `<span class="cand" tabindex="0" role="button" data-pi="${pi}" data-ci="${m.ci}" title="High risk: possibly sensitive, not replaced. Click to replace.">${escapeHtml(original)}</span>`;
       }
       pos = m.end;
     }
@@ -645,7 +645,7 @@ function openEntityPopover(mark) {
   const excluded = cleanState.excluded.has(id);
   popover.innerHTML = `
     <div class="pop-head">${typeBadge(e.type)}
-      ${e.uncertain ? '<span class="badge caution">Uncertain</span>' : ''}
+      ${e.uncertain ? '<span class="badge attention">Uncertain</span>' : ''}
       <span class="hint">${plural(e.occurrences, 'mention')}</span></div>
     <dl class="field-list">
       <dt>Original</dt><dd>${escapeHtml(e.original)}</dd>
@@ -653,7 +653,7 @@ function openEntityPopover(mark) {
     </dl>
     <label class="field"><span class="label">Replacement</span>
       <input type="text" class="input pop-fake" value="${escapeHtml(e.fake)}" spellcheck="false" autocomplete="off" /></label>
-    <p class="status-note caution pop-warn" hidden></p>
+    <p class="status-note attention pop-warn" hidden></p>
     <label class="check-label"><input type="checkbox" class="pop-replace" ${excluded ? '' : 'checked'} />Replace in the cleaned document</label>
     <div class="actions">
       <button type="button" class="btn primary sm pop-save">Save</button>
@@ -685,8 +685,8 @@ function openAddPopover(anchor, value, type, reason) {
       <dt>Term</dt><dd>${escapeHtml(value)}</dd>
       ${reason ? `<dt>Not replaced because</dt><dd>${escapeHtml(reasonLabel(reason))}</dd>` : ''}
     </dl>
-    <label class="field"><span class="label">Type</span><select class="select">${typeOptionsHtml(type)}</select></label>
-    <p class="status-note caution pop-warn" hidden></p>
+    <label class="field"><span class="label">Type</span><span class="select-wrap"><select class="select">${typeOptionsHtml(type)}</select>${icon('chevron-down')}</span></label>
+    <p class="status-note attention pop-warn" hidden></p>
     <div class="actions">
       <button type="button" class="btn primary sm pop-add">Replace everywhere</button>
       <button type="button" class="btn outline sm pop-cancel">Close</button>
@@ -730,7 +730,7 @@ function renderAmbiguous() {
     <li data-cid="${c.id}">
       <span class="amb-value">${escapeHtml(c.value)}</span>
       <span class="hint">${escapeHtml(why.charAt(0).toUpperCase() + why.slice(1))}, ${plural(c.occurrences, 'mention')}</span>
-      <select class="select" aria-label="Type of ${escapeHtml(c.value)}">${typeOptionsHtml(c.type)}</select>
+      <span class="select-wrap"><select class="select" aria-label="Type of ${escapeHtml(c.value)}">${typeOptionsHtml(c.type)}</select>${icon('chevron-down')}</span>
       <button type="button" class="btn outline sm amb-add" aria-label="Replace ${escapeHtml(c.value)}">Replace</button>
     </li>`;
   }).join('');
@@ -770,10 +770,10 @@ $('#add-term-form').addEventListener('submit', async (ev) => {
     msg.textContent = n
       ? `Replaced ${plural(n, 'mention')} of “${term}”.`
       : `“${term}” is not a whole word in the document, or it is already replaced.`;
-    msg.className = n ? 'status-note' : 'status-note caution';
+    msg.className = n ? 'status-note added' : 'status-note attention';
     if (n) input.value = '';
   } catch (err) {
-    msg.className = 'status-note caution';
+    msg.className = 'status-note attention';
     showWarn(msg, err.message);
   }
   msg.hidden = false;
@@ -919,7 +919,7 @@ function renderRestoreReport(report) {
 
   if (report.fuzzy.length) {
     box.appendChild(reportSection(
-      `${report.fuzzy.length} restored from a different spelling. Check that they are right.`, 'caution', report.fuzzy,
+      `${report.fuzzy.length} restored from a different spelling. Check that they are right.`, 'attention', report.fuzzy,
       (h) => `
         ${typeBadge(h.type)}
         <span>“${escapeHtml(h.matched_text)}” is back to <strong>${escapeHtml(h.original)}</strong></span>

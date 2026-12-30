@@ -11,10 +11,10 @@
       return v === 'light' || v === 'dark' ? v : null;
     } catch (_) { return null; }
   };
-  const current = () => document.documentElement.dataset.theme;
+  const current = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 
   function apply(theme) {
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
     const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
