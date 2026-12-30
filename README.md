@@ -100,6 +100,19 @@ tools/models             build-time model export (Python, never deployed)
 
 `dotnet test` runs everything. Tests that need the models skip when they aren't installed.
 
+## Interface design
+
+The web UI follows the shadcn preset [`bbaQjxo`](https://ui.shadcn.com/create?preset=bbaQjxo) (Maia, Neutral, teal theme, large radius, Inter, Lucide) in plain HTML and CSS, so the service still needs no Node build and loads nothing from other hosts. `wwwroot/tokens.css` holds every colour, radius and text size; `style.css` mirrors the shadcn components. When you change the UI:
+
+- Use the tokens, never a colour code. The `:root` and `.dark` blocks are design tokens v2 as delivered; replace them as a whole.
+- Check every change in both themes. The dark theme is the class `dark` on `<html>`. The switcher (`theme.js`) follows the device until someone picks a theme.
+- Status and risk text keeps the normal text colour; the colour shows only in the border and a faint tint. Risk uses the scale `--risk-1` (very low) to `--risk-5` (very high), never the brand reds, and the level is always written out. Errors and actions that discard something use `--destructive`.
+- Text people need to read is `--text-sm` or larger, with at least 4.5:1 contrast and never faded with opacity. Running text is at most 65 characters wide. No monospace font.
+- Tabs have one look (`.tabs`). Label/value lists sit on a grey background (`.field-list`).
+- The main task fills the view. Helpers such as "Add a term" sit behind a button and start closed.
+- Write in plain business language, without type codes or technical terms. New entity types get a name in `TYPE_LABELS` in `app.js`.
+- Judge the layout with a long document with hundreds of findings.
+
 ## Licensing note
 
 The project is MIT-licensed (see `LICENSE`); third-party material is listed in `NOTICE`. `src/PseudoMaker.Core/Checksums/` is a close port of [python-stdnum](https://github.com/arthurdejong/python-stdnum), which is LGPL-2.1-or-later, and includes data generated from its IBAN and Belgian bank-code tables. Have that reviewed before distributing; the alternative is to re-implement the checks from the public specifications (SWIFT IBAN registry, national VAT formats).

@@ -3,192 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pseudo Maker ML</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%237ec4ff'/></svg>" />
+  <title>Pseudo Maker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%233A5F69'/></svg>" />
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/tokens.css" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <header>
-    <h1>Pseudo Maker <span class="muted">ML</span></h1>
-    <p class="tagline">Anonymize Swedish and English PII. Share with public LLMs. Restore on return.</p>
+  <header class="page-header">
+    <div>
+      <h1>Pseudo Maker</h1>
+      <p class="hint">Replace sensitive details before you share a document with an AI assistant, then put them back in the answer.</p>
+    </div>
+    <div class="header-controls">
+      <div class="tabs" role="tablist" aria-label="Task">
+        <button class="tab" role="tab" id="tab-clean" aria-controls="panel-clean" aria-selected="true">Clean</button>
+        <button class="tab" role="tab" id="tab-restore" aria-controls="panel-restore" aria-selected="false" tabindex="-1">Restore</button>
+      </div>
+      <button type="button" class="btn ghost icon-only" id="theme-toggle" aria-label="Switch theme">
+        <svg class="icon to-dark" aria-hidden="true"><use href="/static/icons.svg#moon"></use></svg>
+        <svg class="icon to-light" aria-hidden="true"><use href="/static/icons.svg#sun"></use></svg>
+      </button>
+    </div>
   </header>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="clean">Clean</button>
-    <button class="tab" data-tab="restore">Restore</button>
-  </nav>
-
   <main>
-    <!-- Clean tab -->
-    <section id="panel-clean" class="panel active">
+    <!-- Clean -->
+    <section id="panel-clean" role="tabpanel" aria-labelledby="tab-clean">
       <div id="clean-upload" class="stage active">
-        <div class="dropzone" id="dropzone-clean">
-          <div class="dropzone-inner">
-            <p class="dropzone-title">Drop a .docx, .txt, or .md here</p>
-            <p class="dropzone-sub">or click to choose</p>
-            <input type="file" id="file-clean" accept=".docx,.txt,.md" hidden />
-          </div>
-        </div>
+        <button type="button" class="dropzone" id="dropzone-clean">
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#upload"></use></svg>
+          <span class="dropzone-title">Drop a document here, or click to choose</span>
+          <span class="hint">Word (.docx), text (.txt) or Markdown (.md)</span>
+        </button>
+        <input type="file" id="file-clean" accept=".docx,.txt,.md" hidden />
       </div>
 
-      <div id="clean-processing" class="stage">
-        <div class="spinner"></div>
-        <p>Detecting entities…</p>
+      <div id="clean-processing" class="stage processing" role="status">
+        <svg class="icon spinner" aria-hidden="true"><use href="/static/icons.svg#loader-circle"></use></svg>
+        <p id="clean-processing-text">Looking for sensitive details…</p>
       </div>
 
       <div id="clean-preview" class="stage">
         <div class="preview-head">
-          <h2>Detected entities <span id="entity-count" class="muted"></span></h2>
-          <div class="view-switch" role="tablist">
-            <button class="view-btn active" data-view="table">Table</button>
-            <button class="view-btn" data-view="document">Document</button>
+          <div>
+            <h2>Review the replacements</h2>
+            <p id="clean-filename" class="hint"></p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="View">
+            <button class="tab" role="tab" id="tab-view-table" aria-controls="view-table" aria-selected="true">Table</button>
+            <button class="tab" role="tab" id="tab-view-document" aria-controls="view-document" aria-selected="false" tabindex="-1">Document</button>
           </div>
         </div>
 
         <!-- Table view -->
-        <div id="view-table" class="view active">
-          <p class="hint">Uncheck anything you want kept as-is. Unchecked entities will <strong>not</strong> be replaced.</p>
-          <div class="filter-bar">
-            <input type="search" id="filter-text" placeholder="Search original or replacement…" spellcheck="false" autocomplete="off" aria-label="Search entities" />
-            <select id="filter-type" class="type-select" aria-label="Filter by type"></select>
-            <select id="filter-status" class="type-select" aria-label="Filter by status">
+        <div id="view-table" role="tabpanel" aria-labelledby="tab-view-table">
+          <div class="toolbar">
+            <input type="search" id="filter-text" class="input" placeholder="Search original or replacement" spellcheck="false" autocomplete="off" aria-label="Search original or replacement" />
+            <span class="select-wrap"><select id="filter-type" class="select" aria-label="Filter by type"></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-down"></use></svg></span>
+            <span class="select-wrap"><select id="filter-status" class="select" aria-label="Filter by status">
               <option value="">All statuses</option>
               <option value="replaced">Replaced</option>
-              <option value="kept">Kept as-is</option>
+              <option value="kept">Kept as is</option>
               <option value="uncertain">Uncertain</option>
               <option value="manual">Added by you</option>
-              <option value="edited">Edited</option>
-            </select>
-            <button class="link-btn" id="filter-clear" hidden>Clear filters</button>
+              <option value="edited">Edited by you</option>
+            </select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-down"></use></svg></span>
+            <button type="button" class="btn ghost" id="filter-clear" hidden>Clear filters</button>
+            <button type="button" class="btn outline" id="add-term-toggle" aria-expanded="false" aria-controls="add-term">
+              <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#plus"></use></svg>Add a term
+            </button>
           </div>
-          <div class="bulk-controls">
-            <button class="link-btn" id="select-all">Select all</button>
-            <button class="link-btn" id="select-none">Deselect all</button>
-            <span id="filter-summary" class="muted"></span>
+
+          <!-- Custom term: closed until asked for -->
+          <div id="add-term" class="card add-term" hidden>
+            <form id="add-term-form" class="add-term-row" autocomplete="off">
+              <label class="field grow"><span class="label">Term that was missed</span>
+                <input type="text" id="add-term-input" class="input" placeholder="For example Projekt Blåval" spellcheck="false" /></label>
+              <label class="field"><span class="label">Type</span>
+                <span class="select-wrap"><select id="add-term-type" class="select"></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-down"></use></svg></span></label>
+              <button type="submit" class="btn primary">Replace everywhere</button>
+            </form>
+            <p class="hint">The type decides what the replacement looks like: a person gets another name, a phone number another number. “Other” becomes a neutral placeholder.</p>
+            <p id="add-term-msg" class="status-note added" role="status" hidden></p>
           </div>
-          <div class="table-wrap">
+
+          <div class="card table-wrap">
             <table id="entity-table">
               <thead>
                 <tr>
-                  <th class="col-check sortable" data-sort="replace" tabindex="0">Replace</th>
-                  <th class="sortable" data-sort="type" tabindex="0">Type</th>
-                  <th class="sortable" data-sort="original" tabindex="0">Original</th>
-                  <th class="sortable" data-sort="fake" tabindex="0">Will become <span class="muted">(click to edit)</span></th>
-                  <th class="col-count sortable" data-sort="count" tabindex="0">Count</th>
+                  <th class="col-check"><input type="checkbox" id="select-all" aria-label="Replace all shown" title="Replace all shown" /></th>
+                  <th data-sort="original"><button type="button" class="sort">Original</button></th>
+                  <th data-sort="fake"><button type="button" class="sort">Replacement</button></th>
+                  <th data-sort="type"><button type="button" class="sort">Type</button></th>
+                  <th class="col-count" data-sort="count"><button type="button" class="sort">Mentions</button></th>
                 </tr>
               </thead>
               <tbody id="entity-body"></tbody>
             </table>
-            <p id="table-empty" class="table-empty muted" hidden>No entities match the filters.</p>
+            <p id="table-empty" class="table-empty hint" hidden></p>
           </div>
+          <p class="hint table-note">Clear a checkbox to keep the original text. Click a replacement to change it. <span id="filter-summary"></span></p>
+
+          <!-- Findings the models were unsure about. Open from the start: these stay in the cleaned file. -->
+          <details id="ambiguous" class="card disclosure risk-4" open>
+            <summary><svg class="icon chevron" aria-hidden="true"><use href="/static/icons.svg#chevron-right"></use></svg>Possibly sensitive, not replaced <span id="ambiguous-count" class="hint"></span><span class="badge risk-4">High risk</span></summary>
+            <p class="hint">These stay readable in the cleaned document unless you replace them.</p>
+            <ul id="ambiguous-list" class="ambiguous-list"></ul>
+          </details>
         </div>
 
-        <!-- Document view -->
-        <div id="view-document" class="view">
-          <div class="doc-toolbar">
-            <span class="legend"><mark class="sub">replaced</mark> <mark class="sub excluded">kept</mark> <span class="cand">possibly sensitive</span></span>
-            <label class="toggle"><input type="checkbox" id="show-originals" /> Show originals</label>
+        <!-- Document view: a preview of the cleaned file -->
+        <div id="view-document" role="tabpanel" aria-labelledby="tab-view-document" hidden>
+          <div class="card doc-card">
+            <div class="doc-toolbar">
+              <span class="badge" id="doc-label">Preview of the cleaned document</span>
+              <span class="legend"><mark class="sub">Replaced</mark> <mark class="sub excluded">Kept as is</mark> <span class="cand">High risk: possibly sensitive, not replaced</span></span>
+              <label class="check-label"><input type="checkbox" id="show-originals" />Show original text</label>
+            </div>
+            <div id="doc-view" class="doc-view"></div>
           </div>
-          <p class="hint">Click a highlight to change its replacement or keep the original. Click a dotted word to add it, or select any text to add it as a term.</p>
-          <div id="doc-view" class="doc-view"></div>
+          <p class="hint table-note">Click a marked word to change or replace it. Select any other text to replace that too.</p>
         </div>
 
-        <!-- Ambiguous findings -->
-        <details id="ambiguous" class="side-section" open>
-          <summary>Possibly sensitive, not replaced <span id="ambiguous-count" class="muted"></span></summary>
-          <p class="hint">The models were unsure about these, or the rules keep them by default (countries, agencies, products). Add the ones you want replaced.</p>
-          <ul id="ambiguous-list" class="ambiguous-list"></ul>
-        </details>
-
-        <!-- Custom term -->
-        <div class="side-section add-term">
-          <h3>Add a term</h3>
-          <p class="hint">Know something sensitive that wasn't found, like a project name, nickname or customer number? Every occurrence will be replaced.</p>
-          <form id="add-term-form" class="add-term-row" autocomplete="off">
-            <input type="text" id="add-term-input" placeholder="e.g. Projekt Blåval" spellcheck="false" />
-            <select id="add-term-type" class="type-select"></select>
-            <button type="submit" class="primary small">Add</button>
-          </form>
-          <p id="add-term-msg" class="add-term-msg" hidden></p>
-        </div>
-
-        <div class="actions">
-          <button id="finalize-btn" class="primary">Finalize and prepare downloads</button>
-          <button id="cancel-btn" class="secondary">Start over</button>
+        <div class="action-bar">
+          <p id="review-summary" class="hint" role="status"></p>
+          <button type="button" id="cancel-btn" class="btn destructive">Start over</button>
+          <button type="button" id="finalize-btn" class="btn primary">Create cleaned document</button>
         </div>
       </div>
 
       <div id="clean-done" class="stage">
-        <h2>Done</h2>
-        <p id="clean-done-summary" class="muted"></p>
-        <ul class="downloads">
-          <li><a id="download-cleaned" class="download-btn" download>📄 Download cleaned document</a></li>
-          <li><a id="download-mapping" class="download-btn" download>🗝  Download mapping (keep safe!)</a></li>
-        </ul>
-        <p class="warning">⚠ The mapping file contains the original sensitive values. Don't share it with the LLM — keep it locally.</p>
-        <button id="clean-again-btn" class="secondary">Clean another file</button>
+        <h2 id="clean-done-title">Your cleaned document is ready</h2>
+        <div id="clean-leftovers" class="alert risk-5" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#triangle-alert"></use></svg>
+          <div>
+            <h2 id="clean-leftovers-title"></h2>
+            <p>Not everything could be replaced automatically. Remove what is listed here from the file yourself before you share it.</p>
+            <ul id="clean-leftovers-list" class="leftovers"></ul>
+          </div>
+        </div>
+        <dl id="clean-done-summary" class="field-list"></dl>
+        <div class="downloads">
+          <a id="download-cleaned" class="btn primary" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"></use></svg>Download cleaned document</a>
+          <a id="download-mapping" class="btn outline" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#key-round"></use></svg>Download mapping file</a>
+        </div>
+        <div class="alert risk-5">
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#triangle-alert"></use></svg>
+          <p><strong>Very high risk: never share the mapping file.</strong> It links every replacement to the original, and you need it to restore the answer. Save it somewhere safe.</p>
+        </div>
+        <button type="button" id="clean-again-btn" class="btn outline">Clean another document</button>
       </div>
 
-      <div id="clean-error" class="stage error">
-        <h2>Something went wrong</h2>
-        <pre id="clean-error-msg"></pre>
-        <button id="clean-error-reset" class="secondary">Start over</button>
+      <div id="clean-error" class="stage">
+        <div class="alert error" role="alert">
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#circle-alert"></use></svg>
+          <div><h2>Something went wrong</h2><p id="clean-error-msg"></p></div>
+        </div>
+        <button type="button" id="clean-error-reset" class="btn outline">Start over</button>
       </div>
     </section>
 
-    <!-- Restore tab -->
-    <section id="panel-restore" class="panel">
+    <!-- Restore -->
+    <section id="panel-restore" role="tabpanel" aria-labelledby="tab-restore" hidden>
       <div id="restore-upload" class="stage active">
-        <p class="hint">Upload the document returned by the LLM, plus the mapping file you saved from the clean step.</p>
         <div class="restore-grid">
-          <div class="dropzone small" id="dropzone-restore-doc">
-            <div class="dropzone-inner">
-              <p class="dropzone-title">LLM-modified document</p>
-              <p class="dropzone-sub" id="restore-doc-name">.docx, .txt, or .md</p>
-              <input type="file" id="file-restore-doc" accept=".docx,.txt,.md" hidden />
-            </div>
-          </div>
-          <div class="dropzone small" id="dropzone-restore-mapping">
-            <div class="dropzone-inner">
-              <p class="dropzone-title">Mapping JSON</p>
-              <p class="dropzone-sub" id="restore-mapping-name">_MAPPING.json</p>
-              <input type="file" id="file-restore-mapping" accept=".json,application/json" hidden />
-            </div>
-          </div>
+          <button type="button" class="dropzone" id="dropzone-restore-doc">
+            <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#file-text"></use></svg>
+            <span class="dropzone-title">Document from the AI assistant</span>
+            <span class="hint" id="restore-doc-name"></span>
+          </button>
+          <button type="button" class="dropzone" id="dropzone-restore-mapping">
+            <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#key-round"></use></svg>
+            <span class="dropzone-title">Mapping file</span>
+            <span class="hint" id="restore-mapping-name"></span>
+          </button>
         </div>
+        <input type="file" id="file-restore-doc" accept=".docx,.txt,.md" hidden />
+        <input type="file" id="file-restore-mapping" accept=".json,application/json" hidden />
         <div class="actions">
-          <button id="restore-go" class="primary" disabled>Restore</button>
+          <button type="button" id="restore-go" class="btn primary" disabled>Restore original details</button>
         </div>
       </div>
 
-      <div id="restore-processing" class="stage">
-        <div class="spinner"></div>
-        <p>Restoring…</p>
+      <div id="restore-processing" class="stage processing" role="status">
+        <svg class="icon spinner" aria-hidden="true"><use href="/static/icons.svg#loader-circle"></use></svg>
+        <p>Restoring the original details…</p>
       </div>
 
       <div id="restore-done" class="stage">
-        <h2>Restored</h2>
-        <ul class="downloads">
-          <li><a id="download-restored" class="download-btn" download>📄 Download restored document</a></li>
-          <li><a id="download-audit" class="download-btn" download>📋 Download audit log (JSON)</a></li>
-        </ul>
+        <h2>Your restored document is ready</h2>
+        <div class="downloads">
+          <a id="download-restored" class="btn primary" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"></use></svg>Download restored document</a>
+          <a id="download-audit" class="btn outline" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#clipboard-list"></use></svg>Download change log</a>
+        </div>
         <div id="restore-report" class="report"></div>
-        <button id="restore-again-btn" class="secondary">Restore another file</button>
+        <button type="button" id="restore-again-btn" class="btn outline">Restore another document</button>
       </div>
 
-      <div id="restore-error" class="stage error">
-        <h2>Something went wrong</h2>
-        <pre id="restore-error-msg"></pre>
-        <button id="restore-error-reset" class="secondary">Start over</button>
+      <div id="restore-error" class="stage">
+        <div class="alert error" role="alert">
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#circle-alert"></use></svg>
+          <div><h2>Something went wrong</h2><p id="restore-error-msg"></p></div>
+        </div>
+        <button type="button" id="restore-error-reset" class="btn outline">Start over</button>
       </div>
     </section>
   </main>
 
-  <div id="popover" class="popover" hidden></div>
+  <div id="popover" class="popover" role="dialog" aria-label="Change replacement" hidden></div>
 
-  <footer>
-    <p>Running locally on 127.0.0.1 — your files never leave this machine.</p>
-  </footer>
+  <footer>Files are kept in memory only and deleted after a few minutes without use. Nothing is sent to other services.</footer>
 
   <script src="/static/app.js"></script>
 </body>
