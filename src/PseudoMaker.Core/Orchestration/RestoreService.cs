@@ -23,35 +23,17 @@ public static class RestoreService
         }
 
         using var doc = DocxDocument.Load(new MemoryStream(content, writable: false));
-        var full = new RestoreReport();
-        var matched = new HashSet<string>();
-        foreach (var p in doc.Texts)
-        {
-            var old = p.Text;
-            if (old.Trim().Length == 0) continue;
-            var (text, report) = Restorer.Restore(old, entries, fuzzyThreshold);
-            // Replace only the changed pieces, so run formatting around each name survives.
-            if (text != old) p.ApplyReplacements(TextDiff.Replacements(old, text));
-            foreach (var hit in report.Exact)
-            {
-                matched.Add(hit.EntryId);
-                var i = full.Exact.FindIndex(h => h.EntryId == hit.EntryId);
-                if (i >= 0) full.Exact[i] = full.Exact[i] with { Count = full.Exact[i].Count + hit.Count }; // one line per entry
-                else full.Exact.Add(hit);
-            }
-            foreach (var hit in report.Fuzzy)
-            {
-                matched.Add(hit.EntryId);
-                full.Fuzzy.Add(hit);
-            }
-        }
+        var paragraphs = doc.Texts.Where(p => p.Text.Trim().Length > 0).ToList();
+        var old = paragraphs.Select(p => p.Text).ToList();
+        var (texts, full) = Restorer.RestoreAll(old, entries, fuzzyThreshold);
+        // Replace only the changed pieces, so run formatting around each name survives.
+        for (var i = 0; i < old.Count; i++)
+            if (texts[i] != old[i]) paragraphs[i].ApplyReplacements(TextDiff.Replacements(old[i], texts[i]));
         // Links the cleaned file carried ("mailto:<fake>") point back to the real address.
         var pairs = entries.Where(e => LinkTypes.Contains(e.Type))
             .SelectMany(e => e.FakeAliases.Select(kv => (kv.Value, kv.Key)).Prepend((e.Fake, e.Original)))
             .Where(p => p.Item1.Length > 0).Distinct().ToList();
         if (pairs.Count > 0) doc.ReplaceInHyperlinkTargets(pairs);
-        foreach (var e in entries)
-            if (!matched.Contains(e.Id)) full.Missing.Add(new MissingHit(e.Id, e.Fake, e.Original, e.Type));
         using var ms = new MemoryStream();
         doc.Save(ms);
         return (ms.ToArray(), full);
